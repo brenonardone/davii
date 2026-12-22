@@ -1,6 +1,6 @@
 # Davii — acordes de jazz no teclado
 
-Curso de acordes de jazz no teclado/piano, do iniciante ao avançado, em português. Aulas curtas (5 a 15 min), teclado interativo com som, treinos e progresso. Funciona offline e pode ser instalado na tela inicial (PWA).
+Curso de acordes de jazz no teclado/piano, do básico ao avançado, em português. Aulas curtas (5 a 15 min), teclado interativo com som, treinos e progresso. Funciona offline e pode ser instalado na tela inicial (PWA).
 
 ## Publicar no GitHub Pages
 

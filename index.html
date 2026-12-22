@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Davii — Acordes de jazz no teclado</title>
-<meta name="description" content="Curso de acordes de jazz no teclado, do iniciante ao avançado, com teclado interativo e som.">
+<meta name="description" content="Curso de acordes de jazz no teclado, do básico ao avançado, com teclado interativo e som.">
 <meta name="theme-color" content="#FBF4E4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14222F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,182 +14,342 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
+/* =========================================================
+   DESIGN SYSTEM — Davii
+   Identidade: encarte de disco de jazz. Serifa editorial para títulos e números,
+   sans do sistema para a interface. Creme como papel, azul-escuro como tinta,
+   celeste para ação, amarelo só para fundamental, teclas ativas e conquistas.
+   ========================================================= */
 :root{
-  --bg:#FBF4E4; --card:#F1E6CF; --line:#DCCBA5; --sky:#7CC4EE; --sun:#F6C945; --ink:#1E3A52; --ink2:#4F6478;
-  --on:#1E3A52; --kw:#FBF4E4; --kb:#1E3A52; --kline:#C9B58A;
-  --okbg:#DCEFF9; --errbg:#E9D7B0; --errline:#9C7B45; --errink:#1E3A52;
-  --focus:#1E3A52; --soft:#E8DABC;
+  /* cor — neutros */
+  --paper:#FBF4E4; --paper-2:#F5ECD8; --sand:#F1E6CF; --line:#DCCBA5; --line-soft:#E8DCC0;
+  --ink:#1E3A52; --ink-2:#4A6076; --ink-3:#7A8796;
+  /* cor — marca */
+  --accent:#7CC4EE; --accent-soft:#DCEEF8; --accent-ink:#1E3A52; --accent-strong:#3E8DBD;
+  --gold:#F6C945; --gold-soft:#FAE7AE;
+  /* cor — semânticas (sem vermelho: erro em areia escura) */
+  --ok-bg:#DCEEF8; --ok-line:#7CC4EE;
+  --warn-bg:#ECDDB9; --warn-line:#9C7B45; --warn-ink:#1E3A52;
+  --info-bg:#F1E6CF; --info-line:#DCCBA5;
+  /* teclado */
+  --kw:#FBF4E4; --kb:#1E3A52; --kline:#C9B58A;
+  --focus:#1E3A52;
+  /* tipografia */
+  --f-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --fs-xs:12px; --fs-sm:13.5px; --fs-base:16px; --fs-md:17.5px; --fs-lg:20px; --fs-xl:26px; --fs-2xl:32px; --fs-num:40px;
+  --lh:1.55;
+  /* espaçamento (base 4) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+  /* raios, sombras, alturas */
+  --r-sm:6px; --r-md:10px; --r-lg:14px;
+  --sh-1:0 1px 0 rgba(30,58,82,.06),0 1px 2px rgba(30,58,82,.06);
+  --sh-2:0 8px 24px -12px rgba(30,58,82,.28);
+  --h-ctl:44px; --h-ctl-sm:36px; --h-tab:60px;
+  /* larguras e movimento */
+  --w-content:760px; --w-side:232px;
+  --t-fast:120ms; --t:180ms; --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#14222F; --card:#1E3243; --line:#2D4559; --sky:#8FD0F5; --sun:#F7D060; --ink:#FBF4E4; --ink2:#C3CED8;
-    --kw:#FBF4E4; --kb:#0F1C27; --kline:#2D4559;
-    --okbg:#21445B; --errbg:#4A3D29; --errline:#B8975E; --errink:#FBF4E4;
-    --focus:#F7D060; --soft:#273E52;
+    --paper:#14222F; --paper-2:#182938; --sand:#1E3243; --line:#2D4559; --line-soft:#243A4D;
+    --ink:#FBF4E4; --ink-2:#C3CED8; --ink-3:#8FA0B0;
+    --accent:#8FD0F5; --accent-soft:#21445B; --accent-strong:#8FD0F5;
+    --gold:#F7D060; --gold-soft:#4A4228;
+    --ok-bg:#1F3F54; --ok-line:#8FD0F5;
+    --warn-bg:#3E3423; --warn-line:#B8975E; --warn-ink:#FBF4E4;
+    --info-bg:#1E3243; --info-line:#2D4559;
+    --kw:#FBF4E4; --kb:#0F1C27; --kline:#2D4559; --focus:#F7D060;
+    --sh-1:0 1px 0 rgba(0,0,0,.2); --sh-2:0 10px 28px -12px rgba(0,0,0,.6);
     color-scheme:dark;
   }
 }
+/* ---------- base ---------- */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs-base)/var(--lh) var(--f-ui);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;font-feature-settings:"kern"}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
 main:focus{outline:none}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
-.brand{font-weight:800;font-size:22px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;text-decoration:none}
-.brand svg{width:30px;height:30px}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.01em}
+h1{font-family:var(--f-display);font-size:var(--fs-2xl);line-height:1.12;margin:var(--s1) 0 var(--s3)}
+h2{font-size:var(--fs-lg);line-height:1.3;margin:0 0 var(--s3)}
+h3{font-size:var(--fs-md);margin:var(--s5) 0 var(--s2)}
+p{margin:0 0 var(--s3)}
+strong{font-weight:650}
+.eyebrow{font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 var(--s1)}
+.muted{color:var(--ink-2)}
+.small{font-size:var(--fs-sm)}
+.center{text-align:center}
+.num,.big{font-family:var(--f-display);font-variant-numeric:tabular-nums lining-nums}
+.big{font-size:var(--fs-num);font-weight:600;line-height:1;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- estrutura ---------- */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s3);height:52px;padding:0 var(--s4);padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line-soft)}
+.brand{display:flex;align-items:center;gap:var(--s2);font-family:var(--f-display);font-weight:600;font-size:21px;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none}
 .spacer{flex:1}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
-.pill svg{width:18px;height:18px}
-main{max-width:960px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px 8px;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700;min-height:62px}
-nav.tabs a .ic{display:flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:999px}
-nav.tabs a svg{width:24px;height:24px}
-nav.tabs a[aria-current=page] .ic{background:var(--sky);color:var(--on)}
-h1{font-size:30px;line-height:1.15;margin:.2em 0 .35em;letter-spacing:-.3px}
-h2{font-size:21px;line-height:1.25;margin:0 0 .5em}
-h3{font-size:18px;margin:1em 0 .4em}
-p{margin:.4em 0 .7em}
-.eyebrow{font-size:14px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.6px}
-.muted{color:var(--ink2)}
-.small{font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
-.card.hero{border:2px solid var(--sky)}
-.btn{appearance:none;font:inherit;font-weight:800;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px;padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.2;text-align:center}
-.btn svg{width:20px;height:20px;flex:none}
-.btn.primary{background:var(--sky);border-color:var(--sky);color:var(--on)}
-.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--on)}
-.btn.ghost{background:transparent}
-.btn.block{width:100%}
-.btn.sm{min-height:42px;padding:6px 14px;font-size:15px;border-radius:12px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+.streak{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:var(--fs-sm);text-decoration:none;color:var(--ink-2);padding:6px 8px;border-radius:var(--r-sm);transition:background var(--t-fast)}
+.streak svg{width:16px;height:16px;color:var(--gold)}
+.streak b{font-family:var(--f-display);font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.streak:hover{background:var(--sand)}
+main{max-width:var(--w-content);margin:0 auto;padding:var(--s5) var(--s4) calc(var(--h-tab) + var(--s10) + env(safe-area-inset-bottom))}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .brand,.nav .streak,.nav .nav-foot{display:none}
+.nav-links{display:grid;grid-template-columns:repeat(5,1fr)}
+.nav-links a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--h-tab);color:var(--ink-3);text-decoration:none;font-size:11.5px;font-weight:600;transition:color var(--t-fast)}
+.nav-links a svg{width:22px;height:22px}
+.nav-links a[aria-current=page]{color:var(--ink)}
+.nav-links a[aria-current=page]::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:2px;background:var(--ink);border-radius:0 0 2px 2px}
+
+/* ---------- seções (divisores, não cards) ---------- */
+.card,.sec{padding:var(--s6) 0;border-top:1px solid var(--line-soft)}
+.card:first-child,.sec:first-child{border-top:0}
+.sec-h{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s4)}
+.sec-h .idx{font-family:var(--f-display);font-size:var(--fs-sm);color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:1.6em}
+.sec-h h2{margin:0}
+.sec-h .act{margin-left:auto;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-decoration:none}
+.sec-h .act:hover{color:var(--ink)}
+/* painel: a única superfície elevada */
+.panel,.card.hero{background:var(--sand);border:0;border-radius:var(--r-lg);padding:var(--s5);margin:var(--s4) 0}
+.callout{border-left:3px solid var(--accent);padding:var(--s1) 0 var(--s1) var(--s4);margin:var(--s4) 0}
+.callout p{font-size:var(--fs-md);font-weight:550;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);color:var(--ink-2);font-size:var(--fs-sm);font-weight:550;align-items:center}
+.meta svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.meta .ok{color:var(--accent-strong)}
+.pill{display:inline-flex;align-items:center;gap:4px}
+.pill svg{width:15px;height:15px}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-decoration:none;height:32px;margin-left:-4px;padding-right:var(--s2);border-radius:var(--r-sm)}
+.back:hover{color:var(--ink)}
+.back svg{width:18px;height:18px}
+
+/* ---------- botões ---------- */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:var(--h-ctl);padding:0 var(--s4);border-radius:var(--r-md);border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background var(--t-fast) var(--ease),border-color var(--t-fast),transform var(--t-fast),box-shadow var(--t-fast)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover:not([disabled]){background:var(--sand);border-color:var(--ink-3)}
 .btn:active:not([disabled]){transform:translateY(1px)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row.tight{gap:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.chip{appearance:none;font:inherit;font-weight:800;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--on)}
-.chip.sunny[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
-.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
-.seg .chip{white-space:nowrap}
-.big{font-size:44px;font-weight:900;line-height:1;letter-spacing:-1px}
-.stat{display:flex;flex-direction:column;gap:4px;margin:0}
-.stat .lbl{font-weight:700;color:var(--ink2);font-size:14px}
-.stat .lbl svg,.lbl svg{width:18px;height:18px;vertical-align:-3px}
-.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--sky);border-radius:99px}
-.fb{border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:700}
-.fb svg{width:22px;height:22px;flex:none;margin-top:1px}
-.fb.ok{background:var(--okbg);border:2px solid var(--sky)}
-.fb.bad{background:var(--errbg);border:2px solid var(--errline);color:var(--errink)}
-.fb.info{background:var(--bg);border:2px dashed var(--line)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:var(--sh-1)}
+.btn.primary:hover:not([disabled]){background:color-mix(in srgb,var(--accent) 86%,var(--ink));border-color:transparent}
+.btn.sun{background:var(--gold);border-color:var(--gold);color:#1E3A52}
+.btn.sun:hover:not([disabled]){background:color-mix(in srgb,var(--gold) 88%,#1E3A52)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.ghost:hover:not([disabled]){background:var(--sand);color:var(--ink)}
+.btn.block{width:100%}
+.btn.lg{height:52px;font-size:var(--fs-base)}
+.btn.sm{height:var(--h-ctl-sm);padding:0 var(--s3);font-size:var(--fs-sm)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.ctrl{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+
+/* ---------- controles de seleção ---------- */
+.seg{display:flex;gap:2px;padding:3px;background:var(--sand);border-radius:var(--r-md);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg .chip{border:0;background:transparent;height:34px;border-radius:7px;white-space:nowrap;color:var(--ink-2)}
+.seg .chip:hover{color:var(--ink);background:transparent}
+.seg .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:var(--sh-1)}
+.chip{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--h-ctl-sm);padding:0 var(--s3);border-radius:var(--r-sm);border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:var(--fs-sm);font-weight:600;cursor:pointer;text-decoration:none;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.chip:hover{border-color:var(--ink-3)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-strong);color:var(--ink)}
+.chip.sunny[aria-pressed=true]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-strong)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tabs-top{margin:0 0 var(--s4)}
+
+/* ---------- formulários ---------- */
+label.fld{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin:0 0 var(--s3)}
+select,input[type=text],input[type=search]{font:inherit;font-size:var(--fs-base);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:0 var(--s3);height:var(--h-ctl);width:100%;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+select:focus,input:focus{outline:none;border-color:var(--accent-strong);box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=range]{accent-color:var(--accent-strong);width:100%}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-weight:600;min-height:var(--h-ctl);cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+
+/* ---------- listas ---------- */
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+.list>li{border-bottom:1px solid var(--line-soft)}
+.li{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s1);text-decoration:none;color:var(--ink);transition:background var(--t-fast)}
+a.li:hover{background:var(--paper-2)}
+.li .ic{width:32px;height:32px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;background:var(--sand);color:var(--ink-2);flex:none}
+.li .ic svg{width:18px;height:18px}
+.li .t{flex:1;min-width:0;font-weight:600;line-height:1.3}
+.li .t small{display:block;font-weight:450;color:var(--ink-2);font-size:var(--fs-sm);margin-top:2px}
+.li .chev{width:18px;height:18px;color:var(--ink-3);flex:none}
+.li .end{font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* ---------- métricas ---------- */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);margin:var(--s4) 0}
+.metric{padding:var(--s4) var(--s3) var(--s4) 0}
+.metric+.metric{padding-left:var(--s4);border-left:1px solid var(--line-soft)}
+.metrics.four .metric:nth-child(3){border-left:0;padding-left:0}
+.metrics.four .metric:nth-child(n+3){border-top:1px solid var(--line-soft)}
+.metric .v{display:block;font-family:var(--f-display);font-size:34px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.metric .v small{font-size:18px;color:var(--ink-3);font-weight:500}
+.metric .l{display:block;margin-top:6px;font-size:var(--fs-sm);color:var(--ink-2);font-weight:500}
+.bar{height:4px;background:var(--line-soft);border-radius:2px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent-strong);border-radius:2px;transition:width var(--t) var(--ease)}
+
+/* ---------- feedback ---------- */
+.fb{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s4);border-left:3px solid var(--info-line);background:var(--info-bg);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:15px;font-weight:550;line-height:1.45}
+.fb svg{width:18px;height:18px;flex:none;margin-top:2px}
+.fb.ok{background:var(--ok-bg);border-left-color:var(--ok-line)}
+.fb.bad{background:var(--warn-bg);border-left-color:var(--warn-line);color:var(--warn-ink)}
 .fb:empty{display:none}
-.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;min-height:44px}
-.back svg{width:20px;height:20px}
-.cname{font-size:34px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
-.cname .alt{font-size:18px;font-weight:700;color:var(--ink2);margin-left:8px;letter-spacing:0}
-.tones{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.tone{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:4px 8px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:800}
-.tone small{font-weight:700;color:var(--ink2);font-size:12px}
-.tone.r{background:var(--sun);border-color:var(--sun);color:var(--on)} .tone.r small{color:var(--on)}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink2);font-weight:700;margin-top:8px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--kline)}
-.piano{margin:10px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}
-.piano svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;max-height:260px}
+.confirm{margin-top:var(--s3);padding:var(--s4);background:var(--warn-bg);border-left:3px solid var(--warn-line);border-radius:0 var(--r-md) var(--r-md) 0;color:var(--warn-ink)}
+.confirm .row svg{width:18px;height:18px}
+#toast{position:fixed;left:50%;bottom:calc(var(--h-tab) + var(--s4) + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:600;z-index:20;max-width:90vw;opacity:0;pointer-events:none;box-shadow:var(--sh-2);transition:opacity var(--t),transform var(--t) var(--ease)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- acordes e teclado ---------- */
+.cname{font-family:var(--f-display);font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.015em}
+.cname .alt{font-family:var(--f-ui);font-size:var(--fs-base);font-weight:500;color:var(--ink-3);margin-left:var(--s2);letter-spacing:0}
+.tones{display:flex;flex-wrap:wrap;gap:var(--s4);margin:var(--s3) 0 0}
+.tone{display:flex;flex-direction:column;font-weight:650;font-size:var(--fs-md);line-height:1.2}
+.tone small{font-weight:500;color:var(--ink-3);font-size:var(--fs-xs);letter-spacing:.02em}
+.tone.r{color:var(--ink)} .tone.r::after{content:"";display:block;height:2px;background:var(--gold);margin-top:3px;border-radius:1px}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--ink-3);font-weight:550;margin-top:var(--s2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.piano{margin:var(--s3) 0 0;background:var(--sand);border-radius:var(--r-lg);padding:var(--s2)}
+.piano svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;max-height:240px}
 .k{cursor:pointer}
-.k rect{stroke:var(--kline);stroke-width:1}
+.k rect{stroke:var(--kline);stroke-width:1;transition:fill 90ms}
 .k.w rect{fill:var(--kw)}
 .k.b rect{fill:var(--kb);stroke:var(--kb)}
-.k.hl rect{fill:var(--sky);stroke:#1E3A52}
-.k.rt rect{fill:var(--sun);stroke:#1E3A52}
-.k.sel rect,.k.on rect{fill:var(--sun);stroke:#1E3A52}
-.k.bad rect{fill:var(--errbg);stroke:var(--errline);stroke-width:2.5}
-.k.miss rect{stroke:var(--sky);stroke-width:3;stroke-dasharray:5 3}
+.k.w:hover rect{fill:#F3E9D2}
+.k.hl rect{fill:var(--accent);stroke:#1E3A52}
+.k.rt rect{fill:var(--gold);stroke:#1E3A52}
+.k.sel rect,.k.on rect{fill:var(--gold);stroke:#1E3A52}
+.k.bad rect{fill:var(--warn-bg);stroke:var(--warn-line);stroke-width:2}
+.k.miss rect{stroke:var(--accent-strong);stroke-width:2.5;stroke-dasharray:4 3}
 .k.b.miss rect{fill:#3D6C8E}
-.k text{fill:#1E3A52;font-weight:800;pointer-events:none;font-family:inherit}
+.k text{fill:#1E3A52;font-weight:700;pointer-events:none;font-family:var(--f-ui)}
 .k.b text{fill:#FBF4E4}
 .k.b.hl text,.k.b.rt text,.k.b.sel text,.k.b.on text,.k.b.bad text{fill:#1E3A52}
-.k.bad text{fill:var(--errink)}
-.k text.c{fill:#7A6A4A;font-weight:700}
+.k.bad text{fill:var(--warn-ink)}
+.k text.c{fill:#8A7A58;font-weight:600}
 .k .dot{fill:#1E3A52;display:none}
 .k.sel .dot{display:block}
 .k:focus{outline:none}
-.k:focus-visible rect{stroke:var(--focus);stroke-width:3.5}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.tempo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;flex:1 1 220px}
-.tempo input{flex:1;accent-color:var(--sky);min-height:36px}
-.opts{display:grid;gap:8px;margin:8px 0}
-.opt{appearance:none;font:inherit;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:700;cursor:pointer;display:flex;gap:10px;align-items:center}
-.opt svg{width:22px;height:22px;flex:none}
-.opt.right{background:var(--okbg);border-color:var(--sky)}
-.opt.wrong{background:var(--errbg);border-color:var(--errline);color:var(--errink)}
+.k:focus-visible rect{stroke:var(--focus);stroke-width:3}
+.tempo{display:flex;align-items:center;gap:var(--s3);font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);flex:1 1 240px;min-height:var(--h-ctl)}
+.tempo input{flex:1}
+.tempo span{color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right}
+.target{font-family:var(--f-display);font-size:var(--fs-xl);font-weight:600;line-height:1.2;margin:var(--s1) 0}
+.target .muted{font-family:var(--f-ui)}
+.flash{font-family:var(--f-display);font-size:64px;font-weight:600;text-align:center;letter-spacing:-.02em;line-height:1.05;margin:var(--s3) 0}
+.steps{display:flex;gap:4px;margin:var(--s2) 0 var(--s3)}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--line-soft)}
+.steps i.done{background:var(--accent-strong)}
+.steps i.cur{background:var(--ink)}
+.practice{margin:0;padding:0;list-style:none;counter-reset:p}
+.practice li{counter-increment:p;display:flex;gap:var(--s3);padding:var(--s2) 0}
+.practice li::before{content:counter(p);font-family:var(--f-display);font-weight:600;color:var(--ink-3);min-width:1.2em;font-variant-numeric:tabular-nums}
+
+/* ---------- quiz ---------- */
+.q{margin:0 0 var(--s6)}
+.q .qt{font-weight:650;font-size:var(--fs-md);margin-bottom:var(--s2)}
+.opts{display:grid;gap:6px;counter-reset:o}
+.opt{appearance:none;counter-increment:o;display:flex;gap:var(--s3);align-items:center;text-align:left;min-height:48px;padding:var(--s2) var(--s3);border:1px solid var(--line);background:var(--paper);border-radius:var(--r-md);font-size:15.5px;font-weight:550;cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}
+.opt::before{content:counter(o,upper-alpha);display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:var(--r-sm);background:var(--sand);font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+.opt:hover:not([disabled]){border-color:var(--ink-3);background:var(--paper-2)}
+.opt svg{display:none}
+.opt.right{background:var(--ok-bg);border-color:var(--ok-line)}
+.opt.right::before{content:"✓";background:var(--accent);color:#1E3A52}
+.opt.wrong{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.opt.wrong::before{content:"✕";background:var(--warn-line);color:#FBF4E4}
 .opt[disabled]{cursor:default}
-.q{margin:16px 0}
-.q .qt{font-weight:800;font-size:18px}
-.target{font-size:26px;font-weight:900;margin:6px 0}
-.steps{display:flex;gap:6px;margin:6px 0}
-.steps i{flex:1;height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
-.steps i.done{background:var(--sky);border-color:var(--sky)}
-.steps i.cur{background:var(--sun);border-color:var(--sun)}
-.level{margin:18px 0 26px}
-.level-h{display:flex;gap:12px;align-items:center}
-.level-n{width:52px;height:52px;border-radius:16px;background:var(--sky);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none}
-.level-n.lock{background:var(--card);color:var(--ink2);border:2px solid var(--line)}
-.mod{margin:12px 0 4px;font-weight:800;color:var(--ink2);font-size:15px;text-transform:uppercase;letter-spacing:.5px}
-.lessons{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:60px}
-.lrow.cur{border:2px solid var(--sky)}
-.lrow.locked{opacity:.6}
-.lrow .t{flex:1;font-weight:800;line-height:1.25}
-.lrow .t small{display:block;font-weight:600;color:var(--ink2);font-size:13px}
-.node{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;background:var(--bg);border:2px solid var(--line)}
-.node svg{width:20px;height:20px}
-.node.done{background:var(--sun);border-color:var(--sun);color:var(--on)}
-.node.cur{background:var(--sky);border-color:var(--sky);color:var(--on)}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center;font-size:12px;font-weight:800;color:var(--ink2)}
-.week b{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;background:var(--bg);border:2px solid var(--line);margin-bottom:4px;color:var(--on)}
-.week b svg{width:16px;height:16px}
-.week b.on{background:var(--sun);border-color:var(--sun)}
-.week b.today{border-color:var(--sky);border-width:3px}
-.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;overflow-x:auto;padding-bottom:4px}
-.cal i{width:16px;height:16px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
-.cal i.a1{background:var(--sky);opacity:.45;border-color:var(--sky)}
-.cal i.a2{background:var(--sky);border-color:var(--sky)}
-.cal i.a3{background:var(--sun);border-color:var(--sun)}
+
+/* ---------- trilha ---------- */
+.level{padding:var(--s6) 0;border-top:1px solid var(--line)}
+.level:first-of-type{border-top:0}
+.level-h{display:flex;gap:var(--s4);align-items:flex-start}
+.level-n{font-family:var(--f-display);font-size:var(--fs-2xl);font-weight:600;line-height:1;color:var(--ink);min-width:1.1em;font-variant-numeric:tabular-nums}
+.level-n.lock{color:var(--ink-3)}
+.level-h h2{font-family:var(--f-display);font-size:var(--fs-xl);margin:0}
+.level-p{display:flex;align-items:center;gap:var(--s3);margin:var(--s3) 0 var(--s2);font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.level-p .bar{flex:1}
+.mod{margin:var(--s5) 0 var(--s1);font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.lessons{list-style:none;margin:0;padding:0}
+.lrow{position:relative;display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s2) var(--s2) var(--s1);border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink);transition:background var(--t-fast)}
+a.lrow:hover{background:var(--paper-2)}
+.lrow.cur{background:var(--accent-soft);border-radius:var(--r-md);border-bottom-color:transparent}
+.lrow.locked{color:var(--ink-3)}
+.lrow .t{flex:1;font-weight:600;line-height:1.3}
+.lrow .t small{display:block;font-weight:450;color:var(--ink-2);font-size:var(--fs-sm)}
+.lrow.locked .t small{color:var(--ink-3)}
+.node{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;flex:none;border:1px solid var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.node svg{width:14px;height:14px}
+.node.done{background:var(--gold);border-color:var(--gold);color:#1E3A52}
+.node.cur{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lrow .go{font-size:var(--fs-sm);font-weight:650;color:var(--ink)}
+
+/* ---------- hoje / progresso ---------- */
+.today{display:grid;gap:var(--s4)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2);text-align:center;font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.week b{display:flex;align-items:center;justify-content:center;aspect-ratio:1;max-width:40px;margin:0 auto 4px;border-radius:50%;border:1px solid var(--line);color:#1E3A52}
+.week b svg{width:14px;height:14px}
+.week b.on{background:var(--gold);border-color:var(--gold)}
+.week b.today{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px;overflow-x:auto;padding:2px 0 var(--s1)}
+.cal i{border-radius:2px;background:var(--line-soft)}
+.cal i.a1{background:var(--accent);opacity:.45}
+.cal i.a2{background:var(--accent)}
+.cal i.a3{background:var(--gold)}
 .cal i.f{visibility:hidden}
-.choice{display:grid;gap:10px}
-.choice button{text-align:left}
-.choice .btn{justify-content:flex-start;padding:14px 16px}
-.choice .btn small{display:block;font-weight:600;color:inherit;opacity:.85}
-.choice .btn[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--on)}
-label.fld{display:flex;flex-direction:column;gap:6px;font-weight:800;margin:10px 0}
-select,input[type=text],input[type=search]{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;min-height:48px}
-.toggle input{width:26px;height:26px;accent-color:var(--sky)}
-.ear-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
-.ear-ans .btn{flex-direction:column;min-height:70px}
-.ear-ans .btn small{font-weight:600;font-size:12px}
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
-#toast.show{opacity:1}
-.confirm{border:2px solid var(--errline);background:var(--errbg);color:var(--errink);border-radius:16px;padding:14px;margin-top:10px}
-.prog-list{display:grid;gap:12px}
-.chiplist{display:flex;flex-wrap:wrap;gap:6px}
-.chiplist span{background:var(--sun);color:var(--on);border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.flash{font-size:56px;font-weight:900;text-align:center;letter-spacing:-1px;margin:6px 0}
-.center{text-align:center}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding:0 0 var(--s2);border-bottom:1px solid var(--line)}
+.tbl td{padding:var(--s3) 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;width:5.5em}
+.tbl .bar{margin-top:6px}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--gold-soft);font-weight:650;font-size:var(--fs-sm)}
+.empty{padding:var(--s4) 0;color:var(--ink-2)}
+.empty b{display:block;color:var(--ink);margin-bottom:2px}
+.choice{display:grid;gap:var(--s2)}
+.choice .btn{height:auto;min-height:64px;justify-content:flex-start;text-align:left;padding:var(--s3) var(--s4);white-space:normal;line-height:1.3}
+.choice .btn small{display:block;font-weight:450;color:var(--ink-2);margin-top:2px}
 .done-card{text-align:center}
-.done-card .big{color:var(--ink)}
-@media (min-width:700px){
+.done-card .big{display:block;margin-bottom:var(--s2)}
+
+/* ---------- ajustes ---------- */
+.set{border-top:1px solid var(--line-soft)}
+.set-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line-soft)}
+.set-row .lbl{font-weight:600}
+.set-row .lbl small{display:block;font-weight:450;color:var(--ink-2);font-size:var(--fs-sm)}
+.set-row .seg{flex:none}
+.set-row.col{flex-direction:column;align-items:stretch}
+.ear-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s2);margin-top:var(--s3)}
+.ear-ans .btn{flex-direction:column;height:auto;min-height:64px;gap:2px;white-space:normal}
+.ear-ans .btn small{font-weight:450;font-size:var(--fs-xs);color:inherit;opacity:.8}
+
+/* ---------- responsivo ---------- */
+@media (min-width:720px){
+  main{padding:var(--s8) var(--s8) calc(var(--h-tab) + var(--s12))}
   h1{font-size:38px}
-  .cname{font-size:42px}
-  main{padding-left:24px;padding-right:24px}
-  nav.tabs{left:50%;transform:translateX(-50%);max-width:620px;bottom:12px;border:1px solid var(--line);border-radius:20px;padding-bottom:0}
-  #toast{bottom:100px}
+  .metrics.four{grid-template-columns:repeat(4,1fr)}
+  .metrics.four .metric:nth-child(3){border-left:1px solid var(--line-soft);padding-left:var(--s4)}
+  .metrics.four .metric:nth-child(n+3){border-top:0}
+  .today{grid-template-columns:1.4fr 1fr;align-items:start}
+  .cname{font-size:40px}
 }
+@media (min-width:1024px){
+  .top{display:none}
+  .nav{top:0;right:auto;width:var(--w-side);border-top:0;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:var(--s5) var(--s3);background:var(--paper-2)}
+  .nav .brand{display:flex;padding:0 var(--s2) var(--s6)}
+  .nav-links{display:flex;flex-direction:column;gap:2px}
+  .nav-links a{flex-direction:row;justify-content:flex-start;gap:var(--s3);height:40px;padding:0 var(--s3);border-radius:var(--r-md);font-size:15px;color:var(--ink-2)}
+  .nav-links a:hover{background:var(--sand);color:var(--ink)}
+  .nav-links a svg{width:19px;height:19px}
+  .nav-links a[aria-current=page]{background:var(--sand);color:var(--ink)}
+  .nav-links a[aria-current=page]::before{top:10px;bottom:10px;left:0;right:auto;width:2px;height:auto;border-radius:0 2px 2px 0}
+  .nav .nav-foot{display:block;margin-top:auto;padding:var(--s3) var(--s2) 0;border-top:1px solid var(--line-soft)}
+  .nav .streak{display:inline-flex}
+  main{margin-left:var(--w-side);max-width:calc(var(--w-content) + 2*var(--s10));padding:var(--s10) var(--s10) var(--s12)}
+  body.wide main{max-width:none}
+  #toast{bottom:var(--s8)}
+}
+@media (min-width:1280px){ main{margin-left:calc(var(--w-side) + (100vw - var(--w-side) - var(--w-content) - 2*var(--s10)) / 2)} }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -197,21 +357,22 @@ select,input[type=text],input[type=search]{font:inherit;font-weight:700;color:va
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#/hoje" aria-label="Davii, início">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#7CC4EE"/><rect x="12" y="14" width="40" height="36" rx="5" fill="#FBF4E4"/><path d="M25.3 14v36M38.6 14v36" stroke="#1E3A52" stroke-width="2"/><rect x="21" y="14" width="8" height="21" rx="2" fill="#1E3A52"/><rect x="34.5" y="14" width="8" height="21" rx="2" fill="#F6C945" stroke="#1E3A52" stroke-width="1.5"/></svg>
-    Davii
-  </a>
+  <a class="brand" href="#/hoje" aria-label="Davii, início"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E3A52"/><rect x="6" y="8" width="20" height="17" rx="2" fill="#FBF4E4"/><path d="M12.7 8v17M19.3 8v17" stroke="#1E3A52" stroke-width="1"/><rect x="10.6" y="8" width="4.2" height="10" rx="1" fill="#1E3A52"/><rect x="17.2" y="8" width="4.2" height="10" rx="1" fill="#F6C945"/></svg> Davii</a>
   <span class="spacer"></span>
-  <a class="pill" id="streakTop" href="#/progresso" aria-label="Sequência de estudo"></a>
+  <a class="streak" id="streakTop" href="#/progresso"></a>
 </header>
-<main id="view" tabindex="-1"></main>
-<nav class="tabs" aria-label="Navegação principal">
-  <a href="#/trilha" data-tab="trilha"><span class="ic" data-icon="map"></span><span>Trilha</span></a>
-  <a href="#/hoje" data-tab="hoje"><span class="ic" data-icon="sun"></span><span>Hoje</span></a>
-  <a href="#/teclado" data-tab="teclado"><span class="ic" data-icon="keys"></span><span>Teclado</span></a>
-  <a href="#/progresso" data-tab="progresso"><span class="ic" data-icon="chart"></span><span>Progresso</span></a>
-  <a href="#/ajustes" data-tab="ajustes"><span class="ic" data-icon="gear"></span><span>Ajustes</span></a>
+<nav class="nav" aria-label="Navegação principal">
+  <a class="brand" href="#/hoje" aria-label="Davii, início"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E3A52"/><rect x="6" y="8" width="20" height="17" rx="2" fill="#FBF4E4"/><path d="M12.7 8v17M19.3 8v17" stroke="#1E3A52" stroke-width="1"/><rect x="10.6" y="8" width="4.2" height="10" rx="1" fill="#1E3A52"/><rect x="17.2" y="8" width="4.2" height="10" rx="1" fill="#F6C945"/></svg> Davii</a>
+  <div class="nav-links">
+    <a href="#/trilha" data-tab="trilha"><span data-icon="map"></span><span>Trilha</span></a>
+    <a href="#/hoje" data-tab="hoje"><span data-icon="sun"></span><span>Hoje</span></a>
+    <a href="#/teclado" data-tab="teclado"><span data-icon="keys"></span><span>Teclado</span></a>
+    <a href="#/progresso" data-tab="progresso"><span data-icon="chart"></span><span>Progresso</span></a>
+    <a href="#/ajustes" data-tab="ajustes"><span data-icon="gear"></span><span>Ajustes</span></a>
+  </div>
+  <div class="nav-foot"><a class="streak" id="streakSide" href="#/progresso"></a></div>
 </nav>
+<main id="view" tabindex="-1"></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -268,7 +429,7 @@ const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="non
 const STORE_KEY = 'davii:v1';
 function freshState() {
   return {
-    v: 1, created: dayKey(),
+    v: 2, created: dayKey(),
     prefs: { cifra: 'intl', sym: 'ascii', labels: 'both', pace: 'daily', paceChosen: false, goalDays: 5, bpm: 90, volume: 0.8, midi: true },
     completed: {}, skipTo: 0, quiz: { c: 0, t: 0 }, ear: { c: 0, t: 0, by: {} }, mastery: {}, history: {}, tests: {},
     train: { flashTypes: ['maj7', 'm7', '7', 'm7b5', 'dim7'], earTypes: ['maj7', 'm7', '7', 'm7b5', 'dim7'], i251: 0, mode251: 'maior', voice251: 'full' }
@@ -282,7 +443,8 @@ function mergeState(base, o) {
   if (!out.ear.by || typeof out.ear.by !== 'object') out.ear.by = {};
   if (!Array.isArray(out.train.flashTypes) || !out.train.flashTypes.length) out.train.flashTypes = base.train.flashTypes.slice();
   if (!Array.isArray(out.train.earTypes) || out.train.earTypes.length < 2) out.train.earTypes = base.train.earTypes.slice();
-  out.skipTo = Math.max(0, Math.min(4, Number(out.skipTo) || 0));
+  if ((Number(o.v) || 1) < 2) { out.skipTo = Math.max(0, (Number(o.skipTo) || 0) - 1); out.tests = {}; out.v = 2; }
+  out.skipTo = Math.max(0, Math.min(3, Number(out.skipTo) || 0));
   return out;
 }
 function loadState() {
@@ -619,6 +781,13 @@ const AudioE = {
     } catch (e) { return false; }
   },
   setVol(v) { if (this.out) this.out.gain.value = v; },
+  click(t, accent, dest) {
+    if (!this.init()) return;
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = accent ? 1760 : 1320;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(accent ? 0.18 : 0.1, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    o.connect(g); g.connect(dest || this.out); o.start(t); o.stop(t + 0.06);
+  },
   note(midi, when = 0, opt = {}) {
     if (!this.init()) return null;
     const c = this.ctx, t = Math.max(when, c.currentTime + 0.005);
@@ -632,7 +801,9 @@ const AudioE = {
     g.gain.exponentialRampToValueAtTime(vel * 0.3, t + 0.005);
     g.gain.exponentialRampToValueAtTime(vel * 0.11, t + 0.28);
     g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-    lp.connect(g); g.connect(this.out);
+    const gate = c.createGain();
+    lp.connect(g); g.connect(gate); gate.connect(opt.dest || this.out);
+    if (opt.dur) { gate.gain.setValueAtTime(1, t + opt.dur); gate.gain.setTargetAtTime(0.0001, t + opt.dur, 0.04); }
     const parts = [[1, 1, 'triangle', 0], [1, 0.45, 'sine', 5], [2, 0.32, 'sine', -4], [3, 0.12, 'sine', 3], [4, 0.06, 'sine', 0], [6, 0.025, 'sine', 0]];
     const oscs = [];
     for (const [mul, amp, type, det] of parts) {
@@ -653,30 +824,65 @@ const AudioE = {
     };
   }
 };
+const GROOVES = {
+  halves: { n: 'mínimas', hits: [0, 2], len: 1.7 },
+  charleston: { n: 'Charleston', hits: [0, 1.5], len: 0.35 },
+  antecipa: { n: 'antecipação', hits: [1.5], ant: true, len: 0.35 },
+  bossa: { n: 'bossa', hits: [0, 1.5, 3], len: 0.4 }
+};
 const Player = {
-  timers: [],
-  stop() { this.timers.forEach(clearTimeout); this.timers = []; },
-  block(midis, at = 0) {
+  timers: [], bus: null, playing: false,
+  newBus() {
+    this.stop();
+    if (!AudioE.init()) { toast('Som indisponível neste navegador.'); return null; }
+    this.bus = AudioE.ctx.createGain(); this.bus.connect(AudioE.out);
+    return this.bus;
+  },
+  stop() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    if (this.bus && AudioE.ctx) { const b = this.bus, t = AudioE.ctx.currentTime; b.gain.setTargetAtTime(0, t, 0.03); setTimeout(() => { try { b.disconnect(); } catch (e) { } }, 400); }
+    this.bus = null;
+    if (this.playing) { this.playing = false; document.dispatchEvent(new Event('davii:stop')); }
+  },
+  block(midis, at = 0, dest, dur) {
     if (!AudioE.init()) { toast('Som indisponível neste navegador.'); return; }
     const t = AudioE.ctx.currentTime + 0.03 + at, n = midis.length;
-    [...midis].sort((a, b) => a - b).forEach((m, i) => AudioE.note(m, t + i * 0.009, { vel: 0.8 / Math.sqrt(Math.max(1, n / 2.5)) }));
+    [...midis].sort((a, b) => a - b).forEach((m, i) => AudioE.note(m, t + i * 0.009, { vel: 0.8 / Math.sqrt(Math.max(1, n / 2.5)), dest, dur }));
   },
-  arp(midis, bpm = S.prefs.bpm, at = 0, span) {
+  arp(midis, bpm = S.prefs.bpm, at = 0, span, dest) {
     if (!AudioE.init()) { toast('Som indisponível neste navegador.'); return; }
     const ms = [...midis].sort((a, b) => a - b), step = span ? span / ms.length : 60 / bpm / 2;
     const t = AudioE.ctx.currentTime + 0.03 + at;
-    ms.forEach((m, i) => AudioE.note(m, t + i * step, { vel: 0.6 }));
+    ms.forEach((m, i) => AudioE.note(m, t + i * step, { vel: 0.6, dest }));
     return ms.length * step;
   },
+  later(fn, sec) { this.timers.push(setTimeout(fn, Math.max(0, sec * 1000))); },
   seq(list, bpm = S.prefs.bpm, onStep, mode = 'block') {
-    this.stop();
-    if (!AudioE.init()) { toast('Som indisponível neste navegador.'); return; }
+    const bus = this.newBus(); if (!bus) return;
+    this.playing = true;
     const dur = 60 / bpm * 2;
     list.forEach((ms, i) => {
-      if (mode === 'arp') this.arp(ms, bpm, i * dur, dur * 0.9); else this.block(ms, i * dur);
-      if (onStep) this.timers.push(setTimeout(() => onStep(i), i * dur * 1000 + 30));
+      if (mode === 'arp') this.arp(ms, bpm, i * dur, dur * 0.9, bus); else this.block(ms, i * dur, bus);
+      if (onStep) this.later(() => onStep(i), i * dur + 0.03);
     });
-    if (onStep) this.timers.push(setTimeout(() => onStep(-1), list.length * dur * 1000 + 200));
+    this.later(() => { if (onStep) onStep(-1); this.playing = false; document.dispatchEvent(new Event('davii:stop')); }, list.length * dur + 0.2);
+  },
+  /* Acompanhamento: metrônomo + baixo nos tempos 1 e 3 + acordes no padrão rítmico */
+  groove(list, key = 'charleston', bpm = S.prefs.bpm, onStep) {
+    const bus = this.newBus(); if (!bus) return;
+    this.playing = true;
+    const G = GROOVES[key] || GROOVES.charleston, beat = 60 / bpm, bar = 4 * beat;
+    const t0 = AudioE.ctx.currentTime + 0.15, start = bar;           // 1 compasso de contagem
+    for (let b = 0; b < 4; b++) AudioE.click(t0 + b * beat, b === 0, bus);
+    list.forEach((c, i) => {
+      const tb = start + i * bar;
+      for (let b = 0; b < 4; b++) AudioE.click(t0 + tb + b * beat, b === 0, bus);
+      if (c.root != null) { const bm = place(c.root, 36); [0, 2].forEach(b => AudioE.note(bm, t0 + tb + b * beat, { vel: 0.75, dest: bus, dur: beat * 1.8 })); }
+      if (G.ant) { if (i === 0) this.block(c.midis, tb + 0.12, bus, beat * G.len * 2); if (list[i + 1]) this.block(list[i + 1].midis, tb + 3.5 * beat + 0.12, bus, beat * G.len * 2); }
+      G.hits.forEach(h => this.block(c.midis, tb + h * beat + 0.12, bus, beat * G.len * (h === 0 && key === 'halves' ? 1 : 1)));
+      if (onStep) this.later(() => onStep(i), tb + 0.15);
+    });
+    this.later(() => { if (onStep) onStep(-1); this.playing = false; document.dispatchEvent(new Event('davii:stop')); }, start + list.length * bar + 0.4);
   }
 };
 
@@ -838,240 +1044,49 @@ window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTi
    CONTEÚDO DO CURSO — edite e amplie aqui.
    Formato de cada aula:
    { id, t: título, min: minutos, goal: objetivo (1 frase),
-     text: [parágrafos], chords: [acordes mostrados no teclado],
+     text: [parágrafos], pr: [passos de "Como praticar"], groove: 'charleston'|'antecipa'|'bossa'|'halves' (opcional),
+     chords: [acordes mostrados no teclado],
      ex: { prompt, items: [alvos do exercício] }, quiz: [{ q, o: [opções], a: índice certo (padrão 0), e: explicação }] }
    Acordes:  { r:'C', t:'maj7', v:'close'|'shell137'|'shell173'|'guide37'|'guide73'|'rootlessA'|'rootlessB'|'quartal'|'drop2'|'drop24'|'ust', inv:0-3, bass:true, tri:'2', d:'descrição' }
-   Notas livres: { n:['C4','E4'], fns:['1','3'], title:'...', d:'...' }   Escala: { scale:'G' }
+   Notas livres: { n:['C4','E4'], fns:['1','3'], title:'...', d:'...' } (com r e t, as funções são calculadas)   Escala: { scale:'G' }
    Itens de exercício: um acorde (acima), { notes:['D','F#'], label:'...' } ou { scale:'D' }. bass:true exige a nota do baixo.
    No texto: {C:maj7} vira cifra no estilo escolhido; **negrito**.
-   Aulas sem text/quiz (esqueleto) ganham texto padrão, exercício e quiz automáticos.
+   Aulas sem text/quiz ganham texto padrão, exercício e quiz automáticos.
    ========================================================= */
 const COURSE = [
 {
-  id: 'n1', t: 'Iniciante', d: 'O teclado, a escala maior, intervalos, tríades e tétrades.',
+  id: 'n2', t: 'Básico', d: 'Revisão das tétrades, inversões, campo harmônico, ii-V-I e shell voicings.',
   modules: [
-  { t: 'O teclado e as notas', lessons: [
-    { id: '1-1-1', t: 'Conhecendo o teclado', min: 5,
-      goal: 'Encontrar qualquer tecla branca a partir dos grupos de teclas pretas.',
+  { t: 'Revisão rápida', lessons: [
+    { id: '2-0-1', t: 'As 5 tétrades do jazz', min: 8,
+      goal: 'Montar maj7, 7, m7, m7(b5) e dim7 a partir de qualquer nota.',
       text: [
-        'As teclas pretas aparecem em grupos de **2** e de **3**. Esse desenho se repete por todo o teclado: é o seu mapa.',
-        'O **Dó (C)** é a tecla branca logo à esquerda do grupo de 2 pretas. A partir dele as brancas seguem: C D E F G A B — Dó, Ré, Mi, Fá, Sol, Lá, Si.',
-        'No jazz usamos as letras (cifras). Aqui no app, **C4** é o Dó central do piano.'
+        'Quase toda a harmonia do jazz usa **cinco acordes de quatro notas**. Todos partem da fundamental e empilham terças.',
+        '**maj7** = 1 3 5 7 · **7** = 1 3 5 b7 · **m7** = 1 b3 5 b7 · **m7(b5)** = 1 b3 b5 b7 · **dim7** = 1 b3 b5 bb7.',
+        'Atalho: comece no maj7 e abaixe uma nota por vez — a 7ª (vira **7**), a 3ª (vira **m7**), a 5ª (vira **m7(b5)**) e de novo a 7ª (vira **dim7**).',
+        'Cifras: {C:maj7}, {C:7}, {C:m7}, {C:m7b5}, {C:dim7}. Troque entre o estilo internacional e o brasileiro em Ajustes.'
       ],
-      chords: [
-        { n: ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'], title: 'Teclas brancas', d: 'C D E F G A B' },
-        { n: ['C3', 'C4', 'C5'], title: 'Todos os Dós', d: 'À esquerda do grupo de 2 pretas' },
-        { n: ['F3', 'F4'], title: 'Os Fás', d: 'À esquerda do grupo de 3 pretas' }
-      ],
-      ex: { prompt: 'Toque a nota pedida e confira.', items: [
-        { notes: ['C'], label: 'Encontre um Dó (C)' }, { notes: ['F'], label: 'Encontre um Fá (F)' },
-        { notes: ['A'], label: 'Encontre um Lá (A)' }, { notes: ['E'], label: 'Encontre um Mi (E)' } ] },
+      pr: ['Toque os cinco acordes a partir de C, abaixando uma nota por vez.', 'Repita a partir de F e de G.', 'Diga o nome de cada acorde em voz alta enquanto toca.'],
+      chords: [{ r: 'C', t: 'maj7', d: 'Ponto de partida' }, { r: 'C', t: '7', d: 'Abaixe a 7ª' }, { r: 'C', t: 'm7', d: 'Abaixe a 3ª' }, { r: 'C', t: 'm7b5', d: 'Abaixe a 5ª' }, { r: 'C', t: 'dim7', d: 'Abaixe a 7ª de novo' }],
+      ex: { prompt: 'Monte a sequência a partir de F.', items: [{ r: 'F', t: 'maj7' }, { r: 'F', t: '7' }, { r: 'F', t: 'm7' }, { r: 'F', t: 'm7b5' }] },
       quiz: [
-        { q: 'O Dó (C) fica…', o: ['à esquerda do grupo de 2 pretas', 'à direita do grupo de 3 pretas', 'entre duas pretas quaisquer'], e: 'Procure o par de pretas: a branca logo à esquerda dele é o Dó.' },
-        { q: 'Qual letra representa o Sol?', o: ['G', 'S', 'D', 'A'], e: 'A=Lá, B=Si, C=Dó, D=Ré, E=Mi, F=Fá, G=Sol.' },
-        { q: 'De um Dó até o próximo, quantas notas diferentes existem (brancas + pretas)?', o: ['12', '7', '8'], e: 'São 7 brancas + 5 pretas = 12 notas.' } ] },
-    { id: '1-1-2', t: 'Sustenidos, bemóis e enarmonia', min: 6,
-      goal: 'Dar nome às teclas pretas com sustenido (#) e bemol (b).',
-      text: [
-        '**Sustenido (#)** sobe meio tom: C# é a tecla logo à direita do C.',
-        '**Bemol (b)** desce meio tom: Db é a tecla logo à esquerda do D.',
-        'C# e Db são a **mesma tecla** com nomes diferentes: isso é **enarmonia**. O nome certo depende da tonalidade: em {F:7} a 7ª é Eb (e não D#), porque as letras seguem a sequência F-A-C-E.',
-        'Também há enarmonia em teclas brancas: E# soa como F e Cb soa como B.'
-      ],
-      chords: [
-        { n: ['C#4', 'D#4', 'F#4', 'G#4', 'A#4'], title: 'Pretas com sustenido', d: 'C# D# F# G# A#' },
-        { n: ['Db4', 'Eb4', 'Gb4', 'Ab4', 'Bb4'], title: 'As mesmas, com bemol', d: 'Db Eb Gb Ab Bb' },
-        { n: ['C4', 'C#4'], title: 'C e C#', d: 'Meio tom acima' }
-      ],
-      ex: { prompt: 'Toque a tecla pedida.', items: [
-        { notes: ['F#'], label: 'Toque F# (Fá sustenido)' }, { notes: ['Bb'], label: 'Toque Bb (Si bemol)' },
-        { notes: ['Eb'], label: 'Toque Eb (Mi bemol)' }, { notes: ['C#'], label: 'Toque C# (Dó sustenido)' } ] },
-      quiz: [
-        { q: 'Db é a mesma tecla que…', o: ['C#', 'D#', 'C'], e: 'Db fica meio tom abaixo de D, que é o mesmo lugar de C#.' },
-        { q: 'O bemol leva a nota…', o: ['meio tom abaixo', 'meio tom acima', 'um tom acima'], e: 'Bemol desce, sustenido sobe.' },
-        { q: 'Na escala de F maior, a 4ª nota se escreve…', o: ['Bb', 'A#'], e: 'As letras não se repetem: F G A Bb C D E.' } ] }
-  ] },
-  { t: 'Escala maior e intervalos', lessons: [
-    { id: '1-2-1', t: 'A escala maior', min: 8,
-      goal: 'Montar a escala maior de qualquer tom com a fórmula T T S T T T S.',
-      text: [
-        '**Semitom (S)** é a distância de uma tecla para a vizinha mais próxima. **Tom (T)** são dois semitons.',
-        'A escala maior segue a fórmula **T T S T T T S**. Em C: C D E F G A B C — só teclas brancas.',
-        'Em G maior aparece um sustenido: G A B C D E F#. Em F maior, um bemol: F G A Bb C D E.',
-        'Cada nota recebe um número (**grau**) de 1 a 7. Os acordes de jazz são construídos com esses números.'
-      ],
-      chords: [{ scale: 'C' }, { scale: 'G' }, { scale: 'F' }, { scale: 'D' }, { scale: 'Bb' }],
-      ex: { prompt: 'Toque todas as notas da escala (em qualquer oitava).', items: [{ scale: 'D', label: 'Escala de D maior (7 notas)' }, { scale: 'Eb', label: 'Escala de Eb maior (7 notas)' }] },
-      quiz: [
-        { q: 'Qual é a fórmula da escala maior?', o: ['T T S T T T S', 'T S T T S T T', 'T T T S T T S'], e: 'Os semitons ficam entre os graus 3-4 e 7-8.' },
-        { q: 'Qual nota é alterada na escala de G maior?', o: ['F#', 'Bb', 'C#'], e: 'G A B C D E F# G.' },
-        { q: 'Qual é o 5º grau de C maior?', o: ['G', 'F', 'A'], e: 'C(1) D(2) E(3) F(4) G(5).' } ] },
-    { id: '1-2-2', t: 'Intervalos', min: 8,
-      goal: 'Reconhecer intervalos de 2ª a 8ª a partir de uma nota.',
-      text: [
-        '**Intervalo** é a distância entre duas notas. Contamos pelas letras (C→E = 3ª) e medimos em semitons.',
-        'Da fundamental da escala maior: 2ª maior (2 semitons), 3ª maior (4), 4ª justa (5), 5ª justa (7), 6ª maior (9), 7ª maior (11) e 8ª (12).',
-        'Abaixando meio tom: **3ª menor** (b3, 3 semitons) e **7ª menor** (b7, 10). Essas duas mudam o caráter dos acordes.',
-        'O **trítono** (6 semitons, b5 ou #4) é o intervalo da tensão do acorde dominante.'
-      ],
-      chords: [
-        { n: ['C4', 'E4'], fns: ['1', '3'], title: '3ª maior', d: 'C–E: 4 semitons' },
-        { n: ['C4', 'Eb4'], fns: ['1', 'b3'], title: '3ª menor', d: 'C–Eb: 3 semitons' },
-        { n: ['C4', 'G4'], fns: ['1', '5'], title: '5ª justa', d: 'C–G: 7 semitons' },
-        { n: ['C4', 'Bb4'], fns: ['1', 'b7'], title: '7ª menor', d: 'C–Bb: 10 semitons' },
-        { n: ['C4', 'B4'], fns: ['1', '7'], title: '7ª maior', d: 'C–B: 11 semitons' },
-        { n: ['C4', 'F#4'], fns: ['1', '#4'], title: 'Trítono', d: 'C–F#: 6 semitons' }
-      ],
-      ex: { prompt: 'Toque as duas notas do intervalo.', items: [
-        { notes: ['D', 'F#'], label: 'D e a 3ª maior acima' }, { notes: ['A', 'C'], label: 'A e a 3ª menor acima' },
-        { notes: ['G', 'F'], label: 'G e a 7ª menor acima' }, { notes: ['E', 'B'], label: 'E e a 5ª justa acima' } ] },
-      quiz: [
-        { q: 'Quantos semitons tem uma 3ª menor?', o: ['3', '4', '2'], e: 'C–Eb: C#, D, Eb = 3 semitons.' },
-        { q: 'De C até B temos uma…', o: ['7ª maior', '7ª menor', '6ª maior'], e: 'B fica meio tom abaixo da oitava: 7ª maior.' },
-        { q: 'Qual intervalo tem 6 semitons?', o: ['Trítono', '5ª justa', '4ª justa'], e: 'Três tons inteiros: o trítono.' } ] },
-    { id: '1-2-3', t: 'Empilhando terças', min: 6,
-      goal: 'Entender que os acordes nascem de terças empilhadas.',
-      text: [
-        'Pegue uma nota da escala, pule a próxima e pegue a seguinte: isso é empilhar **terças**. Em C: C-E-G-B-D-F-A.',
-        '3ª maior + 3ª menor = tríade **maior**. Menor + maior = **menor**. Menor + menor = **diminuta**. Maior + maior = **aumentada**.',
-        'Depois da 7ª, as terças seguintes são as **extensões**: 9ª (= 2ª), 11ª (= 4ª) e 13ª (= 6ª) uma oitava acima.'
-      ],
-      chords: [
-        { n: ['C4', 'E4', 'G4', 'B4', 'D5', 'F5', 'A5'], fns: ['1', '3', '5', '7', '9', '11', '13'], title: 'Terças empilhadas em C', d: '1 3 5 7 9 11 13' },
-        { r: 'C', t: 'M' }, { r: 'C', t: 'maj7' }
-      ],
-      ex: { prompt: 'Empilhe terças usando só as teclas brancas (escala de C).', items: [
-        { notes: ['F', 'A', 'C'], label: 'A partir de F: 3 notas' }, { notes: ['G', 'B', 'D', 'F'], label: 'A partir de G: 4 notas' }, { notes: ['D', 'F', 'A', 'C'], label: 'A partir de D: 4 notas' } ] },
-      quiz: [
-        { q: 'Empilhando terças a partir de D na escala de C maior, temos…', o: ['D F A', 'D E F', 'D F# A'], e: 'Pule uma nota a cada passo: D (E) F (G) A.' },
-        { q: '3ª maior + 3ª menor forma uma tríade…', o: ['maior', 'menor', 'diminuta'], e: 'C-E (maior) + E-G (menor) = C maior.' },
-        { q: 'As extensões 9, 11 e 13 são…', o: ['a 2ª, a 4ª e a 6ª uma oitava acima', 'notas fora da escala', 'só usadas na música clássica'], e: '9 = 2+7, 11 = 4+7, 13 = 6+7.' } ] }
-  ] },
-  { t: 'Tríades', lessons: [
-    { id: '1-3-1', t: 'Tríade maior', min: 6,
-      goal: 'Montar a tríade maior em qualquer tom: 1, 3, 5.',
-      text: [
-        'Fórmula: **fundamental + 3ª maior (4 semitons) + 5ª justa (7 semitons)**.',
-        'Som estável e brilhante. A cifra é só a letra: {C:M}, {F:M}, {G:M}.',
-        'Dica: C, F e G usam só teclas brancas; D, E e A têm a 3ª preta; Db, Eb e Ab têm a 3ª branca.'
-      ],
-      chords: [{ r: 'C', t: 'M' }, { r: 'F', t: 'M' }, { r: 'D', t: 'M' }, { r: 'Eb', t: 'M' }, { r: 'A', t: 'M' }],
-      ex: { prompt: 'Monte a tríade maior.', items: [{ r: 'D', t: 'M' }, { r: 'E', t: 'M' }, { r: 'Ab', t: 'M' }, { r: 'B', t: 'M' }] },
-      quiz: [
-        { q: 'Quais notas formam {D:M}?', o: ['D F# A', 'D F A', 'D G A'], e: 'D + 4 semitons = F#; D + 7 = A.' },
-        { q: 'A tríade maior tem…', o: ['3ª maior e 5ª justa', '3ª menor e 5ª justa', '3ª maior e 5ª aumentada'] },
-        { q: 'Qual é a 3ª de {E:M}?', o: ['G#', 'G', 'A'], e: 'E F F# G G#: 4 semitons.' } ] },
-    { id: '1-3-2', t: 'Tríade menor', min: 6,
-      goal: 'Transformar um acorde maior em menor abaixando a 3ª.',
-      text: [
-        'Fórmula: **1, b3, 5**. Basta abaixar a 3ª meio tom: C-E-G vira C-Eb-G.',
-        'Som mais escuro e melancólico. Cifra: {C:m}, {A:m}.',
-        'A 5ª não muda: maior e menor diferem só na 3ª.'
-      ],
-      chords: [{ r: 'C', t: 'm' }, { r: 'D', t: 'm' }, { r: 'E', t: 'm' }, { r: 'F', t: 'm' }, { r: 'A', t: 'm' }],
-      ex: { prompt: 'Monte a tríade menor.', items: [{ r: 'G', t: 'm' }, { r: 'B', t: 'm' }, { r: 'F#', t: 'm' }, { r: 'C', t: 'm' }] },
-      quiz: [
-        { q: 'Quais notas formam {A:m}?', o: ['A C E', 'A C# E', 'A C Eb'] },
-        { q: 'O que muda de maior para menor?', o: ['A 3ª desce meio tom', 'A 5ª desce meio tom', 'A fundamental sobe'] },
-        { q: 'A 3ª de {F#:m} é…', o: ['A', 'A#', 'G'], e: 'F# + 3 semitons = A.' } ] },
-    { id: '1-3-3', t: 'Diminuta e aumentada', min: 7,
-      goal: 'Reconhecer as tríades diminuta (1 b3 b5) e aumentada (1 3 #5).',
-      text: [
-        '**Diminuta**: duas 3ªs menores — 1, b3, b5. Som tenso, de passagem. Cifra: {C:dim}.',
-        '**Aumentada**: duas 3ªs maiores — 1, 3, #5. Som suspenso, "sonhador". Cifra: {C:aug}.',
-        'Na escala maior, a tríade diminuta aparece no 7º grau: B-D-F em C.'
-      ],
-      chords: [{ r: 'B', t: 'dim' }, { r: 'C', t: 'dim' }, { r: 'C', t: 'aug' }, { r: 'F', t: 'aug' }],
-      ex: { prompt: 'Monte a tríade.', items: [{ r: 'D', t: 'dim' }, { r: 'C#', t: 'dim' }, { r: 'G', t: 'aug' }, { r: 'Eb', t: 'aug' }] },
-      quiz: [
-        { q: 'Quais notas formam {B:dim}?', o: ['B D F', 'B D F#', 'B D# F#'] },
-        { q: 'A tríade aumentada é formada por…', o: ['duas 3ªs maiores', 'duas 3ªs menores', '3ª menor e 4ª justa'] },
-        { q: 'Qual tríade aparece no 7º grau da escala maior?', o: ['Diminuta', 'Aumentada', 'Menor'] } ] }
-  ] },
-  { t: 'Tétrades', lessons: [
-    { id: '1-4-1', t: 'Acorde de 7ª maior', min: 7,
-      goal: 'Montar o acorde maj7: 1, 3, 5, 7.',
-      text: [
-        'Acrescente à tríade maior a **7ª maior**, meio tom abaixo da oitava.',
-        'Som suave e aberto: é o acorde de repouso (I) do jazz.',
-        'Cifras: **Cmaj7** (internacional) ou **C7M** (brasileira). Escolha o estilo em Ajustes.'
-      ],
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'F', t: 'maj7' }, { r: 'G', t: 'maj7' }, { r: 'Eb', t: 'maj7' }, { r: 'D', t: 'maj7' }],
-      ex: { prompt: 'Monte o acorde maj7.', items: [{ r: 'A', t: 'maj7' }, { r: 'Bb', t: 'maj7' }, { r: 'E', t: 'maj7' }, { r: 'Ab', t: 'maj7' }] },
-      quiz: [
-        { q: 'Quais notas formam {F:maj7}?', o: ['F A C E', 'F A C Eb', 'F Ab C E'] },
-        { q: 'A 7ª maior fica…', o: ['meio tom abaixo da oitava', 'um tom abaixo da oitava', 'um tom e meio abaixo da oitava'] },
-        { q: 'Qual é a 7ª de {G:maj7}?', o: ['F#', 'F', 'E'] } ] },
-    { id: '1-4-2', t: 'Acorde menor com 7ª', min: 7,
-      goal: 'Montar o acorde m7: 1, b3, 5, b7.',
-      text: [
-        'Tríade menor + **7ª menor** (um tom abaixo da oitava).',
-        'Som macio e versátil: é o "ii" do famoso ii-V-I.',
-        'Cifra igual nos dois estilos: {D:m7}.'
-      ],
-      chords: [{ r: 'D', t: 'm7' }, { r: 'A', t: 'm7' }, { r: 'E', t: 'm7' }, { r: 'C', t: 'm7' }, { r: 'G', t: 'm7' }],
-      ex: { prompt: 'Monte o acorde m7.', items: [{ r: 'F', t: 'm7' }, { r: 'B', t: 'm7' }, { r: 'C#', t: 'm7' }, { r: 'Eb', t: 'm7' }] },
-      quiz: [
-        { q: 'Quais notas formam {D:m7}?', o: ['D F A C', 'D F# A C', 'D F A C#'] },
-        { q: 'A 7ª do acorde m7 é…', o: ['menor (b7)', 'maior (7)', 'diminuta (bb7)'] },
-        { q: 'Quais notas formam {E:m7}?', o: ['E G B D', 'E G# B D', 'E G B D#'] } ] },
-    { id: '1-4-3', t: 'Acorde dominante', min: 8,
-      goal: 'Montar o dominante (1, 3, 5, b7) e ouvir o trítono.',
-      text: [
-        'Tríade **maior** + **7ª menor**. Cifra: {G:7}.',
-        'Entre a 3ª e a b7 existe um **trítono**: é essa tensão que "pede" resolução.',
-        '{G:7} (V) resolve em {C:maj7} (I): o B sobe para C e o F desce para E.'
-      ],
-      chords: [{ r: 'G', t: '7' }, { r: 'C', t: '7' }, { r: 'D', t: '7' }, { r: 'F', t: '7' }, { r: 'Bb', t: '7' }],
-      ex: { prompt: 'Monte o dominante.', items: [{ r: 'A', t: '7' }, { r: 'E', t: '7' }, { r: 'Eb', t: '7' }, { r: 'B', t: '7' }] },
-      quiz: [
+        { q: 'De maj7 para 7, o que muda?', o: ['A 7ª desce meio tom', 'A 3ª desce meio tom', 'A 5ª desce meio tom'] },
         { q: 'Quais notas formam {G:7}?', o: ['G B D F', 'G B D F#', 'G Bb D F'] },
-        { q: 'O trítono do dominante fica entre…', o: ['a 3ª e a 7ª', 'a fundamental e a 5ª', 'a 5ª e a 7ª'] },
-        { q: '{G:7} normalmente resolve em…', o: ['C', 'D', 'F#'] } ] },
-    { id: '1-4-4', t: 'Meio-diminuto', min: 7,
-      goal: 'Montar o meio-diminuto: 1, b3, b5, b7.',
-      text: [
-        'Tríade **diminuta** + **7ª menor**. Cifras: **Cm7b5** ou **Cø** (internacional) e **Cm7(b5)** (brasileira).',
-        'Aparece no 7º grau da escala maior ({B:m7b5} em C) e é o "ii" do ii-V-i menor.',
-        'Compare com o m7: só a 5ª desce meio tom.'
-      ],
-      chords: [{ r: 'B', t: 'm7b5' }, { r: 'D', t: 'm7b5' }, { r: 'E', t: 'm7b5' }, { r: 'F#', t: 'm7b5' }, { r: 'A', t: 'm7b5' }],
-      ex: { prompt: 'Monte o meio-diminuto.', items: [{ r: 'C', t: 'm7b5' }, { r: 'G', t: 'm7b5' }, { r: 'C#', t: 'm7b5' }, { r: 'F', t: 'm7b5' }] },
-      quiz: [
-        { q: 'Quais notas formam {B:m7b5}?', o: ['B D F A', 'B D F# A', 'B D F Ab'] },
-        { q: 'Qual a diferença entre m7 e m7(b5)?', o: ['A 5ª desce meio tom', 'A 3ª desce meio tom', 'A 7ª desce meio tom'] },
-        { q: 'Onde o meio-diminuto aparece na escala maior?', o: ['No 7º grau', 'No 2º grau', 'No 5º grau'] } ] },
-    { id: '1-4-5', t: 'Diminuto', min: 7,
-      goal: 'Montar o dim7: só terças menores empilhadas.',
-      text: [
-        'Fórmula: **1, b3, b5, bb7** — quatro notas separadas por 3ªs menores. É um acorde simétrico.',
-        'A bb7 soa como a 6ª maior, mas se escreve com a letra da 7ª: {C:dim7} = C Eb Gb Bbb.',
-        'Existem só **3** diminutos diferentes: o mesmo desenho se repete a cada 3 semitons.',
-        'Cifras: **Cdim7** (internacional) ou **C°7** (brasileira).'
-      ],
-      chords: [{ r: 'C', t: 'dim7' }, { r: 'B', t: 'dim7' }, { r: 'C#', t: 'dim7' }, { r: 'Eb', t: 'dim7', d: 'Mesmas teclas de Cdim7' }],
-      ex: { prompt: 'Monte o diminuto.', items: [{ r: 'D', t: 'dim7' }, { r: 'F#', t: 'dim7' }, { r: 'G#', t: 'dim7' }] },
-      quiz: [
-        { q: 'O acorde dim7 é formado por…', o: ['terças menores empilhadas', 'terças maiores empilhadas', 'quartas empilhadas'] },
-        { q: 'Quantos acordes diminutos diferentes existem?', o: ['3', '12', '4'] },
-        { q: '{C:dim7} tem as mesmas teclas de…', o: ['{Eb:dim7}', '{D:dim7}', '{C:m7b5}'] } ] }
-  ] }
-  ]
-},
-{
-  id: 'n2', t: 'Básico', d: 'Inversões, campo harmônico, ii-V-I e shell voicings.',
-  modules: [
+        { q: 'O acorde 1, b3, b5, b7 é o…', o: ['meio-diminuto', 'diminuto', 'menor com 7ª'], e: 'O diminuto teria bb7 em vez de b7.' } ] }
+  ] },
   { t: 'Inversões', lessons: [
     { id: '2-1-1', t: 'Inversões de tríades', min: 8,
       goal: 'Tocar a tríade em posição fundamental, 1ª e 2ª inversão.',
       text: [
         'Inverter é mudar qual nota fica no **baixo**, mantendo as mesmas notas.',
         '**Fundamental**: C-E-G. **1ª inversão**: E-G-C (3ª no baixo). **2ª inversão**: G-C-E (5ª no baixo).',
-        'Inversões deixam as mãos perto ao trocar de acorde — a base da boa condução de vozes.'
+        'Inversões deixam as mãos perto ao trocar de acorde — a base da boa condução de vozes.',
+        'Truque visual: na fundamental as notas ficam "uma sim, uma não"; nas inversões aparece um intervalo de 4ª, e a nota de cima desse intervalo é a fundamental.'
       ],
-      chords: [{ r: 'C', t: 'M' }, { r: 'C', t: 'M', inv: 1 }, { r: 'C', t: 'M', inv: 2 }, { r: 'F', t: 'M', inv: 1 }, { r: 'G', t: 'M', inv: 2 }],
+      pr: ['Toque C, C/E e C/G subindo e descendo.', 'Faça o mesmo com F e G.', 'Toque C → F/C → G/B → C: a mão quase não se move.'],
+      chords: [{ r: 'C', t: 'M' }, { r: 'C', t: 'M', inv: 1 }, { r: 'C', t: 'M', inv: 2 }, { r: 'F', t: 'M', inv: 2, d: 'F/C — perto de C' }, { r: 'G', t: 'M', inv: 1, d: 'G/B — perto de C' }],
       ex: { prompt: 'Monte com a nota certa no baixo (a mais grave).', items: [
-        { r: 'F', t: 'M', inv: 1, bass: true }, { r: 'D', t: 'm', inv: 2, bass: true }, { r: 'A', t: 'M', inv: 1, bass: true } ] },
+        { r: 'F', t: 'M', inv: 1, bass: true }, { r: 'D', t: 'm', inv: 2, bass: true }, { r: 'A', t: 'M', inv: 1, bass: true }, { r: 'Eb', t: 'M', inv: 2, bass: true } ] },
       quiz: [
         { q: 'Na 1ª inversão, qual nota fica no baixo?', o: ['A 3ª', 'A 5ª', 'A fundamental'] },
         { q: 'G–C–E é…', o: ['C em 2ª inversão', 'C em 1ª inversão', 'C em posição fundamental'] },
@@ -1081,11 +1096,13 @@ const COURSE = [
       text: [
         'Tétrades têm 4 posições: fundamental, 1ª (3ª no baixo), 2ª (5ª no baixo) e **3ª inversão** (7ª no baixo).',
         'Na 3ª inversão a 7ª fica embaixo e a fundamental logo acima: um intervalo de 2ª, um som bem "jazz".',
-        'Cifra com baixo: {C:maj7}/E, {G:7}/F.'
+        'Cifra com baixo: {C:maj7}/E, {G:7}/F.',
+        'No ii-V-I, escolher a inversão certa faz cada acorde ficar a poucos semitons do anterior: {D:m7} → {G:7}/B? Não precisa do baixo: basta a mão direita mudar pouco.'
       ],
+      pr: ['Toque {C:maj7} nas 4 posições, subindo pelo teclado.', 'Faça o mesmo com {D:m7} e {G:7}.', 'Toque {D:m7} (fundamental) → {G:7} (1ª inversão) → {C:maj7} (fundamental) e repare na mão parada.'],
       chords: [{ r: 'C', t: 'maj7' }, { r: 'C', t: 'maj7', inv: 1 }, { r: 'C', t: 'maj7', inv: 2 }, { r: 'C', t: 'maj7', inv: 3 }, { r: 'G', t: '7', inv: 3 }],
       ex: { prompt: 'Monte com a nota certa no baixo.', items: [
-        { r: 'D', t: 'm7', inv: 1, bass: true }, { r: 'G', t: '7', inv: 3, bass: true }, { r: 'F', t: 'maj7', inv: 2, bass: true } ] },
+        { r: 'D', t: 'm7', inv: 1, bass: true }, { r: 'G', t: '7', inv: 3, bass: true }, { r: 'F', t: 'maj7', inv: 2, bass: true }, { r: 'Bb', t: '7', inv: 1, bass: true } ] },
       quiz: [
         { q: 'Na 3ª inversão de {G:7}, o baixo é…', o: ['F', 'B', 'D'] },
         { q: 'Quantas posições tem uma tétrade?', o: ['4', '3', '5'] },
@@ -1097,8 +1114,10 @@ const COURSE = [
       text: [
         'Empilhe terças sobre cada grau da escala usando **só notas da tonalidade**.',
         'Em C: {C:M}, {D:m}, {E:m}, {F:M}, {G:M}, {A:m}, {B:dim}.',
-        'O padrão vale em qualquer tom: **I ii iii IV V vi vii°** (maiúsculo = maior, minúsculo = menor).'
+        'O padrão vale em qualquer tom: **I ii iii IV V vi vii°** (maiúsculo = maior, minúsculo = menor).',
+        'Decore a ordem das qualidades: **maior, menor, menor, maior, maior, menor, diminuta**.'
       ],
+      pr: ['Toque as 7 tríades de C subindo, só com teclas brancas.', 'Toque as 7 tríades de G (lembre do F#).', 'Toque I – vi – IV – V em C e em G.'],
       chords: [{ r: 'C', t: 'M', d: 'I' }, { r: 'D', t: 'm', d: 'ii' }, { r: 'E', t: 'm', d: 'iii' }, { r: 'F', t: 'M', d: 'IV' }, { r: 'G', t: 'M', d: 'V' }, { r: 'A', t: 'm', d: 'vi' }, { r: 'B', t: 'dim', d: 'vii°' }],
       ex: { prompt: 'Monte acordes do campo harmônico de G maior (G A B C D E F#).', items: [
         { r: 'A', t: 'm', label: 'O ii de G maior' }, { r: 'B', t: 'm', label: 'O iii de G maior' }, { r: 'D', t: 'M', label: 'O V de G maior' }, { r: 'F#', t: 'dim', label: 'O vii° de G maior' } ] },
@@ -1111,8 +1130,10 @@ const COURSE = [
       text: [
         'Com quatro notas: **Imaj7, iim7, iiim7, IVmaj7, V7, vim7, viim7(b5)**.',
         'Em C: {C:maj7}, {D:m7}, {E:m7}, {F:maj7}, {G:7}, {A:m7}, {B:m7b5}.',
+        'Só existe **um** dominante no campo maior: o V7. É ele que define a tonalidade.',
         'Esse é o vocabulário básico de quase todo standard de jazz.'
       ],
+      pr: ['Toque as 7 tétrades de C subindo e descendo.', 'Toque as de F (lembre do Bb).', 'Toque iii – vi – ii – V – I em C: {E:m7} {A:m7} {D:m7} {G:7} {C:maj7}.'],
       chords: [{ r: 'C', t: 'maj7', d: 'Imaj7' }, { r: 'D', t: 'm7', d: 'iim7' }, { r: 'E', t: 'm7', d: 'iiim7' }, { r: 'F', t: 'maj7', d: 'IVmaj7' }, { r: 'G', t: '7', d: 'V7' }, { r: 'A', t: 'm7', d: 'vim7' }, { r: 'B', t: 'm7b5', d: 'viim7(b5)' }],
       ex: { prompt: 'Monte acordes do campo harmônico de F maior (F G A Bb C D E).', items: [
         { r: 'G', t: 'm7', label: 'O ii de F maior' }, { r: 'C', t: '7', label: 'O V de F maior' }, { r: 'F', t: 'maj7', label: 'O I de F maior' }, { r: 'E', t: 'm7b5', label: 'O vii de F maior' } ] },
@@ -1126,11 +1147,12 @@ const COURSE = [
         '**Tônica (T)**: I, iii, vi — repouso.',
         '**Subdominante (SD)**: IV, ii — afastamento, preparação.',
         '**Dominante (D)**: V, vii — tensão que pede a volta à tônica.',
-        'No jazz, a sequência SD → D → T aparece o tempo todo: é o **ii-V-I**.'
+        'Acordes da mesma função podem se substituir: troque {C:maj7} por {A:m7}, ou {F:maj7} por {D:m7}. No jazz, SD → D → T aparece o tempo todo: é o **ii-V-I**.'
       ],
+      pr: ['Toque {F:maj7} → {G:7} → {C:maj7}.', 'Agora troque o IV pelo ii: {D:m7} → {G:7} → {C:maj7}.', 'Termine em {A:m7} em vez de {C:maj7} e ouça a "cadência de engano".'],
       chords: [{ r: 'C', t: 'maj7', d: 'Tônica (I)' }, { r: 'A', t: 'm7', d: 'Tônica (vi)' }, { r: 'F', t: 'maj7', d: 'Subdominante (IV)' }, { r: 'D', t: 'm7', d: 'Subdominante (ii)' }, { r: 'G', t: '7', d: 'Dominante (V)' }, { r: 'B', t: 'm7b5', d: 'Dominante (vii)' }],
       ex: { prompt: 'Monte o acorde de cada função em C maior.', items: [
-        { r: 'D', t: 'm7', label: 'Subdominante: o ii de C' }, { r: 'G', t: '7', label: 'Dominante: o V de C' }, { r: 'C', t: 'maj7', label: 'Tônica: o I de C' } ] },
+        { r: 'D', t: 'm7', label: 'Subdominante: o ii de C' }, { r: 'G', t: '7', label: 'Dominante: o V de C' }, { r: 'C', t: 'maj7', label: 'Tônica: o I de C' }, { r: 'A', t: 'm7', label: 'Tônica: o vi de C' } ] },
       quiz: [
         { q: 'Qual acorde tem função dominante em C maior?', o: ['{G:7}', '{F:maj7}', '{A:m7}'] },
         { q: '{A:m7} em C maior tem função de…', o: ['tônica', 'dominante', 'subdominante'] },
@@ -1142,8 +1164,9 @@ const COURSE = [
       text: [
         'O ii-V-I é a cadência mais comum do jazz. Em C: {D:m7} → {G:7} → {C:maj7}.',
         'Repare na **condução de vozes**: a 7ª de cada acorde desce meio tom e vira a 3ª do próximo (C → B, F → E).',
-        'Ouça a progressão com "Tocar todos" e depois monte cada acorde.'
+        'As fundamentais andam por **quintas descendentes** (D → G → C). É o movimento mais forte da harmonia tonal.'
       ],
+      pr: ['Ouça com "Tocar todos" e cante a nota que desce: C → B.', 'Toque os três acordes em posição fundamental, depois com {G:7} na 1ª inversão.', 'Repita em F e em Bb.'],
       chords: [{ r: 'D', t: 'm7', d: 'ii' }, { r: 'G', t: '7', d: 'V' }, { r: 'C', t: 'maj7', d: 'I' }],
       ex: { prompt: 'Monte o ii-V-I em F maior.', items: [{ r: 'G', t: 'm7', label: 'ii de F' }, { r: 'C', t: '7', label: 'V de F' }, { r: 'F', t: 'maj7', label: 'I de F' }] },
       quiz: [
@@ -1154,9 +1177,10 @@ const COURSE = [
       goal: 'Tocar o ii-V-i em tom menor.',
       text: [
         'Em menor, o ii vira **meio-diminuto** e o V costuma ganhar **b9**: {D:m7b5} → {G:7b9} → {C:m7}.',
-        'A b9 do G (Ab) vem da escala menor harmônica e dá a cor "dramática".',
+        'A b9 do G (Ab) vem da escala menor harmônica e dá a cor "dramática". Repare que o Ab já estava no {D:m7b5}.',
         'O i pode ser m7, m6 ou m(maj7). Experimente {C:m6} no final.'
       ],
+      pr: ['Ouça o ii-V-i e depois o ii-V-I maior, para comparar.', 'Toque {G:7b9} e ouça o Ab cair para G.', 'Repita em A menor e em D menor.'],
       chords: [{ r: 'D', t: 'm7b5', d: 'iiø' }, { r: 'G', t: '7b9', d: 'V7(b9)' }, { r: 'C', t: 'm7', d: 'i' }, { r: 'C', t: 'm6', d: 'i (variação)' }],
       ex: { prompt: 'Monte o ii-V-i em A menor.', items: [{ r: 'B', t: 'm7b5', label: 'iiø de A menor' }, { r: 'E', t: '7b9', label: 'V7(b9) de A menor' }, { r: 'A', t: 'm7', label: 'i de A menor' }] },
       quiz: [
@@ -1168,8 +1192,9 @@ const COURSE = [
       text: [
         'Ciclo das quintas (descendo): **C F Bb Eb Ab Db Gb B E A D G**.',
         'Truque: o V é a 5ª do tom; o ii é a 5ª do V. Em Eb: V = {Bb:7}, ii = {F:m7}.',
-        'Depois desta aula, treine um tom por dia em Teclado → ii-V-I.'
+        'Encadeando: o I de um tom vira o "ii" do próximo se você abaixar a 3ª e a 7ª. É assim que os standards passeiam pelos tons.'
       ],
+      pr: ['Escreva (ou diga) o ii-V-I dos 12 tons em voz alta.', 'Toque um tom por dia em Teclado → ii-V-I.', 'Tente fazer 4 tons seguidos sem parar, a 60 BPM.'],
       chords: [{ r: 'F', t: 'm7', d: 'ii de Eb' }, { r: 'Bb', t: '7', d: 'V de Eb' }, { r: 'Eb', t: 'maj7', d: 'I de Eb' }, { r: 'Eb', t: 'm7', d: 'ii de Db' }, { r: 'Ab', t: '7', d: 'V de Db' }, { r: 'Db', t: 'maj7', d: 'I de Db' }],
       ex: { prompt: 'Monte o ii-V-I em A maior.', items: [{ r: 'B', t: 'm7', label: 'ii de A' }, { r: 'E', t: '7', label: 'V de A' }, { r: 'A', t: 'maj7', label: 'I de A' }] },
       quiz: [
@@ -1183,8 +1208,9 @@ const COURSE = [
       text: [
         'A **3ª** e a **7ª** definem a qualidade do acorde; a 5ª pode sair sem prejuízo.',
         '**Shell A**: fundamental na mão esquerda; 3ª e 7ª na direita (1-3-7). **Shell B**: fundamental, depois 7ª e 3ª (1-7-3).',
-        'Pense na mão esquerda como o "baixista" e na direita como a "harmonia".'
+        'Pense na mão esquerda como o "baixista" e na direita como a "harmonia". Esse é o jeito de Bud Powell acompanhar.'
       ],
+      pr: ['Toque {C:maj7}, {C:7} e {C:m7} em shell A: só 3ª e 7ª mudam.', 'Repita em shell B.', 'Toque shells de maj7, m7 e 7 em F e G.'],
       chords: [{ r: 'C', t: 'maj7', v: 'shell137' }, { r: 'C', t: 'maj7', v: 'shell173' }, { r: 'D', t: 'm7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }],
       ex: { prompt: 'Monte só a fundamental, a 3ª e a 7ª.', items: [{ r: 'F', t: 'maj7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'E', t: 'm7', v: 'shell137' }] },
       quiz: [
@@ -1198,6 +1224,7 @@ const COURSE = [
         'A mão direita quase não se move: F-C → F-B → E-B. Só uma nota anda meio tom por vez.',
         'Toque devagar, ouvindo as 7ªs descerem para as 3ªs.'
       ],
+      pr: ['Toque só a mão direita: F-C, F-B, E-B.', 'Acrescente a fundamental na esquerda.', 'Comece pelo shell B: {D:m7} (1-7-3) → {G:7} (1-3-7) → {C:maj7} (1-7-3).'],
       chords: [{ r: 'D', t: 'm7', v: 'shell137', d: 'ii — 1-3-7' }, { r: 'G', t: '7', v: 'shell173', d: 'V — 1-7-3' }, { r: 'C', t: 'maj7', v: 'shell137', d: 'I — 1-3-7' }],
       ex: { prompt: 'Monte o ii-V-I em F com shells.', items: [{ r: 'G', t: 'm7', v: 'shell137', label: 'ii de F (1-3-7)' }, { r: 'C', t: '7', v: 'shell173', label: 'V de F (1-7-3)' }, { r: 'F', t: 'maj7', v: 'shell137', label: 'I de F (1-3-7)' }] },
       quiz: [
@@ -1211,12 +1238,28 @@ const COURSE = [
         'No meio-diminuto, a b5 é a cor característica: se quiser, troque a 3ª pela b5.',
         'Treine pelo ciclo das quintas em Teclado → ii-V-I, no modo Shell.'
       ],
+      pr: ['Toque o ii-V-i em C menor com shells.', 'Toque o ii-V-I em Eb e em Bb.', 'Faça 4 tons do ciclo em Teclado → ii-V-I (Shell).'],
       chords: [{ r: 'D', t: 'm7b5', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }, { r: 'C', t: 'm7', v: 'shell137' }, { r: 'F', t: 'm7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'Eb', t: 'maj7', v: 'shell137' }],
       ex: { prompt: 'Monte o ii-V-I em Bb com shells.', items: [{ r: 'C', t: 'm7', v: 'shell137', label: 'ii de Bb (1-3-7)' }, { r: 'F', t: '7', v: 'shell173', label: 'V de Bb (1-7-3)' }, { r: 'Bb', t: 'maj7', v: 'shell137', label: 'I de Bb (1-3-7)' }] },
       quiz: [
         { q: 'Num shell 1-3-7 de {D:m7b5}, quais notas ficam?', o: ['D F C', 'D Ab C', 'D F A'] },
         { q: 'O ciclo das quintas a partir de C é…', o: ['C F Bb Eb', 'C G D A', 'C D E F'] },
-        { q: 'O shell 1-3-7 de {Eb:maj7} é…', o: ['Eb G D', 'Eb G Db', 'Eb Bb D'] } ] }
+        { q: 'O shell 1-3-7 de {Eb:maj7} é…', o: ['Eb G D', 'Eb G Db', 'Eb Bb D'] } ] },
+    { id: '2-4-4', t: 'Primeiro acompanhamento no ritmo', min: 10, groove: 'halves',
+      goal: 'Acompanhar um I-vi-ii-V com shells em ritmo de mínimas.',
+      text: [
+        'Hora de tocar no tempo! Com shells e um ritmo simples você já acompanha uma música.',
+        'Ritmo de **mínimas**: um ataque no tempo 1 e outro no 3 de cada compasso. Conte 1-2-3-4 e toque no 1 e no 3.',
+        'A progressão I-vi-ii-V ({C:maj7} {A:m7} {D:m7} {G:7}) é o "turnaround" de centenas de músicas.',
+        'Use "Tocar no ritmo" para ouvir com metrônomo e baixo, e depois toque junto.'
+      ],
+      pr: ['Ouça o exemplo com "Tocar no ritmo" a 80 BPM.', 'Toque junto, segurando cada acorde dois tempos.', 'Aumente o andamento aos poucos até 120 BPM.'],
+      chords: [{ r: 'C', t: 'maj7', v: 'shell137', d: 'I' }, { r: 'A', t: 'm7', v: 'shell137', d: 'vi' }, { r: 'D', t: 'm7', v: 'shell137', d: 'ii' }, { r: 'G', t: '7', v: 'shell173', d: 'V' }],
+      ex: { prompt: 'Monte o I-vi-ii-V em F com shells.', items: [{ r: 'F', t: 'maj7', v: 'shell137', label: 'I de F (1-3-7)' }, { r: 'D', t: 'm7', v: 'shell137', label: 'vi de F (1-3-7)' }, { r: 'G', t: 'm7', v: 'shell137', label: 'ii de F (1-3-7)' }, { r: 'C', t: '7', v: 'shell173', label: 'V de F (1-7-3)' }] },
+      quiz: [
+        { q: 'No ritmo de mínimas, tocamos nos tempos…', o: ['1 e 3', '2 e 4', 'só no 4'] },
+        { q: 'O I-vi-ii-V em C é…', o: ['{C:maj7} {A:m7} {D:m7} {G:7}', '{C:maj7} {F:maj7} {G:7} {C:maj7}', '{C:maj7} {E:m7} {F:maj7} {G:7}'] },
+        { q: 'Para ganhar velocidade, o melhor é…', o: ['começar devagar e subir o andamento aos poucos', 'tocar rápido desde o início', 'pular os acordes difíceis'] } ] }
   ] }
   ]
 },
@@ -1224,36 +1267,183 @@ const COURSE = [
   id: 'n3', t: 'Intermediário', d: 'Rootless A e B, extensões, dominantes alterados e condução de vozes.',
   modules: [
   { t: 'Voicings sem fundamental', lessons: [
-    { id: '3-1-1', t: 'Rootless A (3-5-7-9)', min: 10, goal: 'Tocar maj7, m7 e 7 sem fundamental, começando pela 3ª.',
-      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessA' }, { r: 'C', t: 'maj9', v: 'rootlessA' }] },
-    { id: '3-1-2', t: 'Rootless B (7-9-3-5)', min: 10, goal: 'Tocar a forma B, começando pela 7ª.',
-      chords: [{ r: 'D', t: 'm9', v: 'rootlessB' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessB' }] },
-    { id: '3-1-3', t: 'ii-V-I com rootless', min: 12, goal: 'Encadear A → B → A no ii-V-I com movimento mínimo.',
-      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessA' }] }
+    { id: '3-1-1', t: 'Rootless A (3-5-7-9)', min: 10,
+      goal: 'Tocar maj7, m7 e 7 sem fundamental, começando pela 3ª.',
+      text: [
+        'Num grupo, o baixista toca a fundamental. O pianista pode **deixá-la de fora** e usar o dedo livre para uma cor: a 9ª e, no dominante, a 13ª.',
+        '**Forma A** começa pela 3ª: **3 – 5 – 7 – 9**. No dominante a 5ª vira 13: **3 – 13 – b7 – 9**.',
+        'Em C: {D:m9} = F A C E · {G:13} = B E F A · {C:maj9} = E G B D.',
+        'Toque na região do Dó central (entre C3 e C5): grave demais embola, agudo demais fica fino.'
+      ],
+      pr: ['Toque a fundamental na esquerda e o voicing na direita; depois tire a fundamental.', 'Compare {D:m9} sem fundamental com {F:maj7}: são as mesmas teclas! O baixo define o nome.', 'Monte a forma A de maj7, m7 e 7 em C, F e Bb.'],
+      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessA' }, { r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'D', t: 'm9', v: 'rootlessA', bass: true, d: 'Com a fundamental na mão esquerda' }],
+      ex: { prompt: 'Monte a forma A (3-5-7-9; no dominante 3-13-b7-9).', items: [{ r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '13', v: 'rootlessA' }, { r: 'F', t: 'maj9', v: 'rootlessA' }] },
+      quiz: [
+        { q: 'A forma A de rootless começa pela…', o: ['3ª', '7ª', 'fundamental'] },
+        { q: 'Na forma A do dominante, a 5ª é trocada pela…', o: ['13ª', '9ª', '11ª'] },
+        { q: '{D:m9} sem fundamental (F A C E) tem as mesmas teclas de…', o: ['{F:maj7}', '{A:m7}', '{C:maj7}'] } ] },
+    { id: '3-1-2', t: 'Rootless B (7-9-3-5)', min: 10,
+      goal: 'Tocar a forma B, começando pela 7ª.',
+      text: [
+        'A **forma B** começa pela 7ª: **7 – 9 – 3 – 5** (no dominante, **b7 – 9 – 3 – 13**).',
+        'São as mesmas quatro notas da forma A, com a 7ª e a 9ª embaixo.',
+        'Em C: {D:m9} = C E F A · {G:13} = F A B E · {C:maj9} = B D E G.',
+        'Ter as duas formas permite escolher sempre a mais próxima do acorde anterior.'
+      ],
+      pr: ['Toque a forma A e logo depois a forma B do mesmo acorde.', 'Mantenha a nota mais grave entre C3 e C4.', 'Monte a forma B de maj7, m7 e 7 em C, F e Bb.'],
+      chords: [{ r: 'D', t: 'm9', v: 'rootlessB' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessB' }],
+      ex: { prompt: 'Monte a forma B (7-9-3-5; no dominante b7-9-3-13).', items: [{ r: 'G', t: 'm9', v: 'rootlessB' }, { r: 'C', t: '13', v: 'rootlessB' }, { r: 'F', t: 'maj9', v: 'rootlessB' }] },
+      quiz: [
+        { q: 'A forma B começa pela…', o: ['7ª', '3ª', '9ª'] },
+        { q: 'A forma B de {G:13} é…', o: ['F A B E', 'B E F A', 'G B D F'] },
+        { q: 'Para que servem as duas formas?', o: ['Escolher a mais próxima do acorde anterior', 'Tocar mais notas', 'Mudar a qualidade do acorde'] } ] },
+    { id: '3-1-3', t: 'ii-V-I com rootless', min: 12,
+      goal: 'Encadear A → B → A no ii-V-I com movimento mínimo.',
+      text: [
+        'Regra de ouro: no ii-V-I, **alterne as formas**: A → B → A ou B → A → B.',
+        '{D:m9} (A: F A C E) → {G:13} (B: F A B E): só o C desce para B. Depois → {C:maj9} (A: E G B D): as outras vozes descem por graus.',
+        'Esse é o som clássico do piano de jazz moderno, de Bill Evans a Wynton Kelly.'
+      ],
+      pr: ['Toque devagar, com a fundamental na mão esquerda.', 'Depois só a direita: ouça cada voz andar pouco.', 'Comece pela forma B: {D:m9} B → {G:13} A → {C:maj9} B.'],
+      chords: [{ r: 'D', t: 'm9', v: 'rootlessA', d: 'ii — forma A' }, { r: 'G', t: '13', v: 'rootlessB', d: 'V — forma B' }, { r: 'C', t: 'maj9', v: 'rootlessA', d: 'I — forma A' }, { r: 'D', t: 'm9', v: 'rootlessB', d: 'ii — forma B' }, { r: 'G', t: '13', v: 'rootlessA', d: 'V — forma A' }, { r: 'C', t: 'maj9', v: 'rootlessB', d: 'I — forma B' }],
+      ex: { prompt: 'Monte o ii-V-I em F: A → B → A.', items: [{ r: 'G', t: 'm9', v: 'rootlessA', label: 'ii de F — forma A' }, { r: 'C', t: '13', v: 'rootlessB', label: 'V de F — forma B' }, { r: 'F', t: 'maj9', v: 'rootlessA', label: 'I de F — forma A' }] },
+      quiz: [
+        { q: 'No ii-V-I com rootless, se o ii está na forma A, o V vai na…', o: ['forma B', 'forma A', 'posição fundamental'] },
+        { q: 'Entre {D:m9} (forma A) e {G:13} (forma B), quantas notas mudam?', o: ['1', '3', '4'], e: 'Só o C desce para B: F, A e E ficam.' },
+        { q: 'Quem toca a fundamental quando o pianista usa rootless?', o: ['O baixista (ou a mão esquerda)', 'Ninguém: ela é proibida', 'O baterista'] } ] }
   ] },
   { t: 'Extensões', lessons: [
-    { id: '3-2-1', t: 'A 9ª', min: 8, goal: 'Acrescentar a 9ª em maj7, m7 e 7.',
-      chords: [{ r: 'C', t: 'maj9' }, { r: 'D', t: 'm9' }, { r: 'G', t: '9' }] },
-    { id: '3-2-2', t: 'A 11ª e a #11', min: 9, goal: 'Usar 11 em acordes menores e #11 em maiores e dominantes.',
-      chords: [{ r: 'D', t: 'm11' }, { r: 'C', t: 'maj7#11' }, { r: 'Bb', t: '7#11' }] },
-    { id: '3-2-3', t: 'A 13ª e o 6/9', min: 9, goal: 'Usar a 13ª no dominante e o 6/9 como acorde de repouso.',
-      chords: [{ r: 'G', t: '13', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'C', t: '69' }] }
+    { id: '3-2-1', t: 'A 9ª', min: 8,
+      goal: 'Acrescentar a 9ª em maj7, m7 e 7.',
+      text: [
+        'A **9ª** é a 2ª uma oitava acima. Acrescentada a maj7, m7 ou 7 dá brilho sem mudar a função.',
+        '{C:maj9} = C E G B D · {D:m9} = D F A C E · {G:9} = G B D F A.',
+        'Com cinco notas a mão fica cheia: por isso no jazz se tira a 5ª (ou a fundamental, como nos rootless).'
+      ],
+      pr: ['Toque {C:maj7} e depois {C:maj9}: ouça a 9ª "abrir" o acorde.', 'Faça o mesmo com {D:m7} → {D:m9} e {G:7} → {G:9}.', 'Monte cada um sem a 5ª: 1-3-7-9.'],
+      chords: [{ r: 'C', t: 'maj9' }, { r: 'D', t: 'm9' }, { r: 'G', t: '9' }],
+      ex: { prompt: 'Monte o acorde com 9ª (todas as notas).', items: [{ r: 'F', t: 'maj9' }, { r: 'A', t: 'm9' }, { r: 'D', t: '9' }] },
+      quiz: [
+        { q: 'A 9ª de C é…', o: ['D', 'B', 'E'] },
+        { q: 'Quais notas formam {G:9}?', o: ['G B D F A', 'G B D F# A', 'G Bb D F A'] },
+        { q: 'Para deixar um acorde de 9ª mais leve, normalmente tiramos…', o: ['a 5ª', 'a 3ª', 'a 7ª'] } ] },
+    { id: '3-2-2', t: 'A 11ª e a #11', min: 9,
+      goal: 'Usar 11 em acordes menores e #11 em maiores e dominantes.',
+      text: [
+        'A **11ª** (4ª uma oitava acima) soa bem em acordes **menores**: {D:m11}.',
+        'Em acordes maiores e dominantes, a 11ª natural fica meio tom acima da 3ª e "bate" com ela. Por isso usamos a **#11**: {C:maj7#11} (som lídio) e {Bb:7#11} (lídio-dominante).',
+        'Regra prática: **11 em menor, #11 em maior e dominante**.'
+      ],
+      pr: ['Toque {C:maj7} com F por cima, depois com F#: compare.', 'Toque {D:m11} e ouça a 11ª (G) soar tranquila.', 'Toque {Bb:7#11} e ouça o E como uma cor brilhante.'],
+      chords: [{ r: 'D', t: 'm11' }, { r: 'C', t: 'maj7#11' }, { r: 'Bb', t: '7#11' }],
+      ex: { prompt: 'Monte o acorde com todas as notas.', items: [{ r: 'A', t: 'm11' }, { r: 'F', t: 'maj7#11' }, { r: 'D', t: '7#11' }] },
+      quiz: [
+        { q: 'Em qual tipo de acorde a 11ª natural soa bem?', o: ['menor', 'maior com 7ª maior', 'dominante'] },
+        { q: 'A #11 de C é…', o: ['F#', 'F', 'G'] },
+        { q: '{C:maj7#11} tem o som do modo…', o: ['lídio', 'dórico', 'mixolídio'] } ] },
+    { id: '3-2-3', t: 'A 13ª e o 6/9', min: 9,
+      goal: 'Usar a 13ª no dominante e o 6/9 como acorde de repouso.',
+      text: [
+        'A **13ª** (6ª uma oitava acima) é a cor favorita no dominante: {G:13}. Na prática tocamos 3, b7 e 13, com ou sem 9.',
+        'O rootless A do dominante (**3 – 13 – b7 – 9**) já traz a 13ª.',
+        'No acorde maior, a 6ª + 9ª formam o **6/9** ({C:69}): um acorde de repouso sem a 7ª maior, muito usado no final das músicas.'
+      ],
+      pr: ['Toque {G:13} sem fundamental (B E F A) e resolva em {C:69}.', 'Compare {C:maj7} e {C:69} como acorde final.', 'Monte {F:13} nas formas A e B.'],
+      chords: [{ r: 'G', t: '13', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'C', t: '69' }],
+      ex: { prompt: 'Monte o acorde.', items: [{ r: 'D', t: '13', v: 'rootlessA' }, { r: 'Bb', t: '13', v: 'rootlessB' }, { r: 'F', t: '69' }] },
+      quiz: [
+        { q: 'A 13ª de G é…', o: ['E', 'F', 'D'] },
+        { q: 'No acorde 6/9, qual nota NÃO aparece?', o: ['A 7ª', 'A 3ª', 'A 9ª'] },
+        { q: 'Rootless A de um dominante: 3, 13, b7 e…', o: ['9', '5', '11'] } ] }
   ] },
   { t: 'Dominantes alterados', lessons: [
-    { id: '3-3-1', t: 'b9 e #9', min: 9, goal: 'Ouvir e tocar dominantes com b9 e #9.',
-      chords: [{ r: 'G', t: '7b9' }, { r: 'G', t: '7#9' }, { r: 'E', t: '7#9' }] },
-    { id: '3-3-2', t: '#11 e b13', min: 9, goal: 'Usar #11 e b13 no acorde dominante.',
-      chords: [{ r: 'G', t: '7#11' }, { r: 'G', t: '7b13' }, { r: 'D', t: '7b13' }] },
-    { id: '3-3-3', t: 'O acorde alterado', min: 10, goal: 'Montar o 7alt (b9, #9, b13) e resolvê-lo.',
-      chords: [{ r: 'G', t: '7alt', v: 'rootlessA' }, { r: 'C', t: '7alt', v: 'rootlessB' }, { r: 'A', t: '7alt', v: 'rootlessA' }] }
+    { id: '3-3-1', t: 'b9 e #9', min: 9,
+      goal: 'Ouvir e tocar dominantes com b9 e #9.',
+      text: [
+        'O dominante aceita tensões **alteradas**, que aumentam a vontade de resolver.',
+        '**b9**: meio tom acima da fundamental ({G:7b9}: Ab). Comum quando o V vai para um acorde **menor**.',
+        '**#9**: um tom e meio acima ({G:7#9}: A#). Soa "blues", porque é a mesma tecla da 3ª menor (Bb).',
+        'As notas essenciais continuam: 3ª e b7.'
+      ],
+      pr: ['Toque {G:7} → {C:maj7}, depois {G:7b9} → {C:m7}: ouça a diferença.', 'Toque {E:7#9} e repare na 3ª maior (G#) e na #9 (F##, a tecla G) juntas.', 'Monte b9 e #9 em três dominantes diferentes.'],
+      chords: [{ r: 'G', t: '7b9' }, { r: 'G', t: '7#9' }, { r: 'C', t: '7#9' }],
+      ex: { prompt: 'Monte o dominante alterado.', items: [{ r: 'D', t: '7b9' }, { r: 'F', t: '7#9' }, { r: 'C', t: '7b9' }] },
+      quiz: [
+        { q: 'A b9 de G é…', o: ['Ab', 'A', 'Bb'] },
+        { q: 'A #9 está na mesma tecla da…', o: ['3ª menor', '7ª maior', '5ª justa'] },
+        { q: 'A b9 é especialmente comum no V que vai para…', o: ['um acorde menor', 'um acorde maior', 'um acorde diminuto'] } ] },
+    { id: '3-3-2', t: '#11 e b13', min: 9,
+      goal: 'Usar #11 e b13 no acorde dominante.',
+      text: [
+        '**#11** (mesma tecla da b5): no dominante dá o som lídio-dominante, aberto e moderno: {G:7#11}.',
+        '**b13** (mesma tecla da #5): som escuro, que puxa para baixo: {G:7b13}. Em C menor, a b13 do G (Eb) é a própria 3ª do acorde de chegada.',
+        'Combinações: **#11 vai bem com 9 e 13 naturais**; **b13 vai bem com b9 e #9**.'
+      ],
+      pr: ['Toque {G:7#11} e resolva em {C:maj7}.', 'Toque {G:7b13} e resolva em {C:m7}: o Eb fica parado.', 'Monte #11 e b13 em D e em A.'],
+      chords: [{ r: 'G', t: '7#11' }, { r: 'G', t: '7b13' }, { r: 'D', t: '7b13' }],
+      ex: { prompt: 'Monte o dominante alterado.', items: [{ r: 'D', t: '7#11' }, { r: 'A', t: '7b13' }, { r: 'F', t: '7#11' }] },
+      quiz: [
+        { q: 'A b13 de G é…', o: ['Eb', 'E', 'D'] },
+        { q: 'A #11 está na mesma tecla da…', o: ['b5', 'b9', '#5'] },
+        { q: 'A b13 combina melhor com…', o: ['b9 e #9', '9 e 13', '11 natural'] } ] },
+    { id: '3-3-3', t: 'O acorde alterado', min: 10,
+      goal: 'Montar o 7alt (b9, #9, b13) e resolvê-lo.',
+      text: [
+        'O **7alt** reúne as alterações: 3ª e b7 + **b9, #9 e b13**. A 5ª justa e a 9ª natural saem.',
+        'Em rootless: forma A **3 – b13 – b7 – #9**; forma B **b7 – b9 – 3 – b13**.',
+        'Use no V de um ii-V-i menor ou sempre que quiser tensão máxima antes do I. Cifras: {G:7alt}.'
+      ],
+      pr: ['Toque {D:m7b5} → {G:7alt} → {C:m7}.', 'Compare {G:13} e {G:7alt} resolvendo em {C:maj7}.', 'Monte as duas formas de {G:7alt}.'],
+      chords: [{ r: 'G', t: '7alt', v: 'rootlessA' }, { r: 'G', t: '7alt', v: 'rootlessB' }, { r: 'C', t: '7alt', v: 'rootlessA' }],
+      ex: { prompt: 'Monte o 7alt sem fundamental.', items: [{ r: 'C', t: '7alt', v: 'rootlessA' }, { r: 'F', t: '7alt', v: 'rootlessB' }, { r: 'Bb', t: '7alt', v: 'rootlessA' }] },
+      quiz: [
+        { q: 'Quais tensões formam o 7alt?', o: ['b9, #9 e b13', '9, 11 e 13', '9, #11 e 13'] },
+        { q: 'No 7alt, qual nota normalmente sai?', o: ['A 5ª justa', 'A 3ª', 'A 7ª'] },
+        { q: 'Onde o 7alt soa mais natural?', o: ['No V de um ii-V-i menor', 'No I de um tom maior', 'No ii de um tom maior'] } ] }
   ] },
   { t: 'Condução de vozes', lessons: [
-    { id: '3-4-1', t: 'Notas comuns e movimento mínimo', min: 9, goal: 'Escolher inversões que mantêm as notas comuns.',
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'A', t: 'm7', inv: 1 }, { r: 'D', t: 'm7', inv: 1 }, { r: 'G', t: '7', inv: 1 }] },
-    { id: '3-4-2', t: 'Notas-guia (3ª e 7ª)', min: 9, goal: 'Tocar só as notas-guia e ouvir a linha que elas formam.',
-      chords: [{ r: 'D', t: 'm7', v: 'guide37' }, { r: 'G', t: '7', v: 'guide73' }, { r: 'C', t: 'maj7', v: 'guide37' }] },
-    { id: '3-4-3', t: 'Rootless no ciclo', min: 12, goal: 'Ligar ii-V-Is em tons vizinhos com rootless.',
-      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'Bb', t: 'maj9', v: 'rootlessA' }] }
+    { id: '3-4-1', t: 'Notas comuns e movimento mínimo', min: 9,
+      goal: 'Escolher inversões que mantêm as notas comuns.',
+      text: [
+        '**Condução de vozes** é ligar acordes movendo cada nota o mínimo possível — como se fossem quatro cantores.',
+        'Regras: 1) mantenha as **notas comuns** no lugar; 2) mova as outras para a nota **mais próxima**; 3) evite saltos na mão direita.',
+        'Exemplo: {C:maj7} (C E G B) → {A:m7} (C E G A): só o B desce para A. → {D:m7} (C D F A) → {G:7} (B D F G).'
+      ],
+      pr: ['Toque a sequência devagar e repare que a mão quase não sai do lugar.', 'Agora toque tudo em posição fundamental e compare os saltos.', 'Faça o mesmo caminho começando de {F:maj7}.'],
+      chords: [{ r: 'C', t: 'maj7' }, { r: 'A', t: 'm7', inv: 1 }, { r: 'D', t: 'm7', inv: 3 }, { r: 'G', t: '7', inv: 1 }],
+      ex: { prompt: 'Comece em {F:maj7} (F A C E) e mova o mínimo possível.', items: [{ r: 'D', t: 'm7', inv: 1, label: '{D:m7} mantendo F, A e C' }, { r: 'G', t: 'm7', inv: 3, label: '{G:m7} o mais perto possível' }, { r: 'C', t: '7', inv: 1, label: '{C:7} o mais perto possível' }] },
+      quiz: [
+        { q: 'Primeira regra da condução de vozes:', o: ['manter as notas comuns', 'tocar sempre em posição fundamental', 'pular para a oitava de cima'] },
+        { q: 'De {C:maj7} (C E G B) para {A:m7} com movimento mínimo, qual nota muda?', o: ['B desce para A', 'C desce para A', 'E sobe para G'] },
+        { q: 'Pensar nas notas como cantores ajuda a…', o: ['ouvir cada voz como uma linha', 'tocar mais alto', 'memorizar cifras'] } ] },
+    { id: '3-4-2', t: 'Notas-guia (3ª e 7ª)', min: 9,
+      goal: 'Tocar só as notas-guia e ouvir a linha que elas formam.',
+      text: [
+        '**Notas-guia** são a 3ª e a 7ª: o esqueleto de qualquer progressão.',
+        'No ii-V-I elas formam duas linhas: a 7ª de um acorde desce para a 3ª do próximo. {D:m7} (F-C) → {G:7} (F-B) → {C:maj7} (E-B).',
+        'Tocar só as notas-guia (com o baixo na esquerda) já soa como jazz — e é a base para improvisar e para voicings maiores.'
+      ],
+      pr: ['Toque só as notas-guia do ii-V-I em C, F e Bb.', 'Cante a linha de cima enquanto toca.', 'Acrescente a fundamental na mão esquerda.'],
+      chords: [{ r: 'D', t: 'm7', v: 'guide37' }, { r: 'G', t: '7', v: 'guide73' }, { r: 'C', t: 'maj7', v: 'guide37' }],
+      ex: { prompt: 'Toque só a 3ª e a 7ª.', items: [{ r: 'G', t: 'm7', v: 'guide37', label: 'Notas-guia de {G:m7}' }, { r: 'C', t: '7', v: 'guide73', label: 'Notas-guia de {C:7}' }, { r: 'F', t: 'maj7', v: 'guide37', label: 'Notas-guia de {F:maj7}' }] },
+      quiz: [
+        { q: 'As notas-guia de um acorde são…', o: ['a 3ª e a 7ª', 'a fundamental e a 5ª', 'a 9ª e a 13ª'] },
+        { q: 'No ii-V-I, a 7ª do ii vira…', o: ['a 3ª do V', 'a 7ª do V', 'a fundamental do V'] },
+        { q: 'Notas-guia de {G:7}:', o: ['B e F', 'G e D', 'B e D'] } ] },
+    { id: '3-4-3', t: 'Rootless no ciclo', min: 12,
+      goal: 'Ligar ii-V-Is em tons vizinhos com rootless.',
+      text: [
+        'Agora ligue vários ii-V-I. Num ii-V-I que desce um tom (C → Bb): {D:m9} A → {G:13} B → {C:maj9} A; depois {C:m9} A → {F:13} B → {Bb:maj9} A.',
+        'Repare: {C:maj9} vira {C:m9} só abaixando a 3ª (E → Eb) e a 7ª (B → Bb). A mão nem se move.',
+        'Essa é a sequência de muitos standards: ii-V-Is descendo por tons.'
+      ],
+      pr: ['Ouça os seis acordes com "Tocar todos".', 'Toque você mesmo, devagar, sem olhar a tela.', 'Continue o caminho: {Bb:m9} → {Eb:13} → {Ab:maj9}.'],
+      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'Bb', t: 'maj9', v: 'rootlessA' }],
+      ex: { prompt: 'Continue o ciclo: ii-V-I em Ab.', items: [{ r: 'Bb', t: 'm9', v: 'rootlessA', label: '{Bb:m9} — forma A' }, { r: 'Eb', t: '13', v: 'rootlessB', label: '{Eb:13} — forma B' }, { r: 'Ab', t: 'maj9', v: 'rootlessA', label: '{Ab:maj9} — forma A' }] },
+      quiz: [
+        { q: 'De {C:maj9} para {C:m9}, quais notas mudam?', o: ['A 3ª e a 7ª', 'A 5ª e a 9ª', 'Só a fundamental'] },
+        { q: 'Depois do ii-V-I em C, o ii-V-I um tom abaixo é em…', o: ['Bb', 'D', 'F'] },
+        { q: 'Se o I está na forma A, o próximo ii (no mesmo lugar) fica na…', o: ['forma A', 'forma B', 'posição fundamental'] } ] }
   ] }
   ]
 },
@@ -1261,28 +1451,137 @@ const COURSE = [
   id: 'n4', t: 'Avançado', d: 'Quartas, upper structures, drop 2, block chords e substituições.',
   modules: [
   { t: 'Quartas e upper structures', lessons: [
-    { id: '4-1-1', t: 'Voicing "So What" (em quartas)', min: 10, goal: 'Tocar o voicing em quartas: três 4ªs justas e uma 3ª maior no topo.',
-      chords: [{ r: 'D', t: 'm11', v: 'quartal' }, { r: 'E', t: 'm11', v: 'quartal' }, { r: 'Eb', t: 'm11', v: 'quartal' }] },
-    { id: '4-1-2', t: 'Quartas no ii-V-I', min: 10, goal: 'Aplicar voicings em quartas a m7, 7 e maj7.',
-      chords: [{ r: 'D', t: 'm7', v: 'quartal' }, { r: 'G', t: '13', v: 'quartal' }, { r: 'C', t: '69', v: 'quartal' }] },
-    { id: '4-1-3', t: 'Upper structure triads', min: 12, goal: 'Tocar uma tríade maior sobre o trítono do dominante.',
-      chords: [{ r: 'C', t: '13', v: 'ust', tri: '2', d: 'Tríade de D sobre C7: 9, #11, 13' }, { r: 'C', t: '7alt', v: 'ust', tri: 'b6', d: 'Tríade de Ab sobre C7: b13, 1, #9' }, { r: 'C', t: '13b9', v: 'ust', tri: '6', d: 'Tríade de A sobre C7: 13, b9, 3' }] }
+    { id: '4-1-1', t: 'Voicing "So What" (em quartas)', min: 10,
+      goal: 'Tocar o voicing em quartas: três 4ªs justas e uma 3ª maior no topo.',
+      text: [
+        'O voicing "So What" empilha **três 4ªs justas e uma 3ª maior**: D-G-C-F-A para {D:m11}.',
+        'Em funções: **1 – 11 – b7 – b3 – 5**. Soa aberto, moderno e ambíguo — típico do jazz modal dos anos 1960.',
+        'Você pode mover o mesmo desenho para cima e para baixo (**paralelismo**), por exemplo de {D:m11} para {Eb:m11}, meio tom acima.'
+      ],
+      pr: ['Toque D-G-C com a esquerda e F-A com a direita.', 'Mova o desenho meio tom acima e volte.', 'Toque o desenho a partir de E, A e G.'],
+      chords: [{ r: 'D', t: 'm11', v: 'quartal' }, { r: 'Eb', t: 'm11', v: 'quartal' }, { r: 'E', t: 'm11', v: 'quartal' }],
+      ex: { prompt: 'Monte o voicing So What.', items: [{ r: 'A', t: 'm11', v: 'quartal' }, { r: 'G', t: 'm11', v: 'quartal' }, { r: 'C', t: 'm11', v: 'quartal' }] },
+      quiz: [
+        { q: 'O voicing So What tem…', o: ['três 4ªs justas e uma 3ª maior', 'quatro 3ªs', 'duas 5ªs e uma 4ª'] },
+        { q: 'O So What de {D:m11} é…', o: ['D G C F A', 'D F A C E', 'D A C F G'] },
+        { q: 'Mover o mesmo desenho para outras notas se chama…', o: ['paralelismo', 'inversão', 'arpejo'] } ] },
+    { id: '4-1-2', t: 'Quartas no ii-V-I', min: 10,
+      goal: 'Aplicar voicings em quartas a m7, 7 e maj7.',
+      text: [
+        'Também dá para usar 4ªs nos outros acordes.',
+        '**Dominante**: 3 – 13 – 9 – 5 ({G:13}: B E A D). **Maior**: 3 – 6 – 9 – 5 ({C:69}: E A D G).',
+        'Os dois têm o mesmo desenho, deslocado: um ii-V-I inteiro soa "aberto", no estilo de McCoy Tyner.'
+      ],
+      pr: ['Ouça os três acordes com "Tocar todos".', 'Repare que {G:13} e {C:69} são pilhas de 4ªs iguais, em lugares diferentes.', 'Faça o ii-V-I em F.'],
+      chords: [{ r: 'D', t: 'm7', v: 'quartal' }, { r: 'G', t: '13', v: 'quartal' }, { r: 'C', t: '69', v: 'quartal' }],
+      ex: { prompt: 'Monte o ii-V-I em F em quartas.', items: [{ r: 'G', t: 'm7', v: 'quartal', label: '{G:m7} em quartas (1-11-b7-b3-5)' }, { r: 'C', t: '13', v: 'quartal', label: '{C:13} em quartas (3-13-9-5)' }, { r: 'F', t: '69', v: 'quartal', label: '{F:69} em quartas (3-6-9-5)' }] },
+      quiz: [
+        { q: 'Voicing em quartas do dominante: 3, 13, 9 e…', o: ['5', 'b7', '1'] },
+        { q: '{G:13} em quartas é…', o: ['B E A D', 'G C F Bb', 'D G C F'] },
+        { q: 'O som de quartas é associado ao…', o: ['jazz modal', 'ragtime', 'canto gregoriano'] } ] },
+    { id: '4-1-3', t: 'Upper structure triads', min: 12,
+      goal: 'Tocar uma tríade maior sobre o trítono do dominante.',
+      text: [
+        'Uma **upper structure** é uma tríade maior tocada sobre o trítono (3ª e b7) do dominante.',
+        'Mão esquerda: 3ª e b7 (E e Bb em C7). Mão direita: uma tríade que traz as tensões.',
+        '**II** (D sobre C7): 9, #11, 13. **bVI** (Ab sobre C7): b13, 1, #9 — som alterado. **VI** (A sobre C7): 13, b9, 3.',
+        'Você pensa numa tríade simples e ganha tensões complexas.'
+      ],
+      pr: ['Esquerda: E-Bb. Direita: alterne as tríades de D, Ab e A.', 'Resolva cada uma em {F:maj7}.', 'Transponha para {G:7}: tríades de A, Eb e E.'],
+      chords: [{ r: 'C', t: '13', v: 'ust', tri: '2', d: 'Tríade de D sobre C7: 9, #11, 13' }, { r: 'C', t: '7alt', v: 'ust', tri: 'b6', d: 'Tríade de Ab sobre C7: b13, 1, #9' }, { r: 'C', t: '13b9', v: 'ust', tri: '6', d: 'Tríade de A sobre C7: 13, b9, 3' }],
+      ex: { prompt: 'Monte trítono + tríade.', items: [{ r: 'G', t: '13', v: 'ust', tri: '2', label: 'B e F + tríade de A (sobre {G:7})' }, { r: 'G', t: '7alt', v: 'ust', tri: 'b6', label: 'B e F + tríade de Eb (sobre {G:7})' }, { r: 'F', t: '13', v: 'ust', tri: '2', label: 'A e Eb + tríade de G (sobre {F:7})' }] },
+      quiz: [
+        { q: 'Upper structure é uma tríade tocada sobre…', o: ['o trítono do dominante', 'a fundamental de um acorde menor', 'a escala maior'] },
+        { q: 'A tríade de D maior sobre {C:7} traz…', o: ['9, #11 e 13', 'b9, 3 e 5', '#9, b13 e 1'] },
+        { q: 'A tríade de Ab maior sobre {C:7} soa…', o: ['alterada', 'lídia', 'como uma tríade simples'] } ] }
   ] },
   { t: 'Drop 2 e block chords', lessons: [
-    { id: '4-2-1', t: 'Drop 2', min: 10, goal: 'Abrir a posição fechada descendo a 2ª voz mais aguda uma oitava.',
-      chords: [{ r: 'C', t: 'maj7', v: 'drop2' }, { r: 'D', t: 'm7', v: 'drop2', inv: 1 }, { r: 'G', t: '7', v: 'drop2', inv: 2 }] },
-    { id: '4-2-2', t: 'Drop 2+4', min: 10, goal: 'Descer a 2ª e a 4ª vozes para um som mais aberto.',
-      chords: [{ r: 'C', t: 'maj7', v: 'drop24' }, { r: 'D', t: 'm7', v: 'drop24' }, { r: 'G', t: '7', v: 'drop24' }] },
-    { id: '4-2-3', t: 'Block chords', min: 12, goal: 'Harmonizar uma nota de melodia com acorde em bloco e melodia dobrada.',
-      chords: [{ r: 'C', t: '6', n: ['C4', 'E4', 'G4', 'A4', 'C5'], d: 'C6 com a melodia (C) dobrada' }, { r: 'B', t: 'dim7', n: ['B3', 'D4', 'F4', 'Ab4', 'B4'], d: 'Diminuto de passagem com melodia B' }, { r: 'G', t: '7', n: ['D4', 'F4', 'G4', 'B4', 'D5'], d: 'G7 com melodia D dobrada' }] }
+    { id: '4-2-1', t: 'Drop 2', min: 10,
+      goal: 'Abrir a posição fechada descendo a 2ª voz mais aguda uma oitava.',
+      text: [
+        'Pegue um acorde fechado (C E G B) e **desça a 2ª voz de cima uma oitava**: o G desce → G C E B.',
+        'O drop 2 espalha o acorde entre as mãos e soa como uma seção de sopros. É o voicing preferido de guitarristas e arranjadores.',
+        'Cada inversão gera um drop 2 diferente, ótimo para harmonizar melodias com a nota de cima.'
+      ],
+      pr: ['Toque {C:maj7} fechado e depois o drop 2: G na esquerda, C E B na direita.', 'Faça o drop 2 nas 4 inversões de {C:maj7}.', 'Aplique em {D:m7} e {G:7}.'],
+      chords: [{ r: 'C', t: 'maj7', d: 'Fechado: C E G B' }, { r: 'C', t: 'maj7', v: 'drop2' }, { r: 'D', t: 'm7', v: 'drop2', inv: 1 }, { r: 'G', t: '7', v: 'drop2', inv: 2 }],
+      ex: { prompt: 'Monte em drop 2 (as notas valem em qualquer posição).', items: [{ r: 'F', t: 'maj7', v: 'drop2' }, { r: 'A', t: 'm7', v: 'drop2' }, { r: 'D', t: '7', v: 'drop2' }] },
+      quiz: [
+        { q: 'No drop 2, qual voz desce uma oitava?', o: ['a 2ª de cima', 'a mais grave', 'a mais aguda'] },
+        { q: 'O drop 2 de C E G B é…', o: ['G C E B', 'C G E B', 'E C G B'] },
+        { q: 'O drop 2 lembra…', o: ['uma seção de sopros', 'um baixo walking', 'um acorde de 3 notas'] } ] },
+    { id: '4-2-2', t: 'Drop 2+4', min: 10,
+      goal: 'Descer a 2ª e a 4ª vozes para um som mais aberto.',
+      text: [
+        'No **drop 2+4** descem a 2ª **e** a 4ª vozes contando de cima: C E G B → C G (esquerda) + E B (direita).',
+        'Os intervalos ficam amplos (5ªs e 6ªs): som cheio e aberto, ótimo para baladas.',
+        'As duas mãos dividem o trabalho: duas notas em cada.'
+      ],
+      pr: ['Toque {C:maj7} fechado, em drop 2 e em drop 2+4, um depois do outro.', 'Faça o ii-V-I em drop 2+4.', 'Toque em andamento lento, deixando soar.'],
+      chords: [{ r: 'C', t: 'maj7', v: 'drop24' }, { r: 'D', t: 'm7', v: 'drop24' }, { r: 'G', t: '7', v: 'drop24' }],
+      ex: { prompt: 'Monte em drop 2+4.', items: [{ r: 'F', t: 'maj7', v: 'drop24' }, { r: 'A', t: 'm7', v: 'drop24' }, { r: 'D', t: '7', v: 'drop24' }] },
+      quiz: [
+        { q: 'No drop 2+4, quais vozes descem?', o: ['a 2ª e a 4ª de cima', 'a 1ª e a 3ª de cima', 'só a mais aguda'] },
+        { q: 'O drop 2+4 de C E G B é…', o: ['C G E B', 'G C E B', 'C E G B'] },
+        { q: 'Como as mãos ficam?', o: ['duas notas em cada', 'três na esquerda e uma na direita', 'todas na direita'] } ] },
+    { id: '4-2-3', t: 'Block chords', min: 12,
+      goal: 'Harmonizar uma nota de melodia com acorde em bloco e melodia dobrada.',
+      text: [
+        '**Block chords** (mãos travadas): a melodia vai no topo, é **dobrada uma oitava abaixo**, e as notas do acorde ficam no meio. Tudo junto.',
+        'Técnica clássica de George Shearing: a direita toca o acorde de 4 notas com a melodia no topo; a esquerda dobra a melodia embaixo.',
+        'Nas notas de passagem da melodia, use um **diminuto**: ele "cola" um acorde no outro. Ex.: melodia C – B – C → {C:6} – {B:dim7} – {C:6}.'
+      ],
+      pr: ['Toque a melodia C – B – C com block chords: {C:6}, {B:dim7}, {C:6}.', 'Toque devagar, mãos juntas, como se fosse uma só.', 'Tente a melodia D (sobre {G:7}) – C (sobre {C:6}).'],
+      chords: [{ r: 'C', t: '6', n: ['C4', 'E4', 'G4', 'A4', 'C5'], d: 'C6 com a melodia C dobrada' }, { r: 'B', t: 'dim7', n: ['B3', 'D4', 'F4', 'Ab4', 'B4'], d: 'Diminuto de passagem, melodia B' }, { r: 'G', t: '7', n: ['D4', 'F4', 'G4', 'B4', 'D5'], d: 'G7 com a melodia D dobrada' }],
+      ex: { prompt: 'Monte o acorde do bloco (qualquer posição).', items: [{ r: 'C', t: '6', label: '{C:6} em bloco' }, { r: 'B', t: 'dim7', label: 'O diminuto de passagem para melodia B' }, { r: 'F', t: '6', label: '{F:6} em bloco' }] },
+      quiz: [
+        { q: 'Nos block chords, a melodia é…', o: ['dobrada uma oitava abaixo', 'tocada só pela esquerda', 'substituída pelo baixo'] },
+        { q: 'Qual acorde costuma ligar as notas de passagem?', o: ['diminuto', 'aumentado', 'sus4'] },
+        { q: 'Block chords são associados a…', o: ['George Shearing', 'Scott Joplin', 'Chopin'] } ] }
   ] },
   { t: 'Substituições', lessons: [
-    { id: '4-3-1', t: 'Substituição trítono', min: 10, goal: 'Trocar o V7 pelo dominante a um trítono de distância.',
-      chords: [{ r: 'D', t: 'm7' }, { r: 'G', t: '7', v: 'shell173' }, { r: 'Db', t: '7', v: 'shell137', d: 'SubV: mesmo trítono de G7' }, { r: 'C', t: 'maj7' }] },
-    { id: '4-3-2', t: 'Dominantes secundários', min: 10, goal: 'Preparar qualquer acorde do campo com o seu próprio V7.',
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'A', t: '7', d: 'V7/ii' }, { r: 'D', t: 'm7' }, { r: 'G', t: '7' }, { r: 'E', t: '7', d: 'V7/vi' }] },
-    { id: '4-3-3', t: 'Diminutos de passagem', min: 10, goal: 'Ligar acordes vizinhos com diminutos cromáticos.',
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'C#', t: 'dim7' }, { r: 'D', t: 'm7' }, { r: 'D#', t: 'dim7' }, { r: 'E', t: 'm7' }] }
+    { id: '4-3-1', t: 'Substituição trítono', min: 10,
+      goal: 'Trocar o V7 pelo dominante a um trítono de distância.',
+      text: [
+        'Dois dominantes a um trítono de distância têm **o mesmo trítono**: {G:7} (B-F) e {Db:7} (F-Cb, a tecla B). Por isso um substitui o outro.',
+        '{D:m7} → {Db:7} → {C:maj7}: o baixo desce por meio tom (D – Db – C), um som suave e cromático.',
+        'O subV costuma levar #11: {Db:7#11}.'
+      ],
+      pr: ['Toque {D:m7} → {G:7} → {C:maj7} e depois {D:m7} → {Db:7} → {C:maj7}.', 'Com shells, compare as notas-guia de {G:7} e {Db:7}.', 'Encontre o subV de {A:7} (resposta: {Eb:7}).'],
+      chords: [{ r: 'D', t: 'm7' }, { r: 'G', t: '7', v: 'shell173', d: 'V7: trítono B-F' }, { r: 'Db', t: '7', v: 'shell137', d: 'SubV: trítono F-Cb (mesmas teclas)' }, { r: 'C', t: 'maj7' }],
+      ex: { prompt: 'Monte o subV.', items: [{ r: 'Ab', t: '7', label: 'O subV de {D:7}' }, { r: 'Gb', t: '7', label: 'O subV de {C:7}' }, { r: 'Db', t: '7', label: 'O subV de {G:7}' }] },
+      quiz: [
+        { q: 'O subV de {G:7} é…', o: ['{Db:7}', '{D:7}', '{C#:m7}'] },
+        { q: 'Por que um substitui o outro?', o: ['Têm o mesmo trítono (3ª e 7ª)', 'Têm a mesma fundamental', 'Ambos são menores'] },
+        { q: 'Com o subV, o baixo do ii-V-I desce…', o: ['por meio tom', 'por 5ªs', 'por terças'] } ] },
+    { id: '4-3-2', t: 'Dominantes secundários', min: 10,
+      goal: 'Preparar qualquer acorde do campo com o seu próprio V7.',
+      text: [
+        'Qualquer acorde do campo (menos o vii) pode ser preparado pelo **seu próprio V7**: o dominante secundário.',
+        'Em C: {A:7} é V7/ii (vai para {D:m7}), {E:7} é V7/vi (vai para {A:m7}), {D:7} é V7/V (vai para {G:7}).',
+        'A nota "de fora" (C# em {A:7}, G# em {E:7}) funciona como sensível do acorde seguinte: sobe meio tom.'
+      ],
+      pr: ['Toque {C:maj7} – {A:7} – {D:m7} – {G:7} – {C:maj7}.', 'Toque {E:7} → {A:m7} e ouça o G# subir para A.', 'Crie o V7/IV: {C:7} → {F:maj7}.'],
+      chords: [{ r: 'C', t: 'maj7', d: 'I' }, { r: 'A', t: '7', d: 'V7/ii' }, { r: 'D', t: 'm7', d: 'ii' }, { r: 'G', t: '7', d: 'V' }, { r: 'E', t: '7', d: 'V7/vi' }, { r: 'A', t: 'm7', d: 'vi' }],
+      ex: { prompt: 'Monte o dominante secundário em C maior.', items: [{ r: 'B', t: '7', label: 'V7/iii (prepara {E:m7})' }, { r: 'C', t: '7', label: 'V7/IV (prepara {F:maj7})' }, { r: 'D', t: '7', label: 'V7/V (prepara {G:7})' }] },
+      quiz: [
+        { q: 'Em C maior, {A:7} é o…', o: ['V7/ii', 'V7/vi', 'V7/IV'] },
+        { q: 'O dominante secundário de {A:m7} em C é…', o: ['{E:7}', '{D:7}', '{B:7}'] },
+        { q: 'A nota "de fora" do dominante secundário funciona como…', o: ['sensível do próximo acorde', 'fundamental do tom', 'nota a evitar'] } ] },
+    { id: '4-3-3', t: 'Diminutos de passagem', min: 10,
+      goal: 'Ligar acordes vizinhos com diminutos cromáticos.',
+      text: [
+        'Um **diminuto cromático** liga dois acordes vizinhos: {C:maj7} → {C#:dim7} → {D:m7}.',
+        'O baixo sobe por semitom, e o dim7 age como um V7(b9) sem fundamental: {C#:dim7} = {A:7b9} sem o A.',
+        'Muito comum em standards e no choro: I – #I° – ii – #ii° – iii.'
+      ],
+      pr: ['Toque a escada {C:maj7} → {C#:dim7} → {D:m7} → {D#:dim7} → {E:m7}.', 'Mantenha as notas comuns entre os acordes.', 'Tente descendo: {E:m7} → {Eb:dim7} → {D:m7}.'],
+      chords: [{ r: 'C', t: 'maj7' }, { r: 'C#', t: 'dim7' }, { r: 'D', t: 'm7' }, { r: 'D#', t: 'dim7' }, { r: 'E', t: 'm7' }],
+      ex: { prompt: 'Monte o diminuto de passagem.', items: [{ r: 'F#', t: 'dim7', label: 'O diminuto entre {F:maj7} e {G:m7}' }, { r: 'G#', t: 'dim7', label: 'O diminuto entre {G:m7} e {A:m7}' }, { r: 'C#', t: 'dim7', label: '{A:7b9} sem a fundamental' }] },
+      quiz: [
+        { q: '{C#:dim7} entre {C:maj7} e {D:m7} faz o baixo…', o: ['subir por semitom', 'descer por tom', 'ficar parado'] },
+        { q: '{C#:dim7} equivale a qual dominante sem fundamental?', o: ['{A:7b9}', '{G:7}', '{C:7}'] },
+        { q: 'Diminutos de passagem são comuns…', o: ['no jazz e no choro', 'só no rock', 'só na música erudita'] } ] }
   ] }
   ]
 },
@@ -1290,32 +1589,142 @@ const COURSE = [
   id: 'n5', t: 'Avançado+', d: 'Comping, reharmonização, empréstimo modal, Coltrane changes e standards.',
   modules: [
   { t: 'Comping', lessons: [
-    { id: '5-1-1', t: 'Comping rítmico: Charleston', min: 10, goal: 'Acompanhar com o ritmo Charleston (tempo 1 e contratempo do 2).',
-      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessA' }] },
-    { id: '5-1-2', t: 'Antecipações e figuras', min: 10, goal: 'Antecipar acordes em colcheia e variar figuras rítmicas.',
-      chords: [{ r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'A', t: '7alt', v: 'rootlessB' }, { r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '7alt', v: 'rootlessB' }] }
+    { id: '5-1-1', t: 'Comping rítmico: Charleston', min: 10, groove: 'charleston',
+      goal: 'Acompanhar com o ritmo Charleston: tempo 1 e o "e" do 2.',
+      text: [
+        '**Comping** é acompanhar: o ritmo vale tanto quanto a harmonia.',
+        'O **Charleston** é o ritmo-base: um ataque no tempo **1** e outro no **"e" do 2** (uma colcheia antes do 3). Conte: **1** e 2 **e** 3 e 4 e.',
+        'Toque curto e deixe espaço: no jazz, o silêncio faz parte do comping.',
+        'Use "Tocar no ritmo" para ouvir com metrônomo e baixo.'
+      ],
+      pr: ['Ouça o exemplo com "Tocar no ritmo".', 'Bata o ritmo na mesa contando em voz alta.', 'Toque junto com o metrônomo, um acorde por compasso.'],
+      chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'A', t: '7alt', v: 'rootlessB' }],
+      ex: { prompt: 'Monte os voicings do ii-V-I em F para tocar no ritmo.', items: [{ r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '13', v: 'rootlessB' }, { r: 'F', t: 'maj9', v: 'rootlessA' }] },
+      quiz: [
+        { q: 'O Charleston ataca…', o: ['no 1 e no "e" do 2', 'no 2 e no 4', 'no 1, 2, 3 e 4'] },
+        { q: 'No comping, o silêncio…', o: ['faz parte da música', 'deve ser evitado', 'é um erro'] },
+        { q: 'Comping significa…', o: ['acompanhar', 'improvisar um solo', 'tocar a melodia'] } ] },
+    { id: '5-1-2', t: 'Antecipações e figuras', min: 10, groove: 'antecipa',
+      goal: 'Antecipar acordes em colcheia e variar as figuras rítmicas.',
+      text: [
+        'Antecipar é tocar o próximo acorde **uma colcheia antes** do tempo 1, no "e" do 4. Dá impulso e balanço.',
+        'Misture: Charleston num compasso, antecipação no outro, às vezes um ataque só. Variar evita a monotonia.',
+        'Progressão desta aula: {C:maj9} – {A:7alt} – {D:m9} – {G:7alt}, o "turnaround" I-VI-ii-V.'
+      ],
+      pr: ['Ouça com "Tocar no ritmo".', 'Conte "4 e" e ataque no "e".', 'Alterne um compasso de Charleston e um de antecipação.'],
+      chords: [{ r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'A', t: '7alt', v: 'rootlessB' }, { r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '7alt', v: 'rootlessB' }],
+      ex: { prompt: 'Monte o turnaround em F.', items: [{ r: 'F', t: 'maj9', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }, { r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '7alt', v: 'rootlessB' }] },
+      quiz: [
+        { q: 'Antecipar é tocar o acorde…', o: ['uma colcheia antes do tempo 1', 'um tempo depois', 'duas vezes seguidas'] },
+        { q: 'A antecipação cai no…', o: ['"e" do 4', 'tempo 3', '"e" do 1'] },
+        { q: 'O I-VI-ii-V em C é…', o: ['{C:maj7} {A:7} {D:m7} {G:7}', '{C:maj7} {F:maj7} {G:7} {C:maj7}', '{C:maj7} {E:m7} {A:m7} {D:m7}'] } ] }
   ] },
   { t: 'Reharmonização', lessons: [
-    { id: '5-2-1', t: 'Reharmonizar com ii-V', min: 12, goal: 'Preparar cada acorde-alvo com o seu ii-V.',
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'E', t: 'm7' }, { r: 'A', t: '7' }, { r: 'D', t: 'm7' }, { r: 'G', t: '7' }] },
-    { id: '5-2-2', t: 'Empréstimo modal', min: 10, goal: 'Usar acordes do tom menor paralelo dentro do maior.',
-      chords: [{ r: 'F', t: 'm6', d: 'iv menor' }, { r: 'Bb', t: '7', d: 'bVII7' }, { r: 'Ab', t: 'maj7', d: 'bVImaj7' }, { r: 'C', t: 'maj7', d: 'I' }] },
-    { id: '5-2-3', t: 'Coltrane changes', min: 12, goal: 'Tocar o ciclo de terças maiores com os dominantes que o ligam.',
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'Eb', t: '7' }, { r: 'Ab', t: 'maj7' }, { r: 'B', t: '7' }, { r: 'E', t: 'maj7' }, { r: 'G', t: '7' }, { r: 'C', t: 'maj7' }] }
+    { id: '5-2-1', t: 'Reharmonizar com ii-V', min: 12,
+      goal: 'Preparar cada acorde-alvo com o seu ii-V.',
+      text: [
+        'Reharmonizar é trocar ou acrescentar acordes **mantendo a melodia**.',
+        'Técnica nº 1: **preceda um acorde-alvo com o seu ii-V**. Para chegar em {D:m7}, toque {E:m7} – {A:7} antes (ou, em versão menor, {E:m7b5} – {A:7b9}).',
+        'Exemplo: {C:maj7} → {E:m7} {A:7} → {D:m7} → {G:7} → {C:maj7}.'
+      ],
+      pr: ['Toque {C:maj7} – {D:m7} – {G:7} – {C:maj7}, depois a versão reharmonizada.', 'Escolha outro alvo: prepare {F:maj7} com {G:m7} – {C:7}.', 'Tente a versão menor do ii-V: {E:m7b5} – {A:7b9}.'],
+      chords: [{ r: 'C', t: 'maj7' }, { r: 'E', t: 'm7', d: 'ii de Dm' }, { r: 'A', t: '7', d: 'V de Dm' }, { r: 'D', t: 'm7' }, { r: 'G', t: '7' }],
+      ex: { prompt: 'Monte os ii-V que preparam os alvos.', items: [{ r: 'G', t: 'm7', label: 'ii que prepara {F:maj7}' }, { r: 'C', t: '7', label: 'V que prepara {F:maj7}' }, { r: 'E', t: 'm7b5', label: 'ii menor que prepara {D:m7}' }, { r: 'A', t: '7b9', label: 'V7(b9) que prepara {D:m7}' }] },
+      quiz: [
+        { q: 'Reharmonizar é…', o: ['trocar ou acrescentar acordes mantendo a melodia', 'mudar a melodia', 'mudar o andamento'] },
+        { q: 'Para preparar {F:maj7}, o ii-V é…', o: ['{G:m7} {C:7}', '{D:m7} {G:7}', '{C:m7} {F:7}'] },
+        { q: 'Para preparar um acorde menor, o ii-V costuma ser…', o: ['m7(b5) e 7(b9)', 'maj7 e 7', 'm7 e maj7'] } ] },
+    { id: '5-2-2', t: 'Empréstimo modal', min: 10,
+      goal: 'Usar acordes do tom menor paralelo dentro do maior.',
+      text: [
+        '**Empréstimo modal**: pegar acordes do tom menor paralelo (C menor) dentro de C maior.',
+        'Os mais usados: **iv menor** ({F:m6}), **bVII7** ({Bb:7}), **bVImaj7** ({Ab:maj7}) e **iiø** ({D:m7b5}).',
+        'Soam melancólicos, "de final de filme": IV → iv → I é um clichê lindo ({F:maj7} → {F:m6} → {C:maj7}).'
+      ],
+      pr: ['Toque {F:maj7} → {F:m6} → {C:maj7} e ouça o A cair para Ab e depois para G.', 'Troque o V7 por {Bb:7} antes do I.', 'Experimente {Ab:maj7} → {G:7} → {C:maj7}.'],
+      chords: [{ r: 'F', t: 'maj7', d: 'IV' }, { r: 'F', t: 'm6', d: 'iv menor (emprestado)' }, { r: 'Bb', t: '7', d: 'bVII7 (emprestado)' }, { r: 'Ab', t: 'maj7', d: 'bVImaj7 (emprestado)' }, { r: 'C', t: 'maj7', d: 'I' }],
+      ex: { prompt: 'Monte os acordes emprestados em G maior.', items: [{ r: 'C', t: 'm6', label: 'iv menor em G' }, { r: 'F', t: '7', label: 'bVII7 em G' }, { r: 'Eb', t: 'maj7', label: 'bVImaj7 em G' }] },
+      quiz: [
+        { q: 'Empréstimo modal usa acordes do…', o: ['tom menor paralelo', 'tom relativo', 'tom vizinho'] },
+        { q: 'O iv menor em C é…', o: ['{F:m6}', '{F:maj7}', '{D:m7}'] },
+        { q: 'O bVII7 em C é…', o: ['{Bb:7}', '{B:7}', '{G:7}'] } ] },
+    { id: '5-2-3', t: 'Coltrane changes', min: 12,
+      goal: 'Tocar o ciclo de terças maiores com os dominantes que o ligam.',
+      text: [
+        'John Coltrane dividiu a oitava em **três terças maiores**: C → Ab → E → C. Cada novo tom é preparado pelo seu V7.',
+        'Sequência: {C:maj7} {Eb:7} {Ab:maj7} {B:7} {E:maj7} {G:7} {C:maj7}.',
+        'É uma progressão rápida e desafiadora: aprenda primeiro os três tons-alvo, depois os dominantes.'
+      ],
+      pr: ['Toque só os tons-alvo: C, Ab, E.', 'Acrescente os dominantes com shells, para a mão não pular.', 'Use "Tocar todos" a 60 BPM e toque junto.'],
+      chords: [{ r: 'C', t: 'maj7' }, { r: 'Eb', t: '7' }, { r: 'Ab', t: 'maj7' }, { r: 'B', t: '7' }, { r: 'E', t: 'maj7' }, { r: 'G', t: '7' }, { r: 'C', t: 'maj7' }],
+      ex: { prompt: 'Monte os dominantes que ligam os tons.', items: [{ r: 'Eb', t: '7', label: 'O V7 que leva a Ab' }, { r: 'B', t: '7', label: 'O V7 que leva a E' }, { r: 'G', t: '7', label: 'O V7 que leva a C' }] },
+      quiz: [
+        { q: 'Coltrane changes dividem a oitava em…', o: ['três terças maiores', 'quatro terças menores', 'duas quartas'] },
+        { q: 'Depois de {C:maj7}, o próximo tom-alvo é…', o: ['Ab', 'F', 'G'] },
+        { q: 'Qual dominante prepara {E:maj7}?', o: ['{B:7}', '{E:7}', '{A:7}'] } ] }
   ] },
   { t: 'Standards (progressões)', lessons: [
-    { id: '5-3-1', t: 'Progressão de Autumn Leaves', min: 12, goal: 'Tocar a progressão (ii-V-I maior e menor em Bb / G menor).',
-      chords: [{ r: 'C', t: 'm7', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'Bb', t: 'maj9', v: 'rootlessA' }, { r: 'Eb', t: 'maj9', v: 'rootlessB' }, { r: 'A', t: 'm7b5', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }, { r: 'G', t: 'm6' }] },
-    { id: '5-3-2', t: 'Progressão de All The Things You Are', min: 12, goal: 'Tocar o início da progressão, que modula por quartas.',
-      chords: [{ r: 'F', t: 'm7' }, { r: 'Bb', t: 'm7' }, { r: 'Eb', t: '7' }, { r: 'Ab', t: 'maj7' }, { r: 'Db', t: 'maj7' }, { r: 'G', t: '7' }, { r: 'C', t: 'maj7' }] },
-    { id: '5-3-3', t: 'Progressão de Blue Bossa', min: 12, goal: 'Tocar a progressão em C menor com a modulação para Db.',
-      chords: [{ r: 'C', t: 'm7' }, { r: 'F', t: 'm7' }, { r: 'D', t: 'm7b5' }, { r: 'G', t: '7b9' }, { r: 'Eb', t: 'm7' }, { r: 'Ab', t: '7' }, { r: 'Db', t: 'maj7' }] },
-    { id: '5-3-4', t: 'Jazz blues em F', min: 12, goal: 'Tocar os 12 compassos do jazz blues com ii-Vs.',
-      chords: [{ r: 'F', t: '7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'C', t: 'm7', v: 'shell137' }, { r: 'B', t: 'dim7' }, { r: 'D', t: '7', v: 'shell173' }, { r: 'G', t: 'm7', v: 'shell137' }, { r: 'C', t: '7', v: 'shell173' }] }
+    { id: '5-3-1', t: 'Progressão de Autumn Leaves', min: 12, groove: 'charleston',
+      goal: 'Tocar a progressão: ii-V-I maior e ii-V-i menor.',
+      text: [
+        'Aqui você toca só a **harmonia**, sem melodia.',
+        'A sequência é um **ii-V-I maior** ({C:m7} {F:7} {Bb:maj7}), passa pelo {Eb:maj7} (IV) e chega a um **ii-V-i menor** ({A:m7b5} {D:7} {G:m6}).',
+        'Voicings sugeridos: rootless A e B alternados, para movimento mínimo.'
+      ],
+      pr: ['Ouça com "Tocar no ritmo".', 'Toque um acorde por compasso, com Charleston.', 'Depois toque shells na esquerda e notas da escala de G menor na direita.'],
+      chords: [{ r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'Bb', t: 'maj9', v: 'rootlessA' }, { r: 'Eb', t: 'maj9', v: 'rootlessB' }, { r: 'A', t: 'm7b5', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }, { r: 'G', t: 'm6' }],
+      ex: { prompt: 'Monte os voicings da progressão.', items: [{ r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'A', t: 'm7b5', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }] },
+      quiz: [
+        { q: 'A progressão começa com um ii-V-I em…', o: ['Bb maior', 'G maior', 'C maior'] },
+        { q: 'A parte menor é um ii-V-i em…', o: ['G menor', 'A menor', 'D menor'] },
+        { q: '{Eb:maj7} nessa progressão é o…', o: ['IV de Bb', 'I de Eb', 'V de Ab'] } ] },
+    { id: '5-3-2', t: 'Progressão de All The Things You Are', min: 12,
+      goal: 'Tocar o início da progressão, que anda pelo ciclo das quintas.',
+      text: [
+        'Começa como um **ciclo de quintas**: {F:m7} {Bb:m7} {Eb:7} {Ab:maj7} {Db:maj7}.',
+        'Depois do {Db:maj7}, o {G:7} (a um trítono de Db) leva a **C maior**: uma modulação de surpresa.',
+        'Ótimo para treinar ii-V-Is em vários tons seguidos.'
+      ],
+      pr: ['Ouça com "Tocar todos".', 'Toque com shells: 1-3-7 e 1-7-3 alternados.', 'Depois toque com rootless A e B.'],
+      chords: [{ r: 'F', t: 'm7', v: 'shell137' }, { r: 'Bb', t: 'm7', v: 'shell173' }, { r: 'Eb', t: '7', v: 'shell137' }, { r: 'Ab', t: 'maj7', v: 'shell173' }, { r: 'Db', t: 'maj7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }, { r: 'C', t: 'maj7', v: 'shell137' }],
+      ex: { prompt: 'Monte com shells.', items: [{ r: 'Bb', t: 'm7', v: 'shell137' }, { r: 'Eb', t: '7', v: 'shell173' }, { r: 'Ab', t: 'maj7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }] },
+      quiz: [
+        { q: 'O início é um ciclo de…', o: ['quintas', 'terças', 'segundas'] },
+        { q: 'Qual acorde leva de Db para C?', o: ['{G:7}', '{Db:7}', '{C:7}'] },
+        { q: '{Bb:m7} {Eb:7} {Ab:maj7} é um…', o: ['ii-V-I em Ab', 'ii-V-I em Eb', 'iii-vi-ii'] } ] },
+    { id: '5-3-3', t: 'Progressão de Blue Bossa', min: 12, groove: 'bossa',
+      goal: 'Tocar a progressão em C menor com a modulação para Db.',
+      text: [
+        'Progressão em **C menor** com uma passagem por **Db maior**.',
+        'Partes: i – iv ({C:m7} {F:m7}), ii-V-i menor ({D:m7b5} {G:7b9} {C:m7}) e um ii-V-I em Db ({Eb:m7} {Ab:7} {Db:maj7}), que volta para o ii-V-i.',
+        'Ritmo de bossa: ataques no 1, no "e" do 2 e no 4.'
+      ],
+      pr: ['Ouça com "Tocar no ritmo".', 'Toque com shells, contando 1-2-3-4.', 'Depois use rootless e o ritmo de bossa.'],
+      chords: [{ r: 'C', t: 'm7' }, { r: 'F', t: 'm7' }, { r: 'D', t: 'm7b5' }, { r: 'G', t: '7b9' }, { r: 'Eb', t: 'm7' }, { r: 'Ab', t: '7' }, { r: 'Db', t: 'maj7' }],
+      ex: { prompt: 'Monte os acordes da progressão.', items: [{ r: 'F', t: 'm7' }, { r: 'D', t: 'm7b5' }, { r: 'Eb', t: 'm7' }, { r: 'Ab', t: '7' }] },
+      quiz: [
+        { q: 'A progressão de Blue Bossa está em…', o: ['C menor', 'C maior', 'Db maior'] },
+        { q: '{Eb:m7} {Ab:7} {Db:maj7} é um ii-V-I em…', o: ['Db', 'Ab', 'Eb'] },
+        { q: 'O ii-V-i menor da progressão é…', o: ['{D:m7b5} {G:7b9} {C:m7}', '{D:m7} {G:7} {C:maj7}', '{F:m7} {Bb:7} {Eb:maj7}'] } ] },
+    { id: '5-3-4', t: 'Jazz blues em F', min: 12, groove: 'charleston',
+      goal: 'Tocar os 12 compassos do jazz blues com ii-Vs.',
+      text: [
+        'O blues de **12 compassos** ganha ii-Vs no jazz. Forma: | {F:7} | {Bb:7} | {F:7} | {C:m7} {F:7} | {Bb:7} | {B:dim7} | {F:7} | {D:7} | {G:m7} | {C:7} | {F:7} {D:7} | {G:m7} {C:7} |.',
+        'No blues, o I também é dominante: {F:7}.',
+        '{B:dim7} no compasso 6 é um diminuto de passagem; {D:7} prepara o {G:m7} (V7/ii).'
+      ],
+      pr: ['Ouça com "Tocar no ritmo" (um acorde por compasso, versão simplificada).', 'Toque com shells, alternando 1-3-7 e 1-7-3.', 'Toque a forma completa três vezes seguidas sem parar.'],
+      chords: [{ r: 'F', t: '7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'F', t: '7', v: 'shell137' }, { r: 'C', t: 'm7', v: 'shell173' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'B', t: 'dim7' }, { r: 'F', t: '7', v: 'shell137' }, { r: 'D', t: '7', v: 'shell173' }, { r: 'G', t: 'm7', v: 'shell137' }, { r: 'C', t: '7', v: 'shell173' }, { r: 'F', t: '7', v: 'shell137' }, { r: 'C', t: '7', v: 'shell173' }],
+      ex: { prompt: 'Monte os acordes-chave do blues.', items: [{ r: 'Bb', t: '7', v: 'shell173' }, { r: 'B', t: 'dim7' }, { r: 'D', t: '7', v: 'shell173' }, { r: 'G', t: 'm7', v: 'shell137' }] },
+      quiz: [
+        { q: 'Quantos compassos tem o blues?', o: ['12', '8', '16'] },
+        { q: 'No blues, o acorde I é…', o: ['dominante (I7)', 'maior com 7ª maior', 'menor com 7ª'] },
+        { q: 'O {D:7} antes do {G:m7} é um…', o: ['dominante secundário (V7/ii)', 'subV', 'empréstimo modal'] } ] }
   ] }
   ]
 }
 ];
+
 /* =========================================================
    APP — índice das aulas, trilha, hoje, teclado, treinos, progresso, ajustes
    ========================================================= */
@@ -1327,7 +1736,7 @@ function fmt(s) {
 }
 const ALL = [];
 COURSE.forEach((L, li) => L.modules.forEach((M, mi) => M.lessons.forEach((les, k) => {
-  Object.assign(les, { li, mi, level: L, module: M, first: mi === 0 && k === 0, idx: ALL.length });
+  Object.assign(les, { li, mi, k, num: `${mi + 1}.${k + 1}`, level: L, module: M, first: mi === 0 && k === 0, idx: ALL.length });
   ALL.push(les);
 })));
 const BY_ID = Object.fromEntries(ALL.map(l => [l.id, l]));
@@ -1367,7 +1776,7 @@ function weekInfo() {
   const lessonsWeek = Object.values(S.completed).filter(c => c && c.d && weekKey(parseDay(c.d)) === weekKey(new Date())).length;
   return { days, activeN, lessonsWeek };
 }
-function updateTop() { const n = streak(); $('#streakTop').innerHTML = icon('flame') + ' ' + n; $('#streakTop').setAttribute('aria-label', `Sequência: ${n} ${streakUnit(n)}`); }
+function updateTop() { const n = streak(); ['#streakTop', '#streakSide'].forEach(id => { const e = $(id); if (!e) return; e.innerHTML = `${icon('flame')}<b>${n}</b><span>${streakUnit(n)}</span>`; e.setAttribute('aria-label', `Sequência: ${n} ${streakUnit(n)}`); }); }
 
 /* ---------- Roteamento ---------- */
 const VIEWS = {};
@@ -1383,7 +1792,7 @@ function route() {
   el.innerHTML = '';
   (VIEWS[v] || VIEWS.hoje)(el, a, b);
   const tab = ['trilha', 'hoje', 'teclado', 'progresso', 'ajustes'].includes(v) ? v : (v === 'aula' || v === 'teste') ? 'trilha' : 'hoje';
-  $$('nav.tabs a').forEach(x => { if (x.dataset.tab === tab) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  $$('.nav-links a').forEach(x => { if (x.dataset.tab === tab) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   updateTop();
   window.scrollTo(0, 0);
   el.focus({ preventScroll: true });
@@ -1418,6 +1827,8 @@ function mountViewer(host, list, opts = {}) {
       <button class="btn primary" data-act="block">${icon('play')} Tocar acorde</button>
       <button class="btn" data-act="arp">${icon('arp')} Arpejo</button>
       ${list.length > 1 ? `<button class="btn" data-act="all">${icon('loop')} Tocar todos</button>` : ''}
+      ${opts.groove ? `<button class="btn" data-act="groove">${icon('clock')} Tocar no ritmo · ${GROOVES[opts.groove].n}</button>` : ''}
+      <button class="btn ghost" data-act="stop" hidden>${icon('stop')} Parar</button>
     </div>
     <div class="ctrl">${tempoHtml(tid)}</div>`;
   const pv = new Piano($('[data-piano]', host));
@@ -1437,9 +1848,14 @@ function mountViewer(host, list, opts = {}) {
     if (b.dataset.i != null) show(+b.dataset.i, true);
     else if (b.dataset.act === 'block') Player.block(list[ci].midis);
     else if (b.dataset.act === 'arp') Player.arp(list[ci].midis);
-    else if (b.dataset.act === 'all') Player.seq(list.map(V => V.midis), S.prefs.bpm, i => { if (i >= 0) show(i, false); });
+    else if (b.dataset.act === 'all') { Player.seq(list.map(V => V.midis), S.prefs.bpm, i => { if (i >= 0) show(i, false); }); stopBtn.hidden = false; }
+    else if (b.dataset.act === 'groove') { Player.groove(list.map(V => ({ midis: V.midis, root: V.rootPc })), opts.groove, S.prefs.bpm, i => { if (i >= 0) show(i, false); }); stopBtn.hidden = false; }
+    else if (b.dataset.act === 'stop') Player.stop();
   });
   bindTempo(host, tid);
+  const stopBtn = $('[data-act=stop]', host);
+  const onStop = () => { stopBtn.hidden = true; };
+  document.addEventListener('davii:stop', onStop); CUR.cleanup.push(() => document.removeEventListener('davii:stop', onStop));
   show(0, false);
   return { show, piano: pv };
 }
@@ -1557,6 +1973,7 @@ function autoQuiz(specs, seed, n = 3) {
 }
 
 /* ---------- HOJE ---------- */
+const secH = (n, t, act = '') => `<div class="sec-h"><span class="idx">${String(n).padStart(2, '0')}</span><h2>${t}</h2>${act}</div>`;
 VIEWS.hoje = el => {
   const nx = nextLesson(), st = streak(), wi = weekInfo(), today = dayKey();
   const pace = S.prefs.pace;
@@ -1565,33 +1982,32 @@ VIEWS.hoje = el => {
   const goal = pace === 'daily' ? S.prefs.goalDays : 1;
   const goalNow = pace === 'daily' ? wi.activeN : Math.min(1, wi.lessonsWeek);
   const dt = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  let html = `<p class="eyebrow">${esc(dt)}</p><h1>${periodDone ? 'Bom trabalho!' : 'Hora de tocar'}</h1>`;
+  const word = pace === 'daily' ? 'Aula de hoje' : 'Aula da semana';
+  let html = `<p class="eyebrow">${esc(dt)}</p><h1>${periodDone ? 'Bom trabalho.' : 'Hora de tocar.'}</h1>`;
   if (!S.prefs.paceChosen) {
-    html += `<section class="card hero"><h2>Como você quer estudar?</h2><p class="muted">Você pode mudar isso depois em Ajustes.</p>
+    html += `<section class="panel"><h2>Como você quer estudar?</h2><p class="muted">Dá para mudar depois em Ajustes.</p>
       <div class="choice">
-        <button class="btn" data-pace="daily">${icon('sun')}<span>1 aula por dia<small>Aulas curtas, 5 a 15 minutos, todos os dias.</small></span></button>
-        <button class="btn" data-pace="weekly">${icon('clock')}<span>1 aula por semana<small>Uma aula e prática livre ao longo da semana.</small></span></button>
+        <button class="btn" data-pace="daily"><span>1 aula por dia<small>Aulas curtas, de 5 a 15 minutos, todos os dias.</small></span></button>
+        <button class="btn" data-pace="weekly"><span>1 aula por semana<small>Uma aula e prática livre ao longo da semana.</small></span></button>
       </div></section>`;
   }
-  html += `<div class="grid2">
-    <div class="card stat"><span class="big">${st}</span><span class="lbl">${icon('flame', '')} ${streakUnit(st)}</span></div>
-    <div class="card stat"><span class="big">${goalNow}<span class="muted" style="font-size:24px">/${goal}</span></span><span class="lbl">${pace === 'daily' ? 'dias de estudo na semana' : 'aula nesta semana'}</span></div>
-  </div>`;
-  if (!nx) {
-    html += `<section class="card hero done-card"><h2>Você concluiu todas as aulas!</h2><p>Continue praticando nos treinos e revisando a trilha.</p><a class="btn primary" href="#/teclado/flash">Treinar acordes</a></section>`;
-  } else {
-    const head = `<p class="eyebrow">Nível ${nx.li + 1} · ${esc(nx.module.t)}</p><h2 style="font-size:26px">${esc(nx.t)}</h2><p>${fmt(nx.goal)}</p><p class="muted small">${icon('clock', '').replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"')} ${nx.min} minutos</p>`;
-    if (periodDone) html += `<section class="card"><p class="eyebrow">${pace === 'daily' ? 'Aula de hoje' : 'Aula da semana'}</p><div class="fb ok">${icon('check')}<span>${pace === 'daily' ? 'Você já estudou hoje. Volte amanhã para manter a sequência.' : 'Aula da semana concluída. Pratique nos treinos até a próxima.'}</span></div><h3>Quer adiantar?</h3>${head}<a class="btn block" href="#/aula/${nx.id}">Adiantar a próxima aula</a></section>`;
-    else html += `<section class="card hero"><p class="eyebrow">${pace === 'daily' ? 'Aula de hoje' : 'Aula da semana'}</p>${head}<a class="btn primary block" href="#/aula/${nx.id}">${icon('play')} Começar aula</a></section>`;
+  let lessonHtml;
+  if (!nx) lessonHtml = `<section class="panel"><p class="eyebrow">Trilha concluída</p><h2>Você terminou todas as aulas.</h2><p class="muted">Mantenha a mão em dia com os treinos.</p><a class="btn primary" href="#/teclado/flash">Treinar acordes</a></section>`;
+  else {
+    const head = `<p class="eyebrow">${word} · Nível ${nx.li + 1}, ${esc(nx.module.t)}</p><h2 style="font-family:var(--f-display);font-size:var(--fs-xl)">${esc(nx.t)}</h2><p class="muted">${fmt(nx.goal)}</p><div class="meta" style="margin-bottom:var(--s4)"><span>${icon('clock')}${nx.min} min</span><span>Aula ${nx.num}</span></div>`;
+    lessonHtml = periodDone
+      ? `<section class="panel"><div class="fb ok" style="margin:0 0 var(--s4)">${icon('check')}<span>${pace === 'daily' ? 'Você já estudou hoje. Volte amanhã para manter a sequência.' : 'Aula da semana concluída. Pratique nos treinos até a próxima.'}</span></div>${head.replace(word, 'Próxima aula')}<a class="btn block" href="#/aula/${nx.id}">Adiantar a próxima aula</a></section>`
+      : `<section class="panel">${head}<a class="btn primary block lg" href="#/aula/${nx.id}">Começar aula</a></section>`;
   }
-  html += `<section class="card"><h2>Esta semana</h2><div class="week">${wi.days.map(d => `<div><b class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}" aria-label="${d.on ? 'estudou' : 'sem estudo'}">${d.on ? icon('check') : ''}</b>${d.lbl}</div>`).join('')}</div></section>
-  <h2>Treinos rápidos</h2>
-  <div class="grid3">
-    <a class="btn block" href="#/teclado/flash">${icon('cards')} Flashcards</a>
-    <a class="btn block" href="#/teclado/251">${icon('loop')} ii-V-I nos 12 tons</a>
-    <a class="btn block" href="#/teclado/ouvido">${icon('ear')} Treino de ouvido</a>
-    <a class="btn block" href="#/teclado/dicionario">${icon('book')} Dicionário</a>
-  </div>`;
+  html += `<div class="today"><div>${lessonHtml}</div><div>
+    <div class="metrics"><div class="metric"><span class="v">${st}</span><span class="l">${streakUnit(st)}</span></div><div class="metric"><span class="v">${goalNow}<small>/${goal}</small></span><span class="l">${pace === 'daily' ? 'dias na semana' : 'aula na semana'}</span></div></div>
+    <div class="week" aria-label="Dias estudados nesta semana">${wi.days.map(d => `<div><b class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}" aria-label="${d.on ? 'estudou' : 'sem estudo'}">${d.on ? icon('check') : ''}</b>${d.lbl}</div>`).join('')}</div>
+  </div></div>
+  <section class="sec" style="margin-top:var(--s6)">${secH(1, 'Treinos')}
+  <ul class="list">
+    ${[['flash', 'cards', 'Flashcards', 'Veja a cifra e monte o acorde'], ['251', 'loop', 'ii-V-I nos 12 tons', 'Pelo ciclo das quintas, maior ou menor'], ['ouvido', 'ear', 'Treino de ouvido', 'Ouça e identifique a qualidade'], ['dicionario', 'book', 'Dicionário de acordes', 'Qualquer cifra, inversões e voicings']]
+      .map(([k, ic, t, d]) => `<li><a class="li" href="#/teclado/${k}"><span class="ic">${icon(ic)}</span><span class="t">${t}<small>${d}</small></span>${icon('next', 'chev')}</a></li>`).join('')}
+  </ul></section>`;
   el.innerHTML = html;
   $$('[data-pace]', el).forEach(b => b.addEventListener('click', () => {
     S.prefs.pace = b.dataset.pace; S.prefs.paceChosen = true; save(); toast(b.dataset.pace === 'daily' ? 'Ritmo: 1 aula por dia' : 'Ritmo: 1 aula por semana'); rerender();
@@ -1601,20 +2017,19 @@ VIEWS.hoje = el => {
 /* ---------- TRILHA ---------- */
 VIEWS.trilha = el => {
   const nx = nextLesson();
-  let html = `<h1>Trilha</h1><p class="muted">5 níveis, do primeiro acorde aos standards. Conclua uma aula para liberar a próxima.</p>`;
+  let html = `<h1>Trilha</h1><p class="muted">${COURSE.length} níveis, do campo harmônico aos standards. Cada aula libera a próxima.</p>`;
   COURSE.forEach((L, li) => {
     const ls = levelStats(li), reach = levelReachable(li);
-    html += `<section class="level"><div class="level-h"><div class="level-n ${reach ? '' : 'lock'}">${reach ? li + 1 : icon('lock').replace('<svg', '<svg style="width:22px;height:22px"')}</div><div style="flex:1"><h2 style="margin:0">Nível ${li + 1} · ${esc(L.t)}</h2><div class="muted small">${esc(L.d)}</div></div></div>
-      <div class="row" style="margin:10px 0"><div class="bar" style="flex:1" role="progressbar" aria-valuenow="${ls.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do nível ${li + 1}"><i style="width:${ls.p}%"></i></div><b>${ls.p}%</b></div>`;
-    if (!reach && li > 0) html += `<a class="btn sun block" href="#/teste/${li}">${icon('star')} Fazer teste para pular para o Nível ${li + 1}</a>`;
+    html += `<section class="level"><div class="level-h"><span class="level-n ${reach ? '' : 'lock'}">${li + 1}</span><div style="flex:1"><h2>${esc(L.t)}</h2><div class="muted small">${esc(L.d)}</div></div></div>
+      <div class="level-p"><div class="bar" role="progressbar" aria-valuenow="${ls.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do nível ${li + 1}"><i style="width:${ls.p}%"></i></div><span>${ls.d}/${ls.n} aulas</span></div>`;
+    if (!reach && li > 0) html += `<div class="row" style="margin:var(--s2) 0"><a class="btn sm" href="#/teste/${li}">${icon('star')} Fazer o teste e pular para este nível</a></div>`;
     L.modules.forEach(M => {
       html += `<div class="mod">${esc(M.t)}</div><ul class="lessons">`;
       M.lessons.forEach(les => {
         const done = isDone(les.id), un = isUnlocked(les.idx), cur = nx && nx.id === les.id;
-        const num = les.id.split('-').slice(1).join('.');
-        const node = done ? `<span class="node done">${icon('check')}</span>` : cur ? `<span class="node cur">${num}</span>` : un ? `<span class="node">${num}</span>` : `<span class="node">${icon('lock')}</span>`;
-        const inner = `${node}<span class="t">${esc(les.t)}<small>${les.min} min${les.text ? '' : ' · esqueleto'}${done ? ' · concluída' : ''}</small></span>${cur ? `<span class="btn primary sm">Começar</span>` : ''}`;
-        html += `<li>${un ? `<a class="lrow ${cur ? 'cur' : ''}" href="#/aula/${les.id}">${inner}</a>` : `<div class="lrow locked" aria-disabled="true">${inner}<span class="sr">bloqueada</span></div>`}</li>`;
+        const node = done ? `<span class="node done">${icon('check')}</span>` : cur ? `<span class="node cur">${les.num}</span>` : un ? `<span class="node">${les.num}</span>` : `<span class="node">${icon('lock')}</span>`;
+        const inner = `${node}<span class="t">${esc(les.t)}<small>${les.min} min${done ? ' · concluída' : ''}${!un ? ' · bloqueada' : ''}</small></span>${cur ? `<span class="go">Começar ${icon('next').replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"')}</span>` : ''}`;
+        html += `<li>${un ? `<a class="lrow ${cur ? 'cur' : ''}" href="#/aula/${les.id}">${inner}</a>` : `<div class="lrow locked" aria-disabled="true">${inner}</div>`}</li>`;
       });
       html += `</ul>`;
     });
@@ -1638,22 +2053,24 @@ VIEWS.aula = (el, id) => {
   const prev = isDone(les.id);
   el.innerHTML = `
     ${backLink('#/trilha', 'Trilha')}
-    <p class="eyebrow">Nível ${les.li + 1} · ${esc(M.t)} · Aula ${pos} de ${levelLessons.length}</p>
+    <p class="eyebrow">Nível ${les.li + 1} · ${esc(L.t)} — ${esc(M.t)}</p>
     <h1>${esc(les.t)}</h1>
-    <div class="row"><span class="pill">${icon('clock')} ${les.min} min</span>${prev ? `<span class="pill">${icon('check')} Concluída</span>` : ''}${les.text ? '' : '<span class="pill">Esqueleto</span>'}</div>
-    <section class="card hero"><h2>Objetivo</h2><p style="font-size:19px;font-weight:700;margin:0">${fmt(les.goal)}</p></section>
-    <section class="card"><h2>Explicação</h2>${text.map(p => `<p>${fmt(p)}</p>`).join('')}</section>
-    <section class="card"><h2>No teclado</h2><div id="viewer"></div></section>
-    <section class="card"><h2>Exercício guiado</h2><p>${fmt(ex.prompt)}</p><div class="steps" id="exSteps"></div><div id="builder"></div><div id="exNext" class="ctrl"></div></section>
-    <section class="card"><h2>Mini quiz</h2><div id="quiz">${quizHtml(quiz)}</div></section>
+    <div class="meta"><span>${icon('clock')}${les.min} min</span><span>Aula ${pos} de ${levelLessons.length}</span>${prev ? `<span class="ok">${icon('check')}Concluída</span>` : ''}</div>
+    <div class="callout"><p>${fmt(les.goal)}</p></div>
+    ${(() => { let n = 0; const parts = [
+      `<section class="sec">${secH(++n, 'Explicação')}${text.map(p => `<p>${fmt(p)}</p>`).join('')}</section>`,
+      les.pr ? `<section class="sec">${secH(++n, 'Como praticar')}<ol class="practice">${les.pr.map(x => `<li>${fmt(x)}</li>`).join('')}</ol></section>` : '',
+      `<section class="sec">${secH(++n, 'No teclado')}<div id="viewer"></div></section>`,
+      `<section class="sec">${secH(++n, 'Exercício guiado')}<p class="muted">${fmt(ex.prompt)}</p><div class="steps" id="exSteps"></div><div id="builder"></div><div id="exNext" class="ctrl"></div></section>`,
+      `<section class="sec">${secH(++n, 'Mini quiz')}<div id="quiz">${quizHtml(quiz)}</div></section>`]; return parts.join(''); })()}
     <div id="finish"></div>`;
-  mountViewer($('#viewer', el), chords);
+  mountViewer($('#viewer', el), chords, { groove: les.groove });
   let ei = 0; const exOk = items.map(() => prev);
   const steps = () => { $('#exSteps', el).innerHTML = items.map((_, i) => `<i class="${exOk[i] ? 'done' : i === ei ? 'cur' : ''}"></i>`).join(''); };
   const B = mountBuilder($('#builder', el), {
     getTarget: () => {
       const { it, V } = items[ei];
-      const label = it.label ? fmt(it.label) : esc(V.name) + (V.desc ? `<div class="muted small" style="font-weight:700">${V.desc}</div>` : '');
+      const label = it.label ? fmt(it.label) : esc(V.name) + (V.desc ? `<div class="muted small">${V.desc}</div>` : '');
       const hint = `Exercício ${ei + 1} de ${items.length}` + (it.bass ? ' · a nota mais grave conta' : '') + (V.rootless ? ' · sem fundamental' : '');
       return { V, label, hint, opts: { bass: !!it.bass } };
     },
@@ -1675,8 +2092,8 @@ VIEWS.aula = (el, id) => {
     const exDone = exOk.every(Boolean), qDone = answered >= quiz.length;
     const f = $('#finish', el);
     if (f.dataset.final) return;
-    f.innerHTML = `<button class="btn primary block" id="finishBtn" ${exDone && qDone ? '' : 'disabled'}>${icon('check')} Concluir aula</button>
-      <p class="muted small center">${exDone && qDone ? 'Tudo pronto!' : 'Complete o exercício e responda o quiz para concluir.'} ${!exDone ? `<button class="btn ghost sm" id="skipEx">Pular exercício</button>` : ''}</p>`;
+    f.innerHTML = `<button class="btn primary block lg" id="finishBtn" ${exDone && qDone ? '' : 'disabled'}>Concluir aula</button>
+      <p class="muted small center" style="margin-top:8px">${exDone && qDone ? 'Tudo pronto!' : 'Complete o exercício e responda o quiz para concluir.'} ${!exDone ? `<button class="btn ghost sm" id="skipEx">Pular exercício</button>` : ''}</p>`;
     const fb = $('#finishBtn', el); if (fb) fb.onclick = finish;
     const sk = $('#skipEx', el); if (sk) sk.onclick = () => { exOk.fill(true); steps(); $('#exNext', el).innerHTML = ''; updateFinish(); };
   }
@@ -1687,7 +2104,7 @@ VIEWS.aula = (el, id) => {
     logAct('lesson', 1, les.min);
     const nx = nextLesson();
     const f = $('#finish', el); f.dataset.final = '1';
-    f.innerHTML = `<section class="card hero done-card"><span class="big">${score}/${quiz.length}</span><h2>Aula concluída!</h2><p>${score === quiz.length ? 'Quiz perfeito.' : 'Revise as explicações quando quiser.'} Sequência: ${streak()} ${streakUnit(streak())}.</p>
+    f.innerHTML = `<section class="panel done-card"><span class="big">${score}/${quiz.length}</span><h2>Aula concluída!</h2><p>${score === quiz.length ? 'Quiz perfeito.' : 'Revise as explicações quando quiser.'} Sequência: ${streak()} ${streakUnit(streak())}.</p>
       ${nx ? `<p class="muted">Próxima: <b>${esc(nx.t)}</b></p><div class="row" style="justify-content:center"><a class="btn primary" href="#/aula/${nx.id}">Próxima aula</a><a class="btn" href="#/hoje">Voltar para Hoje</a></div>` : `<a class="btn primary" href="#/progresso">Ver progresso</a>`}</section>`;
     updateTop();
     f.scrollIntoView({ block: 'center' });
@@ -1709,7 +2126,7 @@ VIEWS.teste = (el, a) => {
   const need = Math.ceil(qs.length * 0.8);
   el.innerHTML = `${backLink('#/trilha', 'Trilha')}<p class="eyebrow">Teste rápido</p><h1>Pular para o Nível ${li + 1}</h1>
     <p>Responda ${qs.length} perguntas sobre o Nível ${li}. Acerte pelo menos <b>${need}</b> para liberar o Nível ${li + 1}. As aulas anteriores continuam abertas para revisão.</p>
-    <section class="card"><div id="tq">${quizHtml(qs)}</div></section><div id="tres"></div>`;
+    <section class="sec"><div id="tq">${quizHtml(qs)}</div></section><div id="tres"></div>`;
   let n = 0, ok = 0;
   bindQuiz($('#tq', el), qs, (qi, good) => {
     n++; if (good) ok++;
@@ -1719,7 +2136,7 @@ VIEWS.teste = (el, a) => {
     if (pass) S.skipTo = Math.max(S.skipTo, li);
     save(); updateTop();
     const first = ALL.find(l => l.li === li);
-    $('#tres', el).innerHTML = `<section class="card hero done-card"><span class="big">${ok}/${qs.length}</span>
+    $('#tres', el).innerHTML = `<section class="panel done-card"><span class="big">${ok}/${qs.length}</span>
       ${pass ? `<h2>Nível ${li + 1} liberado!</h2><a class="btn primary" href="#/aula/${first.id}">Começar o Nível ${li + 1}</a>` : `<h2>Quase lá</h2><div class="fb bad">${icon('alert')}<span>Você precisa de ${need} acertos. Revise o Nível ${li} e tente de novo.</span></div><div class="row" style="justify-content:center;margin-top:10px"><a class="btn primary" href="#/teste/${li}" onclick="setTimeout(rerender,0)">Tentar de novo</a><a class="btn" href="#/trilha">Voltar à trilha</a></div>`}</section>`;
     $('#tres', el).scrollIntoView({ block: 'center' });
   });
@@ -1729,15 +2146,15 @@ VIEWS.teste = (el, a) => {
 const TK_SEGS = [['livre', 'Livre'], ['dicionario', 'Dicionário'], ['flash', 'Flashcards'], ['251', 'ii-V-I'], ['ouvido', 'Ouvido']];
 VIEWS.teclado = (el, sub) => {
   sub = TK_SEGS.some(s => s[0] === sub) ? sub : 'livre';
-  el.innerHTML = `<h1>Teclado</h1><nav class="seg" aria-label="Seções do teclado">${TK_SEGS.map(([k, t]) => `<a class="chip" href="#/teclado/${k}" aria-pressed="${k === sub}" style="text-decoration:none;display:inline-flex;align-items:center">${t}</a>`).join('')}</nav><div id="tk"></div>`;
+  el.innerHTML = `<h1>Teclado</h1><nav class="seg tabs-top" aria-label="Seções do teclado">${TK_SEGS.map(([k, t]) => `<a class="chip" href="#/teclado/${k}" aria-pressed="${k === sub}" ${k === sub ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div id="tk"></div>`;
   TK[sub]($('#tk', el));
 };
 const TK = {};
 TK.livre = host => {
-  host.innerHTML = `<section class="card"><h2>Toque livre</h2><p class="muted">Toque as teclas, use o teclado do computador (setas + Enter) ou um teclado MIDI. No modo <b>Montar</b>, as teclas ficam marcadas e o app identifica o acorde.</p>
-    <div class="row" role="group" aria-label="Modo"><button class="chip" data-m="play" aria-pressed="false">Tocar</button><button class="chip" data-m="select" aria-pressed="true">Montar</button></div>
+  host.innerHTML = `<section><h2>Toque livre</h2><p class="muted">Toque as teclas, use o teclado do computador (setas + Enter) ou um teclado MIDI. No modo <b>Montar</b>, as teclas ficam marcadas e o app identifica o acorde.</p>
+    <div class="row"><div class="seg" role="group" aria-label="Modo"><button class="chip" data-m="play" aria-pressed="false">Tocar</button><button class="chip" data-m="select" aria-pressed="true">Montar</button></div></div>
     <div id="fp"></div>
-    <div class="card" style="background:var(--bg);margin:8px 0"><div class="muted small">Acorde identificado</div><div class="cname" id="det">—</div><div class="muted" id="det2"></div></div>
+    <div style="margin:var(--s4) 0 var(--s2)"><div class="eyebrow">Acorde identificado</div><div class="cname" id="det">—</div><div class="muted" id="det2"></div></div>
     <div class="ctrl"><button class="btn primary" id="fplay">${icon('play')} Tocar seleção</button><button class="btn" id="farp">${icon('arp')} Arpejo</button><button class="btn" id="fclr">Limpar</button></div>
     <p class="muted small" id="midiStatus">${midiStatusHtml()}</p></section>`;
   const upd = () => {
@@ -1769,7 +2186,7 @@ function dictVoicings(t) {
 }
 TK.dicionario = host => {
   const groups = {}; Object.entries(TYPES).forEach(([id, T]) => (groups[T.g] = groups[T.g] || []).push(id));
-  host.innerHTML = `<section class="card"><h2>Dicionário de acordes</h2>
+  host.innerHTML = `<section><h2>Dicionário de acordes</h2>
     <label class="fld">Buscar cifra<input type="search" id="dq" placeholder="Ex.: Bb7, F#m7b5, C7M, Dm7(b5)" autocomplete="off" spellcheck="false"></label>
     <div class="grid2"><label class="fld">Tônica<select id="dr">${DICT_ROOTS.map(r => `<option value="${r}">${symS(r)}</option>`).join('')}</select></label>
     <label class="fld">Tipo<select id="dt">${Object.entries(groups).map(([g, ids]) => `<optgroup label="${g}">${ids.map(id => `<option value="${esc(id)}">${esc(TYPES[id].n)} (${esc(chordName('C', id).slice(1) || 'maior')})</option>`).join('')}</optgroup>`).join('')}</select></label></div>
@@ -1816,8 +2233,8 @@ function chooseFlash(prev) {
 }
 TK.flash = host => {
   const SET = ['M', 'm', 'dim', 'aug', 'maj7', 'm7', '7', 'm7b5', 'dim7', '6', 'm6', 'maj9', 'm9', '9'];
-  host.innerHTML = `<section class="card"><h2>Flashcards</h2><p class="muted">Veja a cifra e monte o acorde no teclado (qualquer inversão vale).</p>
-    <div class="seg" role="group" aria-label="Tipos de acorde">${SET.map(t => `<button class="chip sunny" data-t="${esc(t)}" aria-pressed="${S.train.flashTypes.includes(t)}">${esc(t === 'M' ? 'maior' : t === 'm' ? 'menor' : suffix(t))}</button>`).join('')}</div>
+  host.innerHTML = `<section><h2>Flashcards</h2><p class="muted">Veja a cifra e monte o acorde no teclado (qualquer inversão vale).</p>
+    <div class="tags" role="group" aria-label="Tipos de acorde">${SET.map(t => `<button class="chip sunny" data-t="${esc(t)}" aria-pressed="${S.train.flashTypes.includes(t)}">${esc(t === 'M' ? 'maior' : t === 'm' ? 'menor' : suffix(t))}</button>`).join('')}</div>
     <div class="row muted small" id="fscore"></div>
     <div id="fb"></div><div class="ctrl" id="fnext"></div></section>`;
   let cur = null, ok = 0, tot = 0, run = 0;
@@ -1848,12 +2265,12 @@ function prog251(i, mode) {
 }
 TK['251'] = host => {
   const T = S.train;
-  host.innerHTML = `<section class="card"><h2>ii-V-I em todos os tons</h2><p class="muted">Siga o ciclo das quintas. Monte os três acordes de cada tom.</p>
-    <div class="row" role="group" aria-label="Modo">${['maior', 'menor'].map(m => `<button class="chip" data-mode="${m}" aria-pressed="${T.mode251 === m}">${m === 'maior' ? 'Maior' : 'Menor'}</button>`).join('')}</div>
-    <div class="row" role="group" aria-label="Voicing" style="margin-top:8px">${[['full', 'Completo (1-3-5-7)'], ['shell', 'Shell (1-3-7)'], ['rootless', 'Sem fundamental']].map(([k, t]) => `<button class="chip sunny" data-voice="${k}" aria-pressed="${T.voice251 === k}">${t}</button>`).join('')}</div>
+  host.innerHTML = `<section><h2>ii-V-I em todos os tons</h2><p class="muted">Siga o ciclo das quintas. Monte os três acordes de cada tom.</p>
+    <div class="row"><div class="seg" role="group" aria-label="Modo">${['maior', 'menor'].map(m => `<button class="chip" data-mode="${m}" aria-pressed="${T.mode251 === m}">${m === 'maior' ? 'Maior' : 'Menor'}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Voicing">${[['full', 'Completo'], ['shell', 'Shell 1-3-7'], ['rootless', 'Sem fundamental']].map(([k, t]) => `<button class="chip" data-voice="${k}" aria-pressed="${T.voice251 === k}">${t}</button>`).join('')}</div></div>
     <div class="row" style="margin-top:12px;justify-content:space-between"><div><div class="muted small">Tom</div><div class="cname" id="k251"></div></div>
       <div class="row"><button class="btn sm" id="p251">${icon('back')}</button><button class="btn sm" id="n251">Próximo tom ${icon('next')}</button></div></div>
-    <div class="seg" id="c251" style="margin-top:8px"></div>
+    <div class="row" id="c251" style="margin-top:8px"></div>
     <div class="ctrl"><button class="btn" id="hear251">${icon('loop')} Ouvir a progressão</button>${tempoHtml('t251')}</div>
     <div id="b251"></div><div class="ctrl" id="x251"></div></section>`;
   let step = 0, prog = prog251(T.i251, T.mode251);
@@ -1889,8 +2306,8 @@ TK['251'] = host => {
 TK.ouvido = host => {
   const ALLQ = ['maj7', 'm7', '7', 'm7b5', 'dim7', 'M', 'm', 'dim', 'aug'];
   const T = S.train;
-  host.innerHTML = `<section class="card"><h2>Treino de ouvido</h2><p class="muted">Ouça o acorde e escolha a qualidade.</p>
-    <div class="seg" role="group" aria-label="Qualidades no treino">${ALLQ.map(t => `<button class="chip sunny" data-q="${esc(t)}" aria-pressed="${T.earTypes.includes(t)}">${esc(QUAL_PT[t])}</button>`).join('')}</div>
+  host.innerHTML = `<section><h2>Treino de ouvido</h2><p class="muted">Ouça o acorde e escolha a qualidade.</p>
+    <div class="tags" role="group" aria-label="Qualidades no treino">${ALLQ.map(t => `<button class="chip sunny" data-q="${esc(t)}" aria-pressed="${T.earTypes.includes(t)}">${esc(QUAL_PT[t])}</button>`).join('')}</div>
     <p class="muted small" id="escore"></p>
     <div class="ctrl"><button class="btn primary" id="eplay">${icon('play')} Ouvir acorde</button><button class="btn" id="earp">${icon('arp')} Ouvir arpejado</button></div>
     <div class="ear-ans" id="eans"></div><div class="fb" id="efb" aria-live="polite"></div><div id="ep"></div><div class="ctrl" id="enext"></div></section>`;
@@ -1946,54 +2363,62 @@ VIEWS.progresso = el => {
   const total = ALL.length, done = ALL.filter(l => isDone(l.id)).length, pct = Math.round(100 * done / total);
   const mins = Object.values(S.history).reduce((s, h) => s + (h.m || 0), 0);
   const mastered = Object.keys(S.mastery).filter(isMastered);
-  const qp = S.quiz.t ? Math.round(100 * S.quiz.c / S.quiz.t) : 0, ep = S.ear.t ? Math.round(100 * S.ear.c / S.ear.t) : 0;
+  const qp = S.quiz.t ? Math.round(100 * S.quiz.c / S.quiz.t) + '%' : '—', ep = S.ear.t ? Math.round(100 * S.ear.c / S.ear.t) + '%' : '—';
   const st = streak();
-  // calendário: últimas 16 semanas
   const weeks = 16, start = addDays(monday(new Date()), -7 * (weeks - 1)); let cal = '';
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(start, i), k = dayKey(d), h = S.history[k];
-    const future = d > new Date();
     const lv = !h ? 0 : h.l > 0 && h.p >= 5 ? 3 : h.l > 0 ? 2 : h.p > 0 ? 1 : 0;
-    cal += `<i class="${future ? 'f' : lv ? 'a' + lv : ''}" title="${d.toLocaleDateString('pt-BR')}${h ? `: ${h.l} aula(s), ${h.p} prática(s)` : ''}"></i>`;
+    cal += `<i class="${d > new Date() ? 'f' : lv ? 'a' + lv : ''}" title="${d.toLocaleDateString('pt-BR')}${h ? `: ${h.l} aula(s), ${h.p} prática(s)` : ''}"></i>`;
   }
   const recent = Object.keys(S.history).sort().reverse().slice(0, 7);
   el.innerHTML = `<h1>Progresso</h1>
-    <section class="card hero"><div class="row" style="justify-content:space-between"><div><div class="big">${pct}%</div><div class="lbl muted"><b>${done}</b> de ${total} aulas concluídas</div></div><div class="center"><div class="big">${st}</div><div class="muted small">${streakUnit(st)}</div></div></div></section>
-    <section class="card"><h2>Por nível</h2><div class="prog-list">${COURSE.map((L, li) => { const s = levelStats(li); return `<div><div class="row" style="justify-content:space-between"><b>Nível ${li + 1} · ${esc(L.t)}</b><span class="muted">${s.d}/${s.n} · ${s.p}%</span></div><div class="bar" role="progressbar" aria-valuenow="${s.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Nível ${li + 1}"><i style="width:${s.p}%"></i></div></div>`; }).join('')}</div></section>
-    <div class="grid2">
-      <div class="card stat"><span class="big">${qp}%</span><span class="lbl">acertos nos quizzes (${S.quiz.c}/${S.quiz.t})</span></div>
-      <div class="card stat"><span class="big">${mastered.length}</span><span class="lbl">acordes dominados</span></div>
-      <div class="card stat"><span class="big">${ep}%</span><span class="lbl">treino de ouvido (${S.ear.c}/${S.ear.t})</span></div>
-      <div class="card stat"><span class="big">${mins}</span><span class="lbl">minutos de aula</span></div>
+    <div class="metrics four">
+      <div class="metric"><span class="v">${pct}<small>%</small></span><span class="l">${done} de ${total} aulas</span></div>
+      <div class="metric"><span class="v">${st}</span><span class="l">${streakUnit(st)}</span></div>
+      <div class="metric"><span class="v">${mastered.length}</span><span class="l">acordes dominados</span></div>
+      <div class="metric"><span class="v">${mins}</span><span class="l">minutos de aula</span></div>
     </div>
-    <section class="card"><h2>Acordes dominados</h2>${mastered.length ? `<div class="chiplist">${mastered.map(k => { const [r, t] = k.split('|'); return `<span>${esc(TYPES[t] ? chordName(r, t) : k)}</span>`; }).join('')}</div>` : '<p class="muted">Um acorde fica dominado quando você o monta certo 3 vezes seguidas, de primeira (exercícios, flashcards e ii-V-I).</p>'}</section>
-    <section class="card"><h2>Histórico de estudo</h2><div class="cal" aria-label="Calendário das últimas 16 semanas">${cal}</div>
-      <div class="legend"><span><i></i>Sem estudo</span><span><i style="background:var(--sky);opacity:.45"></i>Prática</span><span><i style="background:var(--sky)"></i>Aula</span><span><i style="background:var(--sun)"></i>Aula + 5 práticas</span></div>
-      ${recent.length ? `<h3>Últimos dias</h3><ul class="lessons">${recent.map(k => { const h = S.history[k]; return `<li class="lrow"><span class="t">${parseDay(k).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })}<small>${h.l} aula(s) · ${h.p} prática(s) · ${h.m} min</small></span></li>`; }).join('')}</ul>` : ''}</section>`;
+    <section class="sec">${secH(1, 'Por nível')}
+      <table class="tbl"><thead><tr><th>Nível</th><th class="n">Aulas</th></tr></thead><tbody>
+      ${COURSE.map((L, li) => { const s = levelStats(li); return `<tr><td><b>${li + 1}. ${esc(L.t)}</b><div class="bar" role="progressbar" aria-valuenow="${s.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Nível ${li + 1}"><i style="width:${s.p}%"></i></div></td><td class="n">${s.d}/${s.n}</td></tr>`; }).join('')}
+      </tbody></table></section>
+    <section class="sec">${secH(2, 'Acertos')}
+      <table class="tbl"><tbody>
+        <tr><td>Mini quizzes</td><td class="n">${qp}</td><td class="n muted">${S.quiz.c}/${S.quiz.t}</td></tr>
+        <tr><td>Treino de ouvido</td><td class="n">${ep}</td><td class="n muted">${S.ear.c}/${S.ear.t}</td></tr>
+        ${Object.entries(S.ear.by).map(([t, v]) => `<tr><td class="muted" style="padding-left:var(--s4)">${esc(QUAL_PT[t] || t)}</td><td class="n">${v.t ? Math.round(100 * v.c / v.t) + '%' : '—'}</td><td class="n muted">${v.c}/${v.t}</td></tr>`).join('')}
+      </tbody></table></section>
+    <section class="sec">${secH(3, 'Acordes dominados')}${mastered.length ? `<div class="tags">${mastered.map(k => { const [r, t] = k.split('|'); return `<span class="tag">${esc(TYPES[t] ? chordName(r, t) : k)}</span>`; }).join('')}</div>` : `<div class="empty"><b>Nenhum ainda.</b>Um acorde é dominado quando você o monta certo de primeira 3 vezes seguidas, nos exercícios, flashcards ou ii-V-I. <a href="#/teclado/flash">Abrir flashcards</a></div>`}</section>
+    <section class="sec">${secH(4, 'Histórico')}<div class="cal" aria-label="Calendário das últimas 16 semanas">${cal}</div>
+      <div class="legend"><span><i class="sw" style="background:var(--line-soft)"></i>Sem estudo</span><span><i class="sw" style="background:var(--accent);opacity:.45"></i>Prática</span><span><i class="sw" style="background:var(--accent)"></i>Aula</span><span><i class="sw" style="background:var(--gold)"></i>Aula e 5+ práticas</span></div>
+      ${recent.length ? `<table class="tbl" style="margin-top:var(--s5)"><thead><tr><th>Dia</th><th class="n">Aulas</th><th class="n">Práticas</th><th class="n">Min</th></tr></thead><tbody>${recent.map(k => { const h = S.history[k]; return `<tr><td>${parseDay(k).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })}</td><td class="n">${h.l}</td><td class="n">${h.p}</td><td class="n">${h.m}</td></tr>`; }).join('')}</tbody></table>` : `<div class="empty"><b>Sem registros ainda.</b>Conclua uma aula ou um treino e o dia aparece aqui.</div>`}</section>`;
 };
 
 /* ---------- AJUSTES ---------- */
 VIEWS.ajustes = el => {
   const p = S.prefs;
-  const seg = (name, opts) => `<div class="row" role="radiogroup">${opts.map(([v, t]) => `<button class="chip" role="radio" data-pref="${name}" data-v="${v}" aria-pressed="${String(p[name]) === v}" aria-checked="${String(p[name]) === v}">${t}</button>`).join('')}</div>`;
+  const seg = (name, opts) => `<div class="seg" role="radiogroup">${opts.map(([v, t]) => `<button class="chip" role="radio" data-pref="${name}" data-v="${v}" aria-pressed="${String(p[name]) === v}" aria-checked="${String(p[name]) === v}">${t}</button>`).join('')}</div>`;
+  const row = (lbl, sub, ctl, col) => `<div class="set-row ${col ? 'col' : ''}"><div class="lbl">${lbl}${sub ? `<small>${sub}</small>` : ''}</div>${ctl}</div>`;
   el.innerHTML = `<h1>Ajustes</h1>
-    <section class="card"><h2>Ritmo de estudo</h2>${seg('pace', [['daily', '1 aula por dia'], ['weekly', '1 aula por semana']])}
-      ${p.pace === 'daily' ? `<label class="fld" for="goal">Meta semanal: <span id="goalv">${p.goalDays}</span> dias de estudo<input type="range" id="goal" min="1" max="7" value="${p.goalDays}" style="accent-color:var(--sky)"></label>` : '<p class="muted small">Meta: 1 aula por semana. A sequência conta semanas seguidas com aula.</p>'}</section>
-    <section class="card"><h2>Cifras</h2>${seg('cifra', [['intl', 'Internacional'], ['br', 'Brasileira']])}
-      <div style="margin-top:10px">${seg('sym', [['ascii', 'b e #'], ['uni', '♭ e ♯']])}</div>
-      <p class="muted" style="margin-top:10px">Exemplo: <b>${[['C', 'maj7'], ['D', 'm7'], ['G', '7'], ['C', 'm7b5'], ['Bb', 'dim7']].map(([r, t]) => esc(chordName(r, t))).join(' · ')}</b></p></section>
-    <section class="card"><h2>Rótulos nas teclas</h2>${seg('labels', [['both', 'Função e nota'], ['fn', 'Só função'], ['note', 'Só nota']])}</section>
-    <section class="card"><h2>Som</h2>
-      <label class="fld" for="vol">Volume<input type="range" id="vol" min="0" max="1" step="0.05" value="${p.volume}" style="accent-color:var(--sky)"></label>
-      <div class="ctrl">${tempoHtml('tset')}<button class="btn" id="tsnd">${icon('play')} Testar som</button></div></section>
-    <section class="card"><h2>Teclado MIDI</h2>
-      <label class="toggle">Usar teclado MIDI (Web MIDI)<input type="checkbox" id="midi" ${p.midi ? 'checked' : ''}></label>
-      <p class="muted small" id="midiStatus">${midiStatusHtml()}</p></section>
-    <section class="card"><h2>Seus dados</h2><p class="muted">O progresso fica salvo só neste aparelho. Faça backup de vez em quando.</p>
-      <div class="ctrl"><button class="btn" id="exp">${icon('down')} Exportar JSON</button><label class="btn" for="imp" tabindex="0" id="impLbl">${icon('up')} Importar JSON</label><input type="file" id="imp" accept="application/json,.json" class="sr"></div>
-      <div class="fb" id="dfb" aria-live="polite"></div>
-      <div class="ctrl" style="margin-top:14px"><button class="btn" id="rst">${icon('trash')} Zerar progresso</button></div><div id="rstc"></div></section>
-    <p class="muted small center">Davii · funciona offline depois da primeira visita.</p>`;
+    <section class="sec">${secH(1, 'Estudo')}<div class="set">
+      ${row('Ritmo de estudo', 'Define a aula do dia e a sequência.', seg('pace', [['daily', '1 por dia'], ['weekly', '1 por semana']]))}
+      ${p.pace === 'daily' ? row(`Meta semanal: <span id="goalv">${p.goalDays}</span> dias`, '', `<input type="range" id="goal" min="1" max="7" value="${p.goalDays}" aria-label="Dias de estudo por semana">`, true) : ''}
+    </div></section>
+    <section class="sec">${secH(2, 'Cifras e teclado')}<div class="set">
+      ${row('Estilo de cifra', [['C', 'maj7'], ['C', 'm7b5'], ['Bb', 'dim7']].map(([r, t]) => esc(chordName(r, t))).join(' · '), seg('cifra', [['intl', 'Internacional'], ['br', 'Brasileira']]))}
+      ${row('Acidentes', '', seg('sym', [['ascii', 'b  #'], ['uni', '♭  ♯']]))}
+      ${row('Rótulos nas teclas', '', seg('labels', [['both', 'Função e nota'], ['fn', 'Função'], ['note', 'Nota']]))}
+    </div></section>
+    <section class="sec">${secH(3, 'Som e MIDI')}<div class="set">
+      ${row('Volume', '', `<input type="range" id="vol" min="0" max="1" step="0.05" value="${p.volume}" aria-label="Volume" style="max-width:260px">`)}
+      ${row('Andamento padrão', '', `<div class="ctrl" style="margin:0;flex:1;justify-content:flex-end">${tempoHtml('tset')}<button class="btn sm" id="tsnd">${icon('play')} Testar</button></div>`)}
+      <div class="set-row"><label class="toggle" style="flex:1">Teclado MIDI (Web MIDI)<input type="checkbox" id="midi" ${p.midi ? 'checked' : ''}></label><p class="muted small" id="midiStatus" style="margin:0;width:100%">${midiStatusHtml()}</p></div>
+    </div></section>
+    <section class="sec">${secH(4, 'Dados')}<p class="muted">O progresso fica salvo só neste aparelho. Exporte um backup de vez em quando.</p>
+      <div class="ctrl"><button class="btn" id="exp">${icon('down')} Exportar JSON</button><label class="btn" for="imp" tabindex="0" id="impLbl">${icon('up')} Importar JSON</label><input type="file" id="imp" accept="application/json,.json" class="sr"><span class="spacer"></span><button class="btn ghost" id="rst">${icon('trash')} Zerar progresso</button></div>
+      <div class="fb" id="dfb" aria-live="polite"></div><div id="rstc"></div></section>
+    <p class="muted small" style="margin-top:var(--s6)">Davii · funciona offline depois da primeira visita.</p>`;
   $$('[data-pref]', el).forEach(b => b.onclick = () => { p[b.dataset.pref] = b.dataset.v; if (b.dataset.pref === 'pace') p.paceChosen = true; save(); rerender(); });
   const g = $('#goal', el); if (g) { g.oninput = () => $('#goalv', el).textContent = g.value; g.onchange = () => { p.goalDays = +g.value; save(); }; }
   const v = $('#vol', el); v.oninput = () => { p.volume = +v.value; AudioE.setVol(p.volume); }; v.onchange = save;
@@ -2003,7 +2428,7 @@ VIEWS.ajustes = el => {
   const dfb = $('#dfb', el), say = (k, m) => { dfb.className = 'fb ' + k; dfb.innerHTML = (k === 'ok' ? icon('check') : icon('alert')) + '<span>' + m + '</span>'; };
   $('#exp', el).onclick = () => {
     try {
-      const blob = new Blob([JSON.stringify({ app: 'davii', version: 1, exportedAt: new Date().toISOString(), data: S }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'davii', version: 2, exportedAt: new Date().toISOString(), data: S }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `davii-backup-${dayKey()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       say('ok', 'Backup exportado.');
@@ -2024,7 +2449,7 @@ VIEWS.ajustes = el => {
     rd.readAsText(f);
   };
   $('#rst', el).onclick = () => {
-    $('#rstc', el).innerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="rstt"><div class="row">${icon('alert')}<b id="rstt">Apagar todo o progresso?</b></div><p>Aulas concluídas, sequência, histórico e acordes dominados serão apagados. Seus ajustes continuam. Isso não pode ser desfeito — exporte um backup antes, se quiser.</p><div class="row"><button class="btn" id="rsty">Sim, zerar progresso</button><button class="btn primary" id="rstn">Cancelar</button></div></div>`;
+    $('#rstc', el).innerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="rstt" aria-describedby="rstd"><div class="row">${icon('alert')}<b id="rstt">Apagar todo o progresso?</b></div><p id="rstd" style="margin:var(--s2) 0 var(--s3)">Aulas concluídas, sequência, histórico e acordes dominados serão apagados. Os ajustes continuam. Não dá para desfazer — exporte um backup antes, se quiser.</p><div class="row"><button class="btn" id="rsty">Sim, zerar progresso</button><button class="btn primary" id="rstn">Cancelar</button></div></div>`;
     $('#rstn', el).focus();
     $('#rstn', el).onclick = () => { $('#rstc', el).innerHTML = ''; $('#rst', el).focus(); };
     $('#rsty', el).onclick = () => { const prefs = S.prefs; S = freshState(); S.prefs = prefs; save(); toast('Progresso zerado.'); rerender(); };
