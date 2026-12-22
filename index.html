@@ -153,7 +153,12 @@ main{max-width:var(--w-content);margin:0 auto;padding:var(--s5) var(--s4) calc(v
 .chip{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--h-ctl-sm);padding:0 var(--s3);border-radius:var(--r-sm);border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:var(--fs-sm);font-weight:600;cursor:pointer;text-decoration:none;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
 .chip:hover{border-color:var(--ink-3)}
 .chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-strong);color:var(--ink)}
-.chip.sunny[aria-pressed=true]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-strong)}
+.opts-d{margin:var(--s3) 0 var(--s4);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.opts-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);min-height:var(--h-ctl);font-weight:600;font-size:var(--fs-sm)}
+.opts-d>summary::-webkit-details-marker{display:none}
+.opts-d>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);transition:transform var(--t) var(--ease)}
+.opts-d[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+.opts-d .tags{padding:0 0 var(--s4)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tabs-top{margin:0 0 var(--s4)}
 
@@ -315,6 +320,8 @@ a.lrow:hover{background:var(--paper-2)}
 
 /* ---------- ajustes ---------- */
 .set{border-top:1px solid var(--line-soft)}
+.sec-h+.set{border-top:0}
+.set-row:last-child{border-bottom:0}
 .set-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line-soft)}
 .set-row .lbl{font-weight:600}
 .set-row .lbl small{display:block;font-weight:450;color:var(--ink-2);font-size:var(--fs-sm)}
@@ -354,7 +361,7 @@ a.lrow:hover{background:var(--paper-2)}
 .streakline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin:var(--s5) 0 var(--s3);font-size:var(--fs-sm);color:var(--ink-2);font-weight:550}
 .streakline b{font-family:var(--f-display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
 .streakline svg{width:16px;height:16px;color:var(--gold);vertical-align:-2px}
-.tabs5{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:3px;background:var(--sand);border-radius:var(--r-md);margin:0 0 var(--s5)}
+.tabs5{margin-top:var(--s1)!important;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:3px;background:var(--sand);border-radius:var(--r-md);margin:0 0 var(--s5)}
 .tabs5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:7px;text-decoration:none;color:var(--ink-2);font-size:11.5px;font-weight:650;text-align:center;line-height:1.15;padding:4px 2px}
 .tabs5 a svg{width:19px;height:19px}
 .tabs5 a:hover{color:var(--ink)}
@@ -1832,12 +1839,16 @@ function route() {
   const el = $('#view');
   el.innerHTML = '';
   (VIEWS[v] || VIEWS.hoje)(el, a, b);
+  countOpts();
   const tab = ['trilha', 'hoje', 'teclado', 'progresso', 'ajustes'].includes(v) ? v : (v === 'aula' || v === 'teste') ? 'trilha' : 'hoje';
   $$('.nav-links a').forEach(x => { if (x.dataset.tab === tab) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   updateTop();
   window.scrollTo(0, 0);
   el.focus({ preventScroll: true });
 }
+/* contador "· 5 de 9" nos seletores recolhidos */
+function countOpts() { $$('.opts-d').forEach(d => { const c = $('[data-cnt]', d); if (c) c.textContent = `· ${$$('.chip[aria-pressed=true]', d).length} de ${$$('.chip', d).length}`; }); }
+document.addEventListener('click', e => { if (e.target.closest('.opts-d .chip')) setTimeout(countOpts, 0); });
 function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); }
 window.addEventListener('hashchange', route);
 
@@ -1885,7 +1896,8 @@ function mountViewer(host, list, opts = {}) {
     ci = i; const V = list[i];
     pv.setNotes(V.notes, opts.stableFrame ? allMidis : V.midis);
     $$('[data-i]', host).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-    $('[data-name]', host).textContent = V.name;
+    $('[data-name]', host).textContent = opts.noName ? '' : V.name;
+    $('[data-name]', host).hidden = !!opts.noName;
     $('[data-desc]', host).innerHTML = V.desc || (V.t ? esc(TYPES[V.t].n) : '');
     $('[data-tones]', host).innerHTML = tonesHtml(V);
     if (sound) Player.block(V.midis);
@@ -2215,12 +2227,12 @@ VIEWS.teste = (el, a) => {
 const TK_SEGS = [['livre', 'Livre', 'keys'], ['dicionario', 'Dicionário', 'book'], ['flash', 'Cartões', 'cards'], ['251', 'ii-V-I', 'loop'], ['ouvido', 'Ouvido', 'ear']];
 VIEWS.teclado = (el, sub) => {
   sub = TK_SEGS.some(s => s[0] === sub) ? sub : 'livre';
-  el.innerHTML = `<h1>Teclado</h1><nav class="tabs5" aria-label="Seções do teclado">${TK_SEGS.map(([k, t, ic]) => `<a href="#/teclado/${k}" ${k === sub ? 'aria-current="page"' : ''}>${icon(ic)}<span>${t}</span></a>`).join('')}</nav><div id="tk"></div>`;
+  el.innerHTML = `<nav class="tabs5" aria-label="Seções do teclado">${TK_SEGS.map(([k, t, ic]) => `<a href="#/teclado/${k}" ${k === sub ? 'aria-current="page"' : ''}>${icon(ic)}<span>${t}</span></a>`).join('')}</nav><div id="tk"></div>`;
   TK[sub]($('#tk', el));
 };
 const TK = {};
 TK.livre = host => {
-  host.innerHTML = `<section><h2>Toque livre</h2><p class="muted">Toque as teclas, use o teclado do computador (setas + Enter) ou um teclado MIDI. No modo <b>Montar</b>, as teclas ficam marcadas e o app identifica o acorde.</p>
+  host.innerHTML = `<section><h1>Toque livre</h1><p class="muted">Toque as teclas, use o teclado do computador (setas + Enter) ou um teclado MIDI. No modo <b>Montar</b>, as teclas ficam marcadas e o app identifica o acorde.</p>
     <div class="row"><div class="seg" role="group" aria-label="Modo"><button class="chip" data-m="play" aria-pressed="false">Tocar</button><button class="chip" data-m="select" aria-pressed="true">Montar</button></div></div>
     <div id="fp"></div>
     <div style="margin:var(--s4) 0 var(--s2)"><div class="eyebrow">Acorde identificado</div><div class="cname" id="det">—</div><div class="muted" id="det2"></div></div>
@@ -2255,7 +2267,7 @@ function dictVoicings(t) {
 }
 TK.dicionario = host => {
   const groups = {}; Object.entries(TYPES).forEach(([id, T]) => (groups[T.g] = groups[T.g] || []).push(id));
-  host.innerHTML = `<section><h2>Dicionário de acordes</h2>
+  host.innerHTML = `<section><h1>Dicionário de acordes</h1>
     <label class="fld">Buscar cifra<input type="search" id="dq" placeholder="Ex.: Bb7, F#m7b5, C7M, Dm7(b5)" autocomplete="off" spellcheck="false"></label>
     <div class="grid2"><label class="fld">Tônica<select id="dr">${DICT_ROOTS.map(r => `<option value="${r}">${symS(r)}</option>`).join('')}</select></label>
     <label class="fld">Tipo<select id="dt">${Object.entries(groups).map(([g, ids]) => `<optgroup label="${g}">${ids.map(id => `<option value="${esc(id)}">${esc(TYPES[id].n)} (${esc(chordName('C', id).slice(1) || 'maior')})</option>`).join('')}</optgroup>`).join('')}</select></label></div>
@@ -2272,7 +2284,7 @@ TK.dicionario = host => {
     $('#dres', host).innerHTML = `<div class="cname" style="margin-top:8px">${esc(chordName(r, t, 'intl'))}<span class="alt">${esc(chordName(r, t, 'br'))}</span></div>
       <div class="muted">${esc(TYPES[t].n)} · ${tones.map(x => esc(nn(x.note))).join(' – ')}</div>
       <h3>Inversões e voicings</h3><div id="dv"></div>`;
-    viewer = mountViewer($('#dv', host), list);
+    viewer = mountViewer($('#dv', host), list, { noName: true });
     // renomeia os chips com o tipo de voicing
     $$('#dv [data-i]', host).forEach((b, i) => { b.textContent = vs[i].lbl; });
     const i0 = vs.findIndex(x => x.v === dictSel.v && (x.inv || 0) === (dictSel.inv || 0));
@@ -2302,8 +2314,8 @@ function chooseFlash(prev) {
 }
 TK.flash = host => {
   const SET = ['M', 'm', 'dim', 'aug', 'maj7', 'm7', '7', 'm7b5', 'dim7', '6', 'm6', 'maj9', 'm9', '9'];
-  host.innerHTML = `<section><h2>Flashcards</h2><p class="muted">Veja a cifra e monte o acorde no teclado (qualquer inversão vale).</p>
-    <div class="tags" role="group" aria-label="Tipos de acorde">${SET.map(t => `<button class="chip sunny" data-t="${esc(t)}" aria-pressed="${S.train.flashTypes.includes(t)}">${esc(t === 'M' ? 'maior' : t === 'm' ? 'menor' : suffix(t))}</button>`).join('')}</div>
+  host.innerHTML = `<section><h1>Flashcards</h1><p class="muted">Veja a cifra e monte o acorde no teclado (qualquer inversão vale).</p>
+    <details class="opts-d"><summary>Acordes no treino <span class="muted" data-cnt></span></summary><div class="tags" role="group" aria-label="Tipos de acorde">${SET.map(t => `<button class="chip sunny" data-t="${esc(t)}" aria-pressed="${S.train.flashTypes.includes(t)}">${esc(t === 'M' ? 'maior' : t === 'm' ? 'menor' : suffix(t))}</button>`).join('')}</div></details>
     <div class="row muted small" id="fscore"></div>
     <div id="fb"></div><div class="ctrl" id="fnext"></div></section>`;
   let cur = null, ok = 0, tot = 0, run = 0;
@@ -2334,7 +2346,7 @@ function prog251(i, mode) {
 }
 TK['251'] = host => {
   const T = S.train;
-  host.innerHTML = `<section><h2>ii-V-I em todos os tons</h2><p class="muted">Siga o ciclo das quintas. Monte os três acordes de cada tom.</p>
+  host.innerHTML = `<section><h1>ii-V-I em todos os tons</h1><p class="muted">Siga o ciclo das quintas. Monte os três acordes de cada tom.</p>
     <div class="row"><div class="seg" role="group" aria-label="Modo">${['maior', 'menor'].map(m => `<button class="chip" data-mode="${m}" aria-pressed="${T.mode251 === m}">${m === 'maior' ? 'Maior' : 'Menor'}</button>`).join('')}</div>
     <div class="seg" role="group" aria-label="Voicing">${[['full', 'Completo'], ['shell', 'Shell 1-3-7'], ['rootless', 'Sem fundamental']].map(([k, t]) => `<button class="chip" data-voice="${k}" aria-pressed="${T.voice251 === k}">${t}</button>`).join('')}</div></div>
     <div class="row" style="margin-top:12px;justify-content:space-between"><div><div class="muted small">Tom</div><div class="cname" id="k251"></div></div>
@@ -2345,7 +2357,7 @@ TK['251'] = host => {
   let step = 0, prog = prog251(T.i251, T.mode251);
   const vkind = (t, i) => T.voice251 === 'shell' ? (i === 1 ? 'shell173' : 'shell137') : T.voice251 === 'rootless' ? (i === 1 ? 'rootlessB' : 'rootlessA') : 'close';
   const specOf = i => ({ ...prog.ch[i], v: vkind(prog.ch[i].t, i) });
-  const chips = () => { $('#c251', host).innerHTML = prog.ch.map((c, i) => `<span class="chip" aria-pressed="${i < step}" style="${i === step ? 'border-color:var(--sun);border-width:3px' : ''}">${['ii', 'V', 'I'][i]} · ${esc(chordName(c.r, c.t))}</span>`).join(''); };
+  const chips = () => { $('#c251', host).innerHTML = prog.ch.map((c, i) => `<span class="chip" aria-pressed="${i < step}" style="${i === step ? 'border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)' : ''}">${['ii', 'V', 'I'][i]} · ${esc(chordName(c.r, c.t))}</span>`).join(''); };
   const B = mountBuilder($('#b251', host), {
     getTarget: () => {
       const s = specOf(step), V = resolve(s);
@@ -2375,8 +2387,8 @@ TK['251'] = host => {
 TK.ouvido = host => {
   const ALLQ = ['maj7', 'm7', '7', 'm7b5', 'dim7', 'M', 'm', 'dim', 'aug'];
   const T = S.train;
-  host.innerHTML = `<section><h2>Treino de ouvido</h2><p class="muted">Ouça o acorde e escolha a qualidade.</p>
-    <div class="tags" role="group" aria-label="Qualidades no treino">${ALLQ.map(t => `<button class="chip sunny" data-q="${esc(t)}" aria-pressed="${T.earTypes.includes(t)}">${esc(QUAL_PT[t])}</button>`).join('')}</div>
+  host.innerHTML = `<section><h1>Treino de ouvido</h1><p class="muted">Ouça o acorde e escolha a qualidade.</p>
+    <details class="opts-d"><summary>Qualidades no treino <span class="muted" data-cnt></span></summary><div class="tags" role="group" aria-label="Qualidades no treino">${ALLQ.map(t => `<button class="chip sunny" data-q="${esc(t)}" aria-pressed="${T.earTypes.includes(t)}">${esc(QUAL_PT[t])}</button>`).join('')}</div></details>
     <p class="muted small" id="escore"></p>
     <div class="ctrl"><button class="btn primary" id="eplay">${icon('play')} Ouvir acorde</button><button class="btn" id="earp">${icon('arp')} Ouvir arpejado</button></div>
     <div class="ear-ans" id="eans"></div><div class="fb" id="efb" aria-live="polite"></div><div id="ep"></div><div class="ctrl" id="enext"></div></section>`;
