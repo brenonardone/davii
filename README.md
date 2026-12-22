@@ -23,6 +23,6 @@ Curso de acordes de jazz no teclado/piano, do básico ao avançado, em portuguê
 
 ## Editar as aulas
 
-Procure `const COURSE` no `index.html`. O formato está explicado no comentário acima dele. Aulas sem `text`/`quiz` viram "esqueleto": ganham texto padrão, exercício e quiz automáticos a partir dos acordes.
+Procure `const COURSE` no `index.html`. O formato está explicado no comentário acima dele. Cada aula tem três etapas práticas: ouvir os acordes no teclado, montar os acordes do exercício (`ex`) e encadear os acordes da aula (`chords`) em sequência.
 
 Para testar localmente: `python3 -m http.server` na pasta e abra `http://localhost:8000`.
