@@ -263,6 +263,7 @@ a.li:hover{background:var(--paper-2)}
 /* ---------- trilha ---------- */
 .level{padding:var(--s6) 0;border-top:1px solid var(--line)}
 .level:first-of-type{border-top:0}
+.level[open]{padding-bottom:var(--s8)}
 .level-h{display:flex;gap:var(--s4);align-items:flex-start}
 .level-n{font-family:var(--f-display);font-size:var(--fs-2xl);font-weight:600;line-height:1;color:var(--ink);min-width:1.1em;font-variant-numeric:tabular-nums}
 .level-n.lock{color:var(--ink-3)}
@@ -323,8 +324,47 @@ a.lrow:hover{background:var(--paper-2)}
 .ear-ans .btn{flex-direction:column;height:auto;min-height:64px;gap:2px;white-space:normal}
 .ear-ans .btn small{font-weight:450;font-size:var(--fs-xs);color:inherit;opacity:.8}
 
+/* ---------- aula em etapas ---------- */
+[hidden]{display:none!important}
+.ico{width:18px;height:18px;vertical-align:-4px;margin-right:4px}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin:var(--s5) 0 var(--s2)}
+.stepper button{appearance:none;border:0;background:transparent;padding:0 0 var(--s2);text-align:left;cursor:pointer;border-bottom:3px solid var(--line-soft);color:var(--ink-3);font-size:var(--fs-sm);font-weight:650;display:flex;align-items:center;gap:6px;transition:color var(--t-fast),border-color var(--t-fast)}
+.stepper button b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:var(--fs-xs);font-variant-numeric:tabular-nums;flex:none}
+.stepper button b svg{width:12px;height:12px}
+.stepper button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.stepper button[aria-selected=true] b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.stepper button.done b{background:var(--gold);border-color:var(--gold);color:#1E3A52}
+.stepper button.done{border-bottom-color:var(--gold)}
+.stepper button[aria-selected=true].done{border-bottom-color:var(--ink)}
+.pane{padding-top:var(--s4)}
+.pane>h2{margin-top:var(--s6)}
+.pane>h2:first-child{margin-top:0}
+.stepbar{position:sticky;bottom:calc(var(--h-tab) + env(safe-area-inset-bottom));z-index:4;display:flex;gap:var(--s2);margin:var(--s6) calc(-1*var(--s4)) 0;padding:var(--s3) var(--s4);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line-soft)}
+.stepbar .btn.primary{flex:1}
+.player{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.player .btn.primary{flex:1 1 140px}
+.tempo-s{display:inline-flex;align-items:center;gap:2px;height:var(--h-ctl-sm);border:1px solid var(--line);border-radius:var(--r-md);padding:0 2px;font-size:var(--fs-sm);font-weight:650;font-variant-numeric:tabular-nums}
+.tempo-s button{appearance:none;border:0;background:transparent;width:30px;height:30px;border-radius:var(--r-sm);cursor:pointer;font-size:18px;line-height:1;color:var(--ink-2)}
+.tempo-s button:hover{background:var(--sand);color:var(--ink)}
+.tempo-s>span{min-width:62px;text-align:center}
+.level>summary{list-style:none;cursor:pointer;border-radius:var(--r-md)}
+.level>summary::-webkit-details-marker{display:none}
+.level>summary .chev{width:20px;height:20px;color:var(--ink-3);transition:transform var(--t) var(--ease);flex:none;margin-top:6px}
+.level[open]>summary .chev{transform:rotate(90deg)}
+.streakline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);margin:var(--s5) 0 var(--s3);font-size:var(--fs-sm);color:var(--ink-2);font-weight:550}
+.streakline b{font-family:var(--f-display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.streakline svg{width:16px;height:16px;color:var(--gold);vertical-align:-2px}
+.tabs5{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:3px;background:var(--sand);border-radius:var(--r-md);margin:0 0 var(--s5)}
+.tabs5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:7px;text-decoration:none;color:var(--ink-2);font-size:11.5px;font-weight:650;text-align:center;line-height:1.15;padding:4px 2px}
+.tabs5 a svg{width:19px;height:19px}
+.tabs5 a:hover{color:var(--ink)}
+.tabs5 a[aria-current=page]{background:var(--paper);color:var(--ink);box-shadow:var(--sh-1)}
+.paceline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}
+
 /* ---------- responsivo ---------- */
 @media (min-width:720px){
+  .stepbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .tabs5 a{flex-direction:row;gap:6px;font-size:var(--fs-sm);min-height:40px}
   main{padding:var(--s8) var(--s8) calc(var(--h-tab) + var(--s12))}
   h1{font-size:38px}
   .metrics.four{grid-template-columns:repeat(4,1fr)}
@@ -348,6 +388,7 @@ a.lrow:hover{background:var(--paper-2)}
   main{margin-left:var(--w-side);max-width:calc(var(--w-content) + 2*var(--s10));padding:var(--s10) var(--s10) var(--s12)}
   body.wide main{max-width:none}
   #toast{bottom:var(--s8)}
+  .stepbar{bottom:0}
 }
 @media (min-width:1280px){ main{margin-left:calc(var(--w-side) + (100vw - var(--w-side) - var(--w-content) - 2*var(--s10)) / 2)} }
 @media (prefers-reduced-motion:reduce){
@@ -924,7 +965,7 @@ const Midi = {
 };
 function midiStatusHtml() {
   const m = { on: 'Teclado MIDI conectado', none: 'Nenhum teclado MIDI encontrado', unsupported: 'Este navegador não suporta MIDI (use Chrome ou Edge)', denied: 'Acesso ao MIDI negado', off: 'MIDI desligado em Ajustes' };
-  return icon('midi') + ' ' + (m[Midi.status] || '');
+  return icon('midi', 'ico') + (m[Midi.status] || '');
 }
 
 /* ---------- Teclado SVG interativo ---------- */
@@ -1805,12 +1846,16 @@ function tonesHtml(V) {
   if (!V.notes.length) return '';
   return '<div class="tones">' + V.notes.map(n => `<span class="tone ${n.root ? 'r' : ''}">${esc(n.name)}${n.deg ? `<small>${n.deg === '1' ? '1 · fund.' : esc(fnShort(n.deg))}</small>` : ''}</span>`).join('') + '</div>';
 }
-const legendHtml = () => `<div class="legend"><span><i style="background:var(--sun)"></i>Fundamental (1)</span><span><i style="background:var(--sky)"></i>Notas do acorde</span><span>Números = função (3, 5, 7, 9…)</span></div>`;
-function tempoHtml(id) { return `<label class="tempo" for="${id}">Andamento <input type="range" id="${id}" min="40" max="200" step="5" value="${S.prefs.bpm}"><span data-bpm>${S.prefs.bpm}</span> BPM</label>`; }
+const legendHtml = () => `<div class="legend"><span><i style="background:var(--gold)"></i>Fundamental</span><span><i style="background:var(--accent)"></i>Notas do acorde</span><span>Números nas teclas = função</span></div>`;
+/* Andamento compacto: − 90 BPM + */
+function tempoHtml(id) { return `<div class="tempo-s" id="${id}" role="group" aria-label="Andamento"><button type="button" data-d="-10" aria-label="Mais devagar">−</button><span><span data-bpm>${S.prefs.bpm}</span> BPM</span><button type="button" data-d="10" aria-label="Mais rápido">+</button></div>`; }
 function bindTempo(root, id) {
   const r = $('#' + id, root); if (!r) return;
-  r.addEventListener('input', () => { S.prefs.bpm = +r.value; $$('[data-bpm]', root).forEach(x => x.textContent = r.value); });
-  r.addEventListener('change', save);
+  r.addEventListener('click', e => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    S.prefs.bpm = Math.max(40, Math.min(200, S.prefs.bpm + +b.dataset.d)); save();
+    $$('[data-bpm]').forEach(x => x.textContent = S.prefs.bpm);
+  });
 }
 function backLink(href, txt) { return `<a class="back" href="${href}">${icon('back')} ${txt}</a>`; }
 
@@ -1823,14 +1868,16 @@ function mountViewer(host, list, opts = {}) {
     <div data-tones></div>
     <div data-piano></div>
     ${legendHtml()}
-    <div class="ctrl">
+    <div class="player">
       <button class="btn primary" data-act="block">${icon('play')} Tocar acorde</button>
       <button class="btn" data-act="arp">${icon('arp')} Arpejo</button>
-      ${list.length > 1 ? `<button class="btn" data-act="all">${icon('loop')} Tocar todos</button>` : ''}
-      ${opts.groove ? `<button class="btn" data-act="groove">${icon('clock')} Tocar no ritmo · ${GROOVES[opts.groove].n}</button>` : ''}
-      <button class="btn ghost" data-act="stop" hidden>${icon('stop')} Parar</button>
     </div>
-    <div class="ctrl">${tempoHtml(tid)}</div>`;
+    <div class="player">
+      ${list.length > 1 ? `<button class="btn sm" data-act="all">${icon('loop')} Tocar todos</button>` : ''}
+      ${opts.groove ? `<button class="btn sm" data-act="groove">${icon('clock')} No ritmo · ${GROOVES[opts.groove].n}</button>` : ''}
+      <button class="btn sm sun" data-act="stop" hidden>${icon('stop')} Parar</button>
+      <span class="spacer"></span>${tempoHtml(tid)}
+    </div>`;
   const pv = new Piano($('[data-piano]', host));
   const allMidis = list.flatMap(V => V.midis);
   let ci = 0;
@@ -1871,7 +1918,7 @@ function mountBuilder(host, o) {
       <button class="btn primary" data-act="check">${icon('check')} Conferir</button>
       <button class="btn" data-act="hear">${icon('play')} Ouvir</button>
       <button class="btn" data-act="clear">Limpar</button>
-      <button class="btn ghost" data-act="show">Mostrar resposta</button>
+      <button class="btn ghost sm" data-act="show">Ver resposta</button>
     </div>
     <div class="fb" data-fb aria-live="polite"></div>`;
   const fb = $('[data-fb]', host);
@@ -1973,7 +2020,7 @@ function autoQuiz(specs, seed, n = 3) {
 }
 
 /* ---------- HOJE ---------- */
-const secH = (n, t, act = '') => `<div class="sec-h"><span class="idx">${String(n).padStart(2, '0')}</span><h2>${t}</h2>${act}</div>`;
+const secH = (n, t, act = '') => `<div class="sec-h"><h2>${t}</h2>${act}</div>`;
 VIEWS.hoje = el => {
   const nx = nextLesson(), st = streak(), wi = weekInfo(), today = dayKey();
   const pace = S.prefs.pace;
@@ -1984,13 +2031,6 @@ VIEWS.hoje = el => {
   const dt = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   const word = pace === 'daily' ? 'Aula de hoje' : 'Aula da semana';
   let html = `<p class="eyebrow">${esc(dt)}</p><h1>${periodDone ? 'Bom trabalho.' : 'Hora de tocar.'}</h1>`;
-  if (!S.prefs.paceChosen) {
-    html += `<section class="panel"><h2>Como você quer estudar?</h2><p class="muted">Dá para mudar depois em Ajustes.</p>
-      <div class="choice">
-        <button class="btn" data-pace="daily"><span>1 aula por dia<small>Aulas curtas, de 5 a 15 minutos, todos os dias.</small></span></button>
-        <button class="btn" data-pace="weekly"><span>1 aula por semana<small>Uma aula e prática livre ao longo da semana.</small></span></button>
-      </div></section>`;
-  }
   let lessonHtml;
   if (!nx) lessonHtml = `<section class="panel"><p class="eyebrow">Trilha concluída</p><h2>Você terminou todas as aulas.</h2><p class="muted">Mantenha a mão em dia com os treinos.</p><a class="btn primary" href="#/teclado/flash">Treinar acordes</a></section>`;
   else {
@@ -1999,8 +2039,10 @@ VIEWS.hoje = el => {
       ? `<section class="panel"><div class="fb ok" style="margin:0 0 var(--s4)">${icon('check')}<span>${pace === 'daily' ? 'Você já estudou hoje. Volte amanhã para manter a sequência.' : 'Aula da semana concluída. Pratique nos treinos até a próxima.'}</span></div>${head.replace(word, 'Próxima aula')}<a class="btn block" href="#/aula/${nx.id}">Adiantar a próxima aula</a></section>`
       : `<section class="panel">${head}<a class="btn primary block lg" href="#/aula/${nx.id}">Começar aula</a></section>`;
   }
-  html += `<div class="today"><div>${lessonHtml}</div><div>
-    <div class="metrics"><div class="metric"><span class="v">${st}</span><span class="l">${streakUnit(st)}</span></div><div class="metric"><span class="v">${goalNow}<small>/${goal}</small></span><span class="l">${pace === 'daily' ? 'dias na semana' : 'aula na semana'}</span></div></div>
+  html += `<div class="today"><div>${lessonHtml}
+    ${!S.prefs.paceChosen ? `<div class="paceline"><span>Seu ritmo de estudo</span><div class="seg" role="group" aria-label="Ritmo de estudo"><button class="chip" data-pace="daily" aria-pressed="${pace === 'daily'}">1 aula por dia</button><button class="chip" data-pace="weekly" aria-pressed="${pace === 'weekly'}">1 por semana</button></div></div>` : ''}
+  </div><div>
+    <div class="streakline"><span>${icon('flame')}<b>${st}</b>${streakUnit(st)}</span><span>Meta <b>${goalNow}/${goal}</b>${pace === 'daily' ? 'dias' : 'aula'}</span></div>
     <div class="week" aria-label="Dias estudados nesta semana">${wi.days.map(d => `<div><b class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}" aria-label="${d.on ? 'estudou' : 'sem estudo'}">${d.on ? icon('check') : ''}</b>${d.lbl}</div>`).join('')}</div>
   </div></div>
   <section class="sec" style="margin-top:var(--s6)">${secH(1, 'Treinos')}
@@ -2020,8 +2062,9 @@ VIEWS.trilha = el => {
   let html = `<h1>Trilha</h1><p class="muted">${COURSE.length} níveis, do campo harmônico aos standards. Cada aula libera a próxima.</p>`;
   COURSE.forEach((L, li) => {
     const ls = levelStats(li), reach = levelReachable(li);
-    html += `<section class="level"><div class="level-h"><span class="level-n ${reach ? '' : 'lock'}">${li + 1}</span><div style="flex:1"><h2>${esc(L.t)}</h2><div class="muted small">${esc(L.d)}</div></div></div>
-      <div class="level-p"><div class="bar" role="progressbar" aria-valuenow="${ls.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do nível ${li + 1}"><i style="width:${ls.p}%"></i></div><span>${ls.d}/${ls.n} aulas</span></div>`;
+    const open = nx ? nx.li === li : li === 0;
+    html += `<details class="level" ${open ? 'open' : ''}><summary><div class="level-h"><span class="level-n ${reach ? '' : 'lock'}">${li + 1}</span><div style="flex:1"><h2>${esc(L.t)}</h2><div class="muted small">${esc(L.d)}</div></div>${icon('next', 'chev')}</div>
+      <div class="level-p"><div class="bar" role="progressbar" aria-valuenow="${ls.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do nível ${li + 1}"><i style="width:${ls.p}%"></i></div><span>${ls.d}/${ls.n} aulas</span></div></summary>`;
     if (!reach && li > 0) html += `<div class="row" style="margin:var(--s2) 0"><a class="btn sm" href="#/teste/${li}">${icon('star')} Fazer o teste e pular para este nível</a></div>`;
     L.modules.forEach(M => {
       html += `<div class="mod">${esc(M.t)}</div><ul class="lessons">`;
@@ -2033,7 +2076,7 @@ VIEWS.trilha = el => {
       });
       html += `</ul>`;
     });
-    html += `</section>`;
+    html += `</details>`;
   });
   el.innerHTML = html;
 };
@@ -2056,14 +2099,39 @@ VIEWS.aula = (el, id) => {
     <p class="eyebrow">Nível ${les.li + 1} · ${esc(L.t)} — ${esc(M.t)}</p>
     <h1>${esc(les.t)}</h1>
     <div class="meta"><span>${icon('clock')}${les.min} min</span><span>Aula ${pos} de ${levelLessons.length}</span>${prev ? `<span class="ok">${icon('check')}Concluída</span>` : ''}</div>
-    <div class="callout"><p>${fmt(les.goal)}</p></div>
-    ${(() => { let n = 0; const parts = [
-      `<section class="sec">${secH(++n, 'Explicação')}${text.map(p => `<p>${fmt(p)}</p>`).join('')}</section>`,
-      les.pr ? `<section class="sec">${secH(++n, 'Como praticar')}<ol class="practice">${les.pr.map(x => `<li>${fmt(x)}</li>`).join('')}</ol></section>` : '',
-      `<section class="sec">${secH(++n, 'No teclado')}<div id="viewer"></div></section>`,
-      `<section class="sec">${secH(++n, 'Exercício guiado')}<p class="muted">${fmt(ex.prompt)}</p><div class="steps" id="exSteps"></div><div id="builder"></div><div id="exNext" class="ctrl"></div></section>`,
-      `<section class="sec">${secH(++n, 'Mini quiz')}<div id="quiz">${quizHtml(quiz)}</div></section>`]; return parts.join(''); })()}
-    <div id="finish"></div>`;
+    <div class="stepper" role="tablist" aria-label="Etapas da aula">${['Aprender', 'Praticar', 'Quiz'].map((t, i) => `<button role="tab" id="st${i}" aria-controls="pn${i}" data-step="${i}"><b>${i + 1}</b>${t}</button>`).join('')}</div>
+    <div class="pane" id="pn0" role="tabpanel" aria-labelledby="st0">
+      <div class="callout"><p>${fmt(les.goal)}</p></div>
+      ${text.map(p => `<p>${fmt(p)}</p>`).join('')}
+      <h2>No teclado</h2><div id="viewer"></div>
+      ${les.pr ? `<h2>Como praticar</h2><ol class="practice">${les.pr.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}
+    </div>
+    <div class="pane" id="pn1" role="tabpanel" aria-labelledby="st1" hidden>
+      <h2>Exercício</h2><p class="muted">${fmt(ex.prompt)}</p><div class="steps" id="exSteps"></div><div id="builder"></div><div id="exNext" class="ctrl"></div>
+    </div>
+    <div class="pane" id="pn2" role="tabpanel" aria-labelledby="st2" hidden>
+      <h2>Mini quiz</h2><div id="quiz">${quizHtml(quiz)}</div><div id="finish"></div>
+    </div>
+    <div class="stepbar" id="stepbar"><button class="btn" id="stPrev">${icon('back')} Voltar</button><button class="btn primary" id="stNext"></button></div>`;
+  let step = 0; const seen = [true, false, false];
+  const setStep = (i, scroll = true) => {
+    step = i; seen[i] = true;
+    $$('.pane', el).forEach((x, k) => x.hidden = k !== i);
+    $$('.stepper button', el).forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    $('#stPrev', el).hidden = i === 0;
+    const nx = $('#stNext', el); nx.hidden = i === 2;
+    nx.innerHTML = i === 0 ? `Praticar ${icon('next')}` : `Ir para o quiz ${icon('next')}`;
+    PIANOS.forEach(p => { if (p.defOct() !== p._def) p.render(); });
+    paintSteps();
+    if (scroll) $('.stepper', el).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  function paintSteps() {
+    const done = [seen[1] || prev, exOk.every(Boolean), answered >= quiz.length];
+    $$('.stepper button', el).forEach((b, k) => { b.classList.toggle('done', !!done[k]); $('b', b).innerHTML = done[k] && k !== step ? icon('check') : String(k + 1); });
+  }
+  $('.stepper', el).addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) setStep(+b.dataset.step); });
+  $('#stPrev', el).onclick = () => setStep(step - 1);
+  $('#stNext', el).onclick = () => setStep(step + 1);
   mountViewer($('#viewer', el), chords, { groove: les.groove });
   let ei = 0; const exOk = items.map(() => prev);
   const steps = () => { $('#exSteps', el).innerHTML = items.map((_, i) => `<i class="${exOk[i] ? 'done' : i === ei ? 'cur' : ''}"></i>`).join(''); };
@@ -2078,24 +2146,24 @@ VIEWS.aula = (el, id) => {
       exOk[ei] = true; steps(); logAct('practice');
       if (T.V.r && T.V.t) markChord(T.V.r, T.V.t, first);
       const nextI = exOk.findIndex(x => !x);
-      $('#exNext', el).innerHTML = nextI >= 0 ? `<button class="btn primary" id="exGo">Próximo exercício ${icon('next')}</button>` : `<div class="fb ok">${icon('star')}<span>Exercício completo!</span></div>`;
+      $('#exNext', el).innerHTML = nextI >= 0 ? `<button class="btn primary" id="exGo">Próximo acorde ${icon('next')}</button>` : `<div class="fb ok">${icon('star')}<span>Exercício completo! Siga para o quiz.</span></div>`;
       const go = $('#exGo', el); if (go) go.onclick = () => { ei = nextI; B.load(); steps(); $('#exNext', el).innerHTML = ''; };
-      updateFinish();
+      updateFinish(); paintSteps();
     },
     onWrong: T => { if (T.V.r && T.V.t) markChord(T.V.r, T.V.t, false); }
   });
   CUR.onMidi = B.onMidi;
   steps();
   let answered = 0, score = 0;
-  bindQuiz($('#quiz', el), quiz, (qi, ok) => { answered++; if (ok) score++; updateFinish(); });
+  bindQuiz($('#quiz', el), quiz, (qi, ok) => { answered++; if (ok) score++; updateFinish(); paintSteps(); });
   function updateFinish() {
     const exDone = exOk.every(Boolean), qDone = answered >= quiz.length;
     const f = $('#finish', el);
     if (f.dataset.final) return;
     f.innerHTML = `<button class="btn primary block lg" id="finishBtn" ${exDone && qDone ? '' : 'disabled'}>Concluir aula</button>
-      <p class="muted small center" style="margin-top:8px">${exDone && qDone ? 'Tudo pronto!' : 'Complete o exercício e responda o quiz para concluir.'} ${!exDone ? `<button class="btn ghost sm" id="skipEx">Pular exercício</button>` : ''}</p>`;
+      <p class="muted small center" style="margin-top:8px">${exDone && qDone ? 'Tudo pronto!' : !exDone ? 'Falta terminar o exercício (etapa 2).' : 'Responda as 3 perguntas para concluir.'} ${!exDone ? `<button class="btn ghost sm" id="skipEx">Pular exercício</button>` : ''}</p>`;
     const fb = $('#finishBtn', el); if (fb) fb.onclick = finish;
-    const sk = $('#skipEx', el); if (sk) sk.onclick = () => { exOk.fill(true); steps(); $('#exNext', el).innerHTML = ''; updateFinish(); };
+    const sk = $('#skipEx', el); if (sk) sk.onclick = () => { exOk.fill(true); steps(); $('#exNext', el).innerHTML = ''; updateFinish(); paintSteps(); };
   }
   function finish() {
     const first = !S.completed[les.id];
@@ -2106,10 +2174,11 @@ VIEWS.aula = (el, id) => {
     const f = $('#finish', el); f.dataset.final = '1';
     f.innerHTML = `<section class="panel done-card"><span class="big">${score}/${quiz.length}</span><h2>Aula concluída!</h2><p>${score === quiz.length ? 'Quiz perfeito.' : 'Revise as explicações quando quiser.'} Sequência: ${streak()} ${streakUnit(streak())}.</p>
       ${nx ? `<p class="muted">Próxima: <b>${esc(nx.t)}</b></p><div class="row" style="justify-content:center"><a class="btn primary" href="#/aula/${nx.id}">Próxima aula</a><a class="btn" href="#/hoje">Voltar para Hoje</a></div>` : `<a class="btn primary" href="#/progresso">Ver progresso</a>`}</section>`;
-    updateTop();
+    updateTop(); paintSteps();
     f.scrollIntoView({ block: 'center' });
   }
   updateFinish();
+  setStep(0, false);
 };
 
 /* ---------- TESTE PARA PULAR DE NÍVEL ---------- */
@@ -2143,10 +2212,10 @@ VIEWS.teste = (el, a) => {
 };
 
 /* ---------- TECLADO (livre, dicionário e treinos) ---------- */
-const TK_SEGS = [['livre', 'Livre'], ['dicionario', 'Dicionário'], ['flash', 'Flashcards'], ['251', 'ii-V-I'], ['ouvido', 'Ouvido']];
+const TK_SEGS = [['livre', 'Livre', 'keys'], ['dicionario', 'Dicionário', 'book'], ['flash', 'Cartões', 'cards'], ['251', 'ii-V-I', 'loop'], ['ouvido', 'Ouvido', 'ear']];
 VIEWS.teclado = (el, sub) => {
   sub = TK_SEGS.some(s => s[0] === sub) ? sub : 'livre';
-  el.innerHTML = `<h1>Teclado</h1><nav class="seg tabs-top" aria-label="Seções do teclado">${TK_SEGS.map(([k, t]) => `<a class="chip" href="#/teclado/${k}" aria-pressed="${k === sub}" ${k === sub ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div id="tk"></div>`;
+  el.innerHTML = `<h1>Teclado</h1><nav class="tabs5" aria-label="Seções do teclado">${TK_SEGS.map(([k, t, ic]) => `<a href="#/teclado/${k}" ${k === sub ? 'aria-current="page"' : ''}>${icon(ic)}<span>${t}</span></a>`).join('')}</nav><div id="tk"></div>`;
   TK[sub]($('#tk', el));
 };
 const TK = {};
