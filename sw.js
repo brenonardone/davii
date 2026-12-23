@@ -2,8 +2,8 @@
    Ao publicar mudanças, aumente a versão abaixo para renovar o cache.
    O Davii Voice (pasta voice/) tem service worker e cache próprios ("davii-voice-…"):
    este arquivo não toca nas páginas dele nem apaga o cache dele. */
-const CACHE = 'davii-v7';
-const ASSETS = ['./', './index.html', './manifest.json', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
+const CACHE = 'davii-v8';
+const ASSETS = ['./', './index.html', './sync.js', './manifest.json', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 const VOICE_PATH = new URL('./voice/', self.location).pathname;
 const isOwnCache = k => /^davii-v\d+$/.test(k);
 
@@ -15,7 +15,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (req.method !== 'GET' || url.origin !== location.origin) return; // api.github.com (sincronização) nunca passa por aqui
   if (url.pathname.startsWith(VOICE_PATH)) return; // Davii Voice: outro app
   if (req.mode === 'navigate') {
     // rede primeiro (pega atualizações), cache se estiver offline

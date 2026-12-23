@@ -428,6 +428,7 @@ a.lrow:hover{background:var(--paper-2)}
 </nav>
 <main id="view" tabindex="-1"></main>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="./sync.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -506,9 +507,20 @@ function loadState() {
   catch (e) { return freshState(); }
 }
 let S = loadState();
-function save() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); return true; }
+let SYNC = null; // sincronização com o GitHub (sync.js), criada mais abaixo
+/* silent: grava sem marcar alteração para sincronizar (usado ao aplicar dados vindos do GitHub) */
+function save(silent) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
   catch (e) { toast('Não foi possível salvar no aparelho.'); return false; }
+  if (!silent && SYNC) SYNC.touch();
+  return true;
+}
+/* formato do backup (o mesmo do dados.json no GitHub) */
+const toBackup = st => ({ app: 'davii', version: 2, exportedAt: new Date().toISOString(), data: st });
+function fromBackup(o) {
+  const d = o && o.app === 'davii' ? o.data : o;
+  if (!d || typeof d !== 'object' || Array.isArray(d) || !('completed' in d || 'prefs' in d)) throw new Error('formato');
+  return mergeState(freshState(), d);
 }
 function logAct(kind, n = 1, minutes = 0) {
   const k = dayKey();
@@ -1573,6 +1585,7 @@ function route() {
   updateTop();
   window.scrollTo(0, 0);
   el.focus({ preventScroll: true });
+  if (SYNC) SYNC.refreshUI();
 }
 /* contador "· 5 de 9" nos seletores recolhidos */
 function countOpts() { $$('.opts-d').forEach(d => { const c = $('[data-cnt]', d); if (c) c.textContent = `· ${$$('.chip[aria-pressed=true]', d).length} de ${$$('.chip', d).length}`; }); }
@@ -1826,7 +1839,7 @@ VIEWS.hoje = el => {
   const goalNow = pace === 'daily' ? wi.activeN : Math.min(1, wi.lessonsWeek);
   const dt = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   const word = pace === 'daily' ? 'Aula de hoje' : 'Aula da semana';
-  let html = `<p class="eyebrow">${esc(dt)}</p><h1>${periodDone ? 'Bom trabalho.' : 'Hora de tocar.'}</h1>`;
+  let html = `<div data-sync-banner></div><p class="eyebrow">${esc(dt)}</p><h1>${periodDone ? 'Bom trabalho.' : 'Hora de tocar.'}</h1>`;
   let lessonHtml;
   if (!nx) lessonHtml = `<section class="panel"><p class="eyebrow">Trilha concluída</p><h2>Você terminou todas as aulas.</h2><p class="muted">Mantenha a mão em dia com os treinos.</p><a class="btn primary" href="#/teclado/flash">Treinar acordes</a></section>`;
   else {
@@ -2256,10 +2269,12 @@ VIEWS.ajustes = el => {
       ${row('Andamento padrão', '', `<div class="ctrl" style="margin:0;flex:1;justify-content:flex-end">${tempoHtml('tset')}<button class="btn sm" id="tsnd">${icon('play')} Testar</button></div>`)}
       <div class="set-row"><label class="toggle" style="flex:1">Teclado MIDI (Web MIDI)<input type="checkbox" id="midi" ${p.midi ? 'checked' : ''}></label><p class="muted small" id="midiStatus" style="margin:0;width:100%">${midiStatusHtml()}</p></div>
     </div></section>
-    <section class="sec">${secH(4, 'Dados')}<p class="muted">O progresso fica salvo só neste aparelho. Exporte um backup de vez em quando.</p>
+    <section class="sec">${secH(4, 'Sincronização')}${SYNC ? '<div data-sync-box></div>' : '<p class="muted">Indisponível: abra o app com internet uma vez para carregar a sincronização.</p>'}</section>
+    <section class="sec">${secH(5, 'Dados')}<p class="muted">O progresso fica salvo neste aparelho${SYNC && SYNC.config.connected ? ' e no GitHub' : ''}. Exporte um backup de vez em quando.</p>
       <div class="ctrl"><button class="btn" id="exp">${icon('down')} Exportar JSON</button><label class="btn" for="imp" tabindex="0" id="impLbl">${icon('up')} Importar JSON</label><input type="file" id="imp" accept="application/json,.json" class="sr"><span class="spacer"></span><button class="btn ghost" id="rst">${icon('trash')} Zerar progresso</button></div>
       <div class="fb" id="dfb" aria-live="polite"></div><div id="rstc"></div></section>
     <p class="muted small" style="margin-top:var(--s6)">Davii · funciona offline depois da primeira visita.</p>`;
+  const sb = $('[data-sync-box]', el); if (sb && SYNC) SYNC.render(sb);
   $$('[data-pref]', el).forEach(b => b.onclick = () => { p[b.dataset.pref] = b.dataset.v; if (b.dataset.pref === 'pace') p.paceChosen = true; save(); rerender(); });
   const g = $('#goal', el); if (g) { g.oninput = () => $('#goalv', el).textContent = g.value; g.onchange = () => { p.goalDays = +g.value; save(); }; }
   const v = $('#vol', el); v.oninput = () => { p.volume = +v.value; AudioE.setVol(p.volume); }; v.onchange = save;
@@ -2269,7 +2284,7 @@ VIEWS.ajustes = el => {
   const dfb = $('#dfb', el), say = (k, m) => { dfb.className = 'fb ' + k; dfb.innerHTML = (k === 'ok' ? icon('check') : icon('alert')) + '<span>' + m + '</span>'; };
   $('#exp', el).onclick = () => {
     try {
-      const blob = new Blob([JSON.stringify({ app: 'davii', version: 2, exportedAt: new Date().toISOString(), data: S }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(toBackup(S), null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `davii-backup-${dayKey()}.json`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       say('ok', 'Backup exportado.');
@@ -2281,9 +2296,7 @@ VIEWS.ajustes = el => {
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        const o = JSON.parse(rd.result); const d = o && o.app === 'davii' ? o.data : o;
-        if (!d || typeof d !== 'object' || !('completed' in d || 'prefs' in d)) throw new Error('formato');
-        S = mergeState(freshState(), d); save(); route(); toast('Backup importado.');
+        S = fromBackup(JSON.parse(rd.result)); save(); route(); toast('Backup importado.');
       } catch (err) { say('bad', 'Arquivo inválido. Use um backup exportado pelo Davii.'); }
     };
     rd.onerror = () => say('bad', 'Não foi possível ler o arquivo.');
@@ -2296,6 +2309,14 @@ VIEWS.ajustes = el => {
     $('#rsty', el).onclick = () => { const prefs = S.prefs; S = freshState(); S.prefs = prefs; save(); toast('Progresso zerado.'); rerender(); };
   };
 };
+
+/* ---------- Sincronização com o GitHub (sync.js) ---------- */
+const hasProgress = st => !!(Object.keys(st.completed).length || Object.keys(st.history).length || Object.keys(st.mastery).length || (st.ex && st.ex.t) || (st.ear && st.ear.t));
+if (window.DaviiSync) SYNC = DaviiSync.create({
+  name: 'Davii', prefix: 'davii', path: 'dados.json', icon,
+  getState: () => S, toFile: toBackup, fromFile: fromBackup, hasData: hasProgress,
+  apply(st) { S = st; save(true); if (!/^#\/(aula|teste)/.test(location.hash)) rerender(); }
+});
 
 /* ---------- Início ---------- */
 $$('[data-icon]').forEach(x => { x.innerHTML = icon(x.dataset.icon); });
