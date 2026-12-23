@@ -17,12 +17,30 @@ Curso de acordes de jazz no teclado/piano, dos shell voicings ao avançado, em p
 |---|---|
 | `index.html` | O app inteiro: CSS, JS, motor de teoria, som, teclado e o conteúdo das aulas (objeto `COURSE`) |
 | `manifest.json` | Nome, cores e ícones para instalar |
-| `sw.js` | Service worker (offline). Aumente `CACHE` ao publicar mudanças |
+| `sw.js` | Service worker (offline), cache `davii-v7`. Aumente `CACHE` ao publicar mudanças. Não toca na pasta `voice/` |
 | `icons/` | Ícones do app |
-| `.github/workflows/pages.yml` | Deploy automático |
+| `voice/` | Davii Voice, um segundo app (veja abaixo) |
+| `.github/workflows/pages.yml` | Deploy automático (publica os dois apps) |
 
 ## Editar as aulas
 
 Procure `const COURSE` no `index.html`. O formato está explicado no comentário acima dele. Cada aula tem três etapas práticas: ver e ouvir os acordes (`chords`), tocar no seu teclado os acordes do exercício (`ex`) com as teclas e as mãos indicadas, e tocar junto com o app.
 
 Para testar localmente: `python3 -m http.server` na pasta e abra `http://localhost:8000`.
+
+## Davii Voice — canto soul e gospel
+
+App separado em `voice/`, publicado em `https://SEU-USUARIO.github.io/davii/voice/`. Ensina a cantar soul e gospel americano do zero, com aulas 100% práticas: ouvir, cantar, ver o retorno e repetir. Tem afinador em tempo real pelo microfone, teste de extensão vocal no primeiro acesso, exercícios transpostos para a sua voz, acompanhamento sintetizado (órgão ou piano e palmas) e nota de 0 a 100% por exercício (avança com 70%).
+
+| Arquivo | O que é |
+|---|---|
+| `voice/index.html` | O app inteiro: detecção de afinação (YIN), síntese, pontuação, telas e o conteúdo (`EX` e `COURSE`) |
+| `voice/manifest.json` | Instalação como app separado ("Davii Voice", escopo `voice/`) |
+| `voice/sw.js` | Service worker próprio, cache `davii-voice-v1`. Apaga só versões antigas do próprio cache |
+| `voice/icons/` | Ícones do Davii Voice |
+
+- **Privacidade:** o áudio do microfone é analisado no aparelho e nunca é enviado. A gravação para ouvir de volta fica só na memória.
+- **Dados:** `localStorage` na chave `davii-voice:v1`; exportar, importar e zerar em Ajustes.
+- **Editar as aulas:** procure `const EX` (exercícios) e `const COURSE` (aulas) em `voice/index.html`. O formato está explicado no comentário acima deles.
+- **Repertório:** frases originais e Amazing Grace (domínio público), em arranjo próprio.
+- **Publicar mudanças:** aumente `CACHE` em `voice/sw.js`. Os dois apps têm caches separados e um nunca apaga o do outro.
