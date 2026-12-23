@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Davii Voice — soul e gospel na prática</title>
+<meta name="description" content="Aprenda a cantar soul e gospel americano do zero, com aulas práticas, afinador em tempo real e acompanhamento.">
+<meta name="theme-color" content="#F6E8D5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E130F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<style>
+/* =========================================================
+   DESIGN SYSTEM — Davii Voice
+   Identidade: estúdio de ensaio em madeira e luz quente. Creme como parede,
+   branco-quente para as superfícies, cacau para o texto, avelã para ícones e linhas,
+   salmão só para ação e destaque (sempre com texto cacau por cima).
+   Tipografia igual à do Davii: serifa editorial para títulos e números, sans do sistema.
+   ========================================================= */
+:root{
+  --bg:#F6E8D5; --bg-2:#F1DFC7; --card:#FFFDFB; --line:#E3CDB3; --line-soft:#ECDCC6;
+  --ink:#4A2C22; --ink-2:#6E4E40; --ink-3:#9A7E6E;
+  --accent:#EE9C86; --accent-ink:#4A2C22; --accent-soft:#F8D9CF; --accent-strong:#D9775D;
+  --hazel:#9C6B45; --hazel-soft:#E9D6C2;
+  --ok-bg:#F8E1D7; --ok-line:#EE9C86;
+  --warn-bg:#EFDCC6; --warn-line:#9C6B45;
+  --target:rgba(238,156,134,.42); --target-line:#D9775D; --voice:#4A2C22; --grid:rgba(156,107,69,.16);
+  --focus:#4A2C22;
+  --f-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --fs-xs:12px; --fs-sm:13.5px; --fs-base:16px; --fs-md:17.5px; --fs-lg:20px; --fs-xl:26px; --fs-2xl:32px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+  --r-sm:6px; --r-md:10px; --r-lg:14px;
+  --sh-1:0 1px 0 rgba(74,44,34,.05),0 1px 2px rgba(74,44,34,.07);
+  --sh-2:0 10px 28px -14px rgba(74,44,34,.35);
+  --h-ctl:44px; --h-ctl-sm:36px; --h-tab:60px;
+  --w-content:720px; --w-side:232px;
+  --t-fast:120ms; --t:180ms; --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1E130F; --bg-2:#241812; --card:#2B1D17; --line:#4A3529; --line-soft:#3A2920;
+    --ink:#F6E8D5; --ink-2:#D9C3AE; --ink-3:#A88C78;
+    --accent:#F0A892; --accent-soft:#4A2C24; --accent-strong:#F0A892;
+    --hazel:#C9966F; --hazel-soft:#3D2A20;
+    --ok-bg:#45291F; --ok-line:#F0A892;
+    --warn-bg:#3B2B1F; --warn-line:#C9966F;
+    --target:rgba(240,168,146,.38); --target-line:#F0A892; --voice:#F6E8D5; --grid:rgba(201,150,111,.16);
+    --focus:#F0A892;
+    --sh-1:0 1px 0 rgba(0,0,0,.25); --sh-2:0 10px 28px -12px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-base)/1.55 var(--f-ui);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+main:focus{outline:none}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.01em}
+h1{font-family:var(--f-display);font-size:var(--fs-2xl);line-height:1.12;margin:var(--s1) 0 var(--s3)}
+h2{font-size:var(--fs-lg);line-height:1.3;margin:var(--s6) 0 var(--s3)}
+p{margin:0 0 var(--s3)}
+.eyebrow{font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 var(--s1)}
+.muted{color:var(--ink-2)} .small{font-size:var(--fs-sm)} .center{text-align:center}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums lining-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.spacer{flex:1}
+svg.i{width:20px;height:20px;flex:none;color:var(--hazel)}
+
+/* ---------- estrutura ---------- */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--s3);height:52px;padding:0 var(--s4);padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
+.brand{display:flex;align-items:center;gap:var(--s2);font-family:var(--f-display);font-weight:600;font-size:21px;text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none}
+.brand small{font-family:var(--f-ui);font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-left:2px}
+.streak{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:var(--fs-sm);text-decoration:none;color:var(--ink-2);padding:6px 8px;border-radius:var(--r-sm)}
+.streak svg{width:16px;height:16px;color:var(--accent-strong)}
+.streak b{font-family:var(--f-display);font-size:17px;color:var(--ink)}
+main{max-width:var(--w-content);margin:0 auto;padding:var(--s5) var(--s4) calc(var(--h-tab) + var(--s10) + env(safe-area-inset-bottom))}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .brand,.nav .nav-foot{display:none}
+.nav-links{display:grid;grid-template-columns:repeat(5,1fr)}
+.nav-links a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--h-tab);color:var(--ink-3);text-decoration:none;font-size:11.5px;font-weight:600;transition:color var(--t-fast)}
+.nav-links a svg{width:22px;height:22px;color:currentColor}
+.nav-links a[aria-current=page]{color:var(--ink)}
+.nav-links a[aria-current=page]::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:2px;background:var(--accent-strong);border-radius:0 0 2px 2px}
+
+/* ---------- superfícies ---------- */
+.panel{background:var(--card);border-radius:var(--r-lg);padding:var(--s5);margin:var(--s4) 0;box-shadow:var(--sh-1)}
+.sec{padding:var(--s5) 0;border-top:1px solid var(--line-soft)}
+.callout{border-left:3px solid var(--accent);padding:var(--s1) 0 var(--s1) var(--s4);margin:var(--s4) 0}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);color:var(--ink-2);font-size:var(--fs-sm);font-weight:550;align-items:center}
+.meta svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px;color:var(--hazel)}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-decoration:none;height:32px;margin-left:-4px}
+.back svg{width:18px;height:18px}
+
+/* ---------- botões ---------- */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:var(--h-ctl);padding:0 var(--s4);border-radius:var(--r-md);border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-fast)}
+.btn svg{width:18px;height:18px;flex:none;color:currentColor}
+.btn:hover:not([disabled]){border-color:var(--hazel)}
+.btn:active:not([disabled]){transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#4A2C22;box-shadow:var(--sh-1)}
+.btn.primary:hover:not([disabled]){background:color-mix(in srgb,var(--accent) 88%,#4A2C22)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.ghost:hover:not([disabled]){background:var(--bg-2);color:var(--ink)}
+.btn.block{width:100%} .btn.lg{height:54px;font-size:var(--fs-base)} .btn.sm{height:var(--h-ctl-sm);padding:0 var(--s3);font-size:var(--fs-sm)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.seg{display:flex;gap:2px;padding:3px;background:var(--bg-2);border-radius:var(--r-md);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{appearance:none;border:0;background:transparent;height:34px;padding:0 var(--s3);border-radius:7px;white-space:nowrap;color:var(--ink-2);font-size:var(--fs-sm);font-weight:650;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh-1)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--hazel-soft);font-size:var(--fs-sm);font-weight:650}
+.chip i{font-style:normal;font-weight:500;color:var(--ink-2)}
+select,input[type=file]{font:inherit}
+select{font-size:var(--fs-base);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:0 var(--s3);height:var(--h-ctl)}
+input[type=range]{accent-color:var(--accent-strong);width:100%}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-weight:600;min-height:var(--h-ctl);cursor:pointer;width:100%}
+.toggle input{width:20px;height:20px;accent-color:var(--accent-strong)}
+
+/* ---------- listas e métricas ---------- */
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+.list>li{border-bottom:1px solid var(--line-soft)}
+.li{display:flex;align-items:center;gap:var(--s3);min-height:58px;padding:var(--s2) var(--s1);text-decoration:none;color:var(--ink)}
+a.li:hover{background:var(--bg-2)}
+.li .t{flex:1;min-width:0;font-weight:600;line-height:1.3}
+.li .t small{display:block;font-weight:450;color:var(--ink-2);font-size:var(--fs-sm);margin-top:2px}
+.li .end{font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.li.locked{color:var(--ink-3)} .li.locked .t small{color:var(--ink-3)}
+.li.cur{background:var(--accent-soft);border-radius:var(--r-md)}
+.node{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;flex:none;border:1px solid var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.node svg{width:14px;height:14px;color:currentColor}
+.node.done{background:var(--accent);border-color:var(--accent);color:#4A2C22}
+.node.cur{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);margin:var(--s4) 0}
+.metric{padding:var(--s4) var(--s3) var(--s4) 0}
+.metric:nth-child(even){padding-left:var(--s4);border-left:1px solid var(--line-soft)}
+.metric:nth-child(n+3){border-top:1px solid var(--line-soft)}
+.metric .v{display:block;font-family:var(--f-display);font-size:32px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.metric .v small{font-size:17px;color:var(--ink-3);font-weight:500}
+.metric .l{display:block;margin-top:6px;font-size:var(--fs-sm);color:var(--ink-2)}
+.bar{height:4px;background:var(--line-soft);border-radius:2px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent-strong);border-radius:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding:0 0 var(--s2);border-bottom:1px solid var(--line)}
+.tbl td{padding:var(--s3) 0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;width:5em}
+.tbl .bar{margin-top:6px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px;overflow-x:auto}
+.cal i{border-radius:2px;background:var(--line-soft)} .cal i.a1{background:var(--accent);opacity:.5} .cal i.a2{background:var(--accent-strong)} .cal i.f{visibility:hidden}
+
+/* ---------- feedback ---------- */
+.fb{display:flex;gap:var(--s2);align-items:flex-start;margin-top:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s4);border-left:3px solid var(--line);background:var(--bg-2);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:15px;font-weight:550;line-height:1.45}
+.fb svg{width:18px;height:18px;flex:none;margin-top:2px;color:currentColor}
+.fb.ok{background:var(--ok-bg);border-left-color:var(--ok-line)}
+.fb.bad{background:var(--warn-bg);border-left-color:var(--warn-line)}
+.fb:empty{display:none}
+.health{display:flex;gap:var(--s2);align-items:center;font-size:var(--fs-sm);color:var(--ink-2);font-weight:550;margin:var(--s2) 0}
+.health svg{width:16px;height:16px;color:var(--hazel)}
+.health.strong{padding:var(--s3);background:var(--warn-bg);border-radius:var(--r-md);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(var(--h-tab) + var(--s4) + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--r-md);font-size:var(--fs-sm);font-weight:600;z-index:20;max-width:90vw;opacity:0;pointer-events:none;box-shadow:var(--sh-2);transition:opacity var(--t),transform var(--t) var(--ease)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.confirm{margin-top:var(--s3);padding:var(--s4);background:var(--warn-bg);border-left:3px solid var(--warn-line);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* ---------- exercício ---------- */
+.ex-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:var(--s2)}
+.dots{display:flex;gap:4px;margin:var(--s3) 0}
+.dots i{flex:1;height:4px;border-radius:2px;background:var(--line-soft)}
+.dots i.done{background:var(--accent)} .dots i.cur{background:var(--ink)}
+.instr{font-family:var(--f-display);font-size:25px;font-weight:600;line-height:1.2;margin:var(--s2) 0 var(--s3)}
+.syl{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.stage{position:relative;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden}
+.stage canvas{display:block;width:100%;height:210px}
+.stage .phase{position:absolute;left:var(--s3);top:var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);background:color-mix(in srgb,var(--card) 85%,transparent);padding:2px 8px;border-radius:var(--r-sm)}
+.stage .live{position:absolute;right:var(--s3);top:var(--s2);font-family:var(--f-display);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.beat{display:flex;gap:6px;justify-content:center;margin:var(--s3) 0 0}
+.beat i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:transform 80ms}
+.beat i.on{background:var(--accent-strong);transform:scale(1.35)}
+.beat i.hit{background:var(--hazel)}
+.result{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s4)}
+.score{font-family:var(--f-display);font-size:52px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.score small{font-size:24px;color:var(--ink-3)}
+.controls{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.controls .btn.primary{flex:1 1 180px}
+.tempo{display:inline-flex;align-items:center;gap:2px;height:var(--h-ctl-sm);border:1px solid var(--line);border-radius:var(--r-md);padding:0 2px;font-size:var(--fs-sm);font-weight:650;font-variant-numeric:tabular-nums;background:var(--card)}
+.tempo button{appearance:none;border:0;background:transparent;width:30px;height:30px;border-radius:var(--r-sm);cursor:pointer;font-size:18px;color:var(--ink-2)}
+.tempo>span{min-width:66px;text-align:center}
+.meter{position:relative;height:10px;background:var(--line-soft);border-radius:5px;margin:var(--s3) 0}
+.meter::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--hazel)}
+.meter i{position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;border-radius:5px;background:var(--accent-strong);transition:left 60ms linear}
+.tuner-note{font-family:var(--f-display);font-size:72px;font-weight:600;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.tuner-sub{text-align:center;color:var(--ink-2);font-weight:600}
+.big{font-family:var(--f-display);font-size:44px;font-weight:600;line-height:1}
+.choice{display:grid;gap:var(--s2)}
+.choice .btn{flex-direction:column;align-items:flex-start;gap:2px;height:auto;min-height:62px;justify-content:flex-start;text-align:left;padding:var(--s3) var(--s4);white-space:normal;line-height:1.3}
+.choice .btn small{display:block;font-weight:450;color:var(--ink-2)}
+.callout .meta{flex-wrap:nowrap;align-items:flex-start}.callout .meta>span{white-space:normal;display:inline}
+.meta>span{display:inline-flex;align-items:center;white-space:nowrap}
+.set-row.toggle{flex-wrap:nowrap}.set-row.toggle .lbl{flex:1}
+.summary li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line-soft)}
+.summary{list-style:none;margin:0;padding:0}
+.tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;background:var(--bg-2);border-radius:var(--r-md);margin:0 0 var(--s4)}
+.tabs3 a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:7px;text-decoration:none;color:var(--ink-2);font-size:var(--fs-sm);font-weight:650}
+.tabs3 a svg{width:18px;height:18px;color:currentColor}
+.tabs3 a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:var(--sh-1)}
+.set-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line-soft)}
+.set-row .lbl{font-weight:600} .set-row .lbl small{display:block;font-weight:450;color:var(--ink-2);font-size:var(--fs-sm)}
+.level-h{display:flex;gap:var(--s4);align-items:baseline;margin:var(--s6) 0 var(--s2)}
+.level-n{font-family:var(--f-display);font-size:var(--fs-2xl);font-weight:600;line-height:1;min-width:1em}
+.level-h h2{font-family:var(--f-display);font-size:var(--fs-xl);margin:0}
+
+@media (min-width:720px){
+  main{padding:var(--s8) var(--s8) calc(var(--h-tab) + var(--s12))}
+  h1{font-size:38px}
+  .metrics.four{grid-template-columns:repeat(4,1fr)}
+  .metrics.four .metric{border-top:0!important;padding-left:var(--s4);border-left:1px solid var(--line-soft)}
+  .metrics.four .metric:first-child{padding-left:0;border-left:0}
+  .stage canvas{height:260px}
+}
+@media (min-width:1024px){
+  .top{display:none}
+  .nav{top:0;right:auto;width:var(--w-side);border-top:0;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:var(--s5) var(--s3);background:var(--bg-2)}
+  .nav .brand{display:flex;padding:0 var(--s2) var(--s6)}
+  .nav-links{display:flex;flex-direction:column;gap:2px}
+  .nav-links a{flex-direction:row;justify-content:flex-start;gap:var(--s3);height:40px;padding:0 var(--s3);border-radius:var(--r-md);font-size:15px;color:var(--ink-2)}
+  .nav-links a:hover{background:var(--line-soft);color:var(--ink)}
+  .nav-links a svg{width:19px;height:19px}
+  .nav-links a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:var(--sh-1)}
+  .nav-links a[aria-current=page]::before{top:10px;bottom:10px;left:0;right:auto;width:2px;height:auto}
+  .nav .nav-foot{display:block;margin-top:auto;padding:var(--s3) var(--s2) 0;border-top:1px solid var(--line-soft)}
+  main{margin-left:calc(var(--w-side) + max(0px, (100vw - var(--w-side) - var(--w-content) - 2*var(--s10)) / 2));padding:var(--s10) var(--s10) var(--s12)}
+  #toast{bottom:var(--s8)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/hoje" aria-label="Davii Voice, início">LOGO Davii <small>Voice</small></a>
+  <span class="spacer"></span>
+  <a class="streak" id="streakTop" href="#/progresso"></a>
+</header>
+<nav class="nav" aria-label="Navegação principal">
+  <a class="brand" href="#/hoje" aria-label="Davii Voice, início">LOGO Davii <small>Voice</small></a>
+  <div class="nav-links">
+    <a href="#/hoje" data-tab="hoje"><span data-icon="sun"></span><span>Hoje</span></a>
+    <a href="#/trilha" data-tab="trilha"><span data-icon="map"></span><span>Trilha</span></a>
+    <a href="#/treino" data-tab="treino"><span data-icon="mic"></span><span>Treino</span></a>
+    <a href="#/progresso" data-tab="progresso"><span data-icon="chart"></span><span>Progresso</span></a>
+    <a href="#/ajustes" data-tab="ajustes"><span data-icon="gear"></span><span>Ajustes</span></a>
+  </div>
+  <div class="nav-foot"><a class="streak" id="streakSide" href="#/progresso"></a></div>
+</nav>
+<main id="view" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+const median = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const SOLF = ['Dó', 'Dó♯', 'Ré', 'Ré♯', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Lá♯', 'Si'];
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const ftom = f => 69 + 12 * Math.log2(f / 440);
+const nName = m => { const r = Math.round(m); return NAMES[((r % 12) + 12) % 12] + (Math.floor(r / 12) - 1); };
+const nSolf = m => SOLF[((Math.round(m) % 12) + 12) % 12];
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const parseDay = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2400); }
+
+/* ---------- ícones (SVG inline) ---------- */
+const ICONS = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  play: '<path d="M7 4v16l13-8z"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  back: '<path d="m15 18-6-6 6-6"/>', next: '<path d="m9 18 6-6-6-6"/>', ear: '<path d="M6 8.5a6 6 0 1 1 12 0c0 3-2 4.5-3.5 6S13 18 13 19.5a2.5 2.5 0 0 1-5 0"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0"/>',
+  flame: '<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 2.5 3 4 .5-2 0-5 0-8z"/>',
+  alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>', star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  head: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>',
+  rec: '<circle cx="12" cy="12" r="6"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', replay: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  runs: '<path d="M3 17l4-4 4 3 5-7 5 4"/>', choir: '<circle cx="6" cy="8" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M2 20c0-3 2-5 4-5s4 2 4 5M8 18c0-3 2-5 4-5s4 2 4 5M14 20c0-3 2-5 4-5s4 2 4 5"/>',
+  tuner: '<path d="M12 21a9 9 0 1 1 9-9"/><path d="m12 12 5-5"/>', down: '<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>', up: '<path d="M12 20V8M6 14l6-6 6 6M4 4h16"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>', keys: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8M8 13v6M12 13v6M16 13v6"/>'
+};
+const icon = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#EE9C86"/><rect x="12.5" y="6" width="7" height="12.5" rx="3.5" fill="#4A2C22"/><path d="M9 15.5a7 7 0 0 0 14 0" fill="none" stroke="#4A2C22" stroke-width="2" stroke-linecap="round"/><path d="M16 22.5v3.5M12 26h8" stroke="#4A2C22" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="10" r="1.3" fill="#F6E8D5"/></svg>';
+
+/* ---------- armazenamento (localStorage com try/catch) ---------- */
+const KEY = 'davii-voice:v1';
+const PRESETS = {
+  mlow: { t: 'Masculina grave', d: 'E2 a E4 (baixo, barítono)', lo: 40, hi: 64 },
+  mmid: { t: 'Masculina média', d: 'A2 a A4 (tenor)', lo: 45, hi: 69 },
+  flow: { t: 'Feminina grave', d: 'E3 a E5 (contralto)', lo: 52, hi: 76 },
+  fhigh: { t: 'Feminina aguda', d: 'A3 a A5 (soprano)', lo: 57, hi: 81 }
+};
+function freshState() {
+  return {
+    v: 1, created: dayKey(), onboard: false,
+    prefs: { lo: 48, hi: 72, rangeSet: false, phones: true, accomp: 'organ', speed: 1, volume: 0.8, guide: true, sens: 'normal' },
+    done: {}, scores: {}, history: {}
+  };
+}
+function mergeState(base, o) {
+  if (!o || typeof o !== 'object') return base;
+  const out = { ...base, ...o };
+  out.prefs = { ...base.prefs, ...(o.prefs && typeof o.prefs === 'object' ? o.prefs : {}) };
+  for (const k of ['done', 'scores', 'history']) out[k] = o[k] && typeof o[k] === 'object' ? o[k] : {};
+  out.prefs.lo = clamp(Number(out.prefs.lo) || 48, 33, 84);
+  out.prefs.hi = clamp(Number(out.prefs.hi) || 72, out.prefs.lo + 8, 96);
+  out.prefs.speed = clamp(Number(out.prefs.speed) || 1, 0.6, 1.4);
+  out.prefs.volume = clamp(Number(out.prefs.volume), 0, 1);
+  if (isNaN(out.prefs.volume)) out.prefs.volume = 0.8;
+  out.v = 1;
+  return out;
+}
+function load() { try { const raw = localStorage.getItem(KEY); return raw ? mergeState(freshState(), JSON.parse(raw)) : freshState(); } catch (e) { return freshState(); } }
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Não foi possível salvar o progresso neste aparelho.'); } }
+function logAct(kind, n = 1, minutes = 0) {
+  const k = dayKey(), h = S.history[k] || (S.history[k] = { l: 0, e: 0, m: 0 });
+  if (kind === 'lesson') h.l += n; else h.e += n;
+  h.m += minutes; save(); updateTop();
+}
+function streak() {
+  let n = 0, d = new Date();
+  if (!S.history[dayKey(d)]) d = addDays(d, -1);
+  while (S.history[dayKey(d)]) { n++; d = addDays(d, -1); }
+  return n;
+}
+const streakUnit = n => n === 1 ? 'dia seguido' : 'dias seguidos';
+function updateTop() { const n = streak(); ['#streakTop', '#streakSide'].forEach(id => { const e = $(id); if (!e) return; e.innerHTML = `${icon('flame', '')}<b>${n}</b><span>${streakUnit(n)}</span>`; e.setAttribute('aria-label', `Sequência: ${n} ${streakUnit(n)}`); }); }
+
+/* ---------- som: síntese própria (Web Audio API) ---------- */
+const A = {
+  ctx: null, out: null, comp: null, noise: null,
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    this.ctx = new AC({ latencyHint: 'interactive' });
+    this.comp = this.ctx.createDynamicsCompressor(); this.comp.threshold.value = -14; this.comp.ratio.value = 4;
+    this.out = this.ctx.createGain(); this.out.gain.value = S.prefs.volume;
+    this.out.connect(this.comp); this.comp.connect(this.ctx.destination);
+    const len = this.ctx.sampleRate * 0.5, b = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    this.noise = b;
+    return true;
+  },
+  now() { return this.ctx.currentTime; },
+  setVol(v) { if (this.out) this.out.gain.value = v; },
+  /* voz-guia: som macio com leve vibrato, deslize opcional (slides) */
+  guide(m, t, dur, o = {}) {
+    const c = this.ctx, dest = o.dest || this.out, f = mtof(m);
+    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; lp.Q.value = 0.7;
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain();
+    o1.type = 'triangle'; o2.type = 'sawtooth'; g2.gain.value = 0.12;
+    const from = o.from != null ? mtof(o.from) : f, glide = o.glide || 0;
+    [o1, o2].forEach(osc => {
+      osc.frequency.setValueAtTime(from, t);
+      if (glide > 0) osc.frequency.exponentialRampToValueAtTime(f, t + glide);
+    });
+    const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 5.4; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * (o.vib || 0.006), t + Math.min(dur, 0.5) + 0.05);
+    lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
+    const v = (o.vel || 0.5) * 0.5;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.04);
+    g.gain.setValueAtTime(v, t + Math.max(0.05, dur - 0.07)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(dest);
+    [o1, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + 0.05); });
+  },
+  /* órgão: drawbars aproximados com trêmolo */
+  organ(ms, t, dur, o = {}) {
+    const c = this.ctx, dest = o.dest || this.out, g = c.createGain(), v = (o.vel || 0.5) * 0.16 / Math.sqrt(ms.length);
+    const trem = c.createOscillator(), tg = c.createGain(); trem.frequency.value = 6.2; tg.gain.value = v * 0.18; trem.connect(tg); tg.connect(g.gain);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.02); g.gain.setValueAtTime(v, t + dur - 0.06); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    ms.forEach(m => [[1, 1], [2, 0.6], [3, 0.35], [4, 0.2], [0.5, 0.4]].forEach(([mul, a]) => {
+      const osc = c.createOscillator(), og = c.createGain(); osc.type = 'sine'; osc.frequency.value = mtof(m) * mul; og.gain.value = a;
+      osc.connect(og); og.connect(g); osc.start(t); osc.stop(t + dur + 0.05);
+    }));
+    g.connect(dest); trem.start(t); trem.stop(t + dur + 0.05);
+  },
+  /* piano: parciais com decaimento */
+  piano(ms, t, dur, o = {}) {
+    const c = this.ctx, dest = o.dest || this.out;
+    ms.forEach((m, i) => {
+      const f = mtof(m), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f * 8);
+      const v = (o.vel || 0.6) * 0.32 / Math.sqrt(ms.length), tt = t + i * 0.008, decay = clamp(3.5 - (m - 48) * 0.03, 0.8, 4);
+      g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(v, tt + 0.006); g.gain.exponentialRampToValueAtTime(v * 0.25, tt + Math.min(decay, dur));
+      g.gain.setTargetAtTime(0.0001, tt + dur, 0.08);
+      [[1, 1], [2, 0.45], [3, 0.2], [4, 0.1]].forEach(([mul, a]) => { const osc = c.createOscillator(), og = c.createGain(); osc.frequency.value = f * mul; og.gain.value = a; osc.connect(og); og.connect(g); osc.start(tt); osc.stop(tt + dur + 0.6); });
+      g.connect(lp); lp.connect(dest);
+    });
+  },
+  clap(t, o = {}) {
+    const c = this.ctx, dest = o.dest || this.out, src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = this.noise; bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 0.9;
+    const v = o.vel || 0.55;
+    g.gain.setValueAtTime(0.0001, t);
+    [0, 0.011, 0.022].forEach(d => { g.gain.setValueAtTime(v, t + d); g.gain.exponentialRampToValueAtTime(v * 0.3, t + d + 0.009); });
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    src.connect(bp); bp.connect(g); g.connect(dest); src.start(t); src.stop(t + 0.2);
+  },
+  click(t, accent, o = {}) {
+    const c = this.ctx, osc = c.createOscillator(), g = c.createGain();
+    osc.frequency.value = accent ? 1760 : 1320;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(accent ? 0.25 : 0.14, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    osc.connect(g); g.connect(o.dest || this.out); osc.start(t); osc.stop(t + 0.06);
+  }
+};
+/* bus que pode ser silenciado de uma vez (Parar) */
+const Play = {
+  bus: null, timers: [],
+  open() { this.stop(); if (!A.init()) return null; this.bus = A.ctx.createGain(); this.bus.connect(A.out); return this.bus; },
+  later(fn, sec) { this.timers.push(setTimeout(fn, Math.max(0, sec * 1000))); },
+  stop() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    if (this.bus && A.ctx) { const b = this.bus; b.gain.setTargetAtTime(0, A.ctx.currentTime, 0.02); setTimeout(() => { try { b.disconnect(); } catch (e) { } }, 300); }
+    this.bus = null;
+  }
+};
+
+/* ---------- detecção de afinação: YIN ---------- */
+const YIN = { d: null };
+function detectPitch(buf, sr, minF = 65, maxF = 1100) {
+  const N = buf.length, W = N >> 1;
+  let rms = 0; for (let i = 0; i < N; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / N);
+  const tauMin = Math.max(2, Math.floor(sr / maxF)), tauMax = Math.min(W - 1, Math.ceil(sr / minF));
+  if (!YIN.d || YIN.d.length < tauMax + 2) YIN.d = new Float32Array(tauMax + 2);
+  const d = YIN.d;
+  d[0] = 1;
+  let run = 0;
+  for (let tau = 1; tau <= tauMax + 1; tau++) {
+    let s = 0;
+    for (let i = 0; i < W; i++) { const x = buf[i] - buf[i + tau]; s += x * x; }
+    run += s; d[tau] = run > 0 ? s * tau / run : 1;
+  }
+  let tau = -1;
+  for (let t = tauMin; t <= tauMax; t++) {
+    if (d[t] < 0.15) { while (t + 1 <= tauMax && d[t + 1] < d[t]) t++; tau = t; break; }
+  }
+  if (tau < 0) { // sem mínimo claro: aceita o menor valor só se for razoavelmente periódico
+    let best = tauMin; for (let t = tauMin; t <= tauMax; t++) if (d[t] < d[best]) best = t;
+    if (d[best] < 0.25) tau = best; else return { f: null, conf: 0, rms };
+  }
+  const x0 = d[tau - 1], x1 = d[tau], x2 = d[tau + 1];
+  const den = x0 + x2 - 2 * x1, shift = den ? clamp((x0 - x2) / (2 * den), -1, 1) : 0;
+  return { f: sr / (tau + shift), conf: 1 - x1, rms };
+}
+
+/* ---------- microfone (o áudio nunca sai do aparelho) ---------- */
+const SENS = { low: 2.2, normal: 1.4, high: 0.9 };
+const Mic = {
+  stream: null, an: null, buf: null, on: false, status: 'off', floor: 0.004, hist: [],
+  async start() {
+    if (this.on) return true;
+    if (!A.init()) { this.status = 'unsupported'; return false; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.status = 'unsupported'; return false; }
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) {
+      this.status = (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) ? 'denied' : 'error';
+      return false;
+    }
+    const src = A.ctx.createMediaStreamSource(this.stream);
+    this.an = A.ctx.createAnalyser(); this.an.fftSize = 2048; src.connect(this.an);
+    this.buf = new Float32Array(this.an.fftSize);
+    this.on = true; this.status = 'on'; this.hist = [];
+    // mede o ruído do ambiente por meio segundo
+    const rs = [];
+    for (let i = 0; i < 12; i++) { await wait(40); this.an.getFloatTimeDomainData(this.buf); let r = 0; for (const x of this.buf) r += x * x; rs.push(Math.sqrt(r / this.buf.length)); }
+    this.floor = clamp(median(rs) || 0.004, 0.001, 0.05);
+    return true;
+  },
+  gate() { return Math.max(0.006, this.floor * 2.2) * (SENS[S.prefs.sens] || 1.4); },
+  /* lê um quadro: {m: nota MIDI fracionária ou null, rms} */
+  read() {
+    if (!this.on) return { m: null, rms: 0 };
+    this.an.getFloatTimeDomainData(this.buf);
+    const r = detectPitch(this.buf, A.ctx.sampleRate);
+    let m = null;
+    if (r.f && r.rms >= this.gate() && r.conf >= 0.78) m = ftom(r.f);
+    // filtro de mediana curta contra saltos de oitava isolados
+    this.hist.push(m); if (this.hist.length > 3) this.hist.shift();
+    const v = this.hist.filter(x => x != null);
+    if (m != null && v.length === 3) { const md = median(v); if (Math.abs(m - md) > 7) m = md; }
+    return { m, rms: r.rms };
+  },
+  stop() { if (this.stream) this.stream.getTracks().forEach(t => t.stop()); this.stream = null; this.on = false; if (this.status === 'on') this.status = 'off'; }
+};
+const MIC_MSG = {
+  denied: 'O microfone foi bloqueado. Libere o acesso nas configurações do navegador (ícone de cadeado ao lado do endereço) e tente de novo.',
+  unsupported: 'Este navegador não dá acesso ao microfone. Use Chrome, Edge ou Safari atualizados.',
+  error: 'Não encontramos um microfone. Conecte um e tente de novo.'
+};
+/* gravação só para ouvir de volta: fica na memória e some ao sair */
+const Rec = {
+  mr: null, chunks: [], url: null,
+  start() {
+    this.clear();
+    if (!Mic.stream || !window.MediaRecorder) return;
+    try { this.mr = new MediaRecorder(Mic.stream); } catch (e) { this.mr = null; return; }
+    this.chunks = []; this.mr.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); };
+    this.mr.start();
+  },
+  stop() {
+    return new Promise(res => {
+      if (!this.mr || this.mr.state === 'inactive') return res(null);
+      this.mr.onstop = () => { const b = new Blob(this.chunks, { type: this.mr.mimeType || 'audio/webm' }); this.url = URL.createObjectURL(b); this.chunks = []; res(this.url); };
+      this.mr.stop();
+    });
+  },
+  clear() { if (this.url) URL.revokeObjectURL(this.url); this.url = null; }
+};
+
+/* ---------- gráfico de afinação: nota alvo × nota cantada ---------- */
+class Graph {
+  constructor(canvas) { this.cv = canvas; this.cx = canvas.getContext('2d'); this.cfg = { tMax: 6, lo: 55, hi: 70, targets: [], mode: 'pitch', beats: [], lines: [], tStart: 0 }; this.frames = []; this.head = null; this.marks = null; }
+  set(cfg) { this.cfg = { ...this.cfg, ...cfg }; this.frames = []; this.head = null; this.marks = null; this.draw(); }
+  colors() { const cs = getComputedStyle(document.documentElement); const g = n => cs.getPropertyValue(n).trim(); return { t: g('--target'), tl: g('--target-line'), v: g('--voice'), grid: g('--grid'), ink3: g('--ink-3'), hazel: g('--hazel'), card: g('--card') }; }
+  draw() {
+    const cv = this.cv, dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 320, h = cv.clientHeight || 210;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const c = this.cx, C = this.colors(), cf = this.cfg; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const L = 38, R = 10, T = 30, B = 14, pw = w - L - R, ph = h - T - B;
+    const X = t => L + clamp((t - (cf.tStart || 0)) / cf.tMax, 0, 1) * pw;
+    const level = cf.mode === 'level';
+    const lo = level ? -60 : cf.lo, hi = level ? 0 : cf.hi;
+    const Y = m => T + (1 - (m - lo) / (hi - lo)) * ph;
+    c.font = '600 10.5px system-ui,sans-serif'; c.textBaseline = 'middle';
+    if (!level) {
+      for (let m = Math.ceil(lo); m <= hi; m++) {
+        const y = Y(m), isC = ((m % 12) + 12) % 12 === 0, isT = cf.targets.some(x => Math.round(x.m) === m) || (cf.lines || []).includes(m);
+        c.strokeStyle = C.grid; c.lineWidth = isC ? 1.4 : 0.7; c.beginPath(); c.moveTo(L, y); c.lineTo(w - R, y); c.stroke();
+        if (isC || isT) { c.fillStyle = isT ? C.v : C.ink3; c.fillText(nName(m), 4, y); }
+      }
+    } else {
+      [-48, -36, -24, -12].forEach(db => { const y = Y(db); c.strokeStyle = C.grid; c.lineWidth = 0.7; c.beginPath(); c.moveTo(L, y); c.lineTo(w - R, y); c.stroke(); });
+      c.fillStyle = C.ink3; c.fillText('volume', 4, T - 12);
+    }
+    (cf.lines || []).forEach(m => { if (level) return; const y = Y(m); c.strokeStyle = C.t; c.lineWidth = 3; c.beginPath(); c.moveTo(L, y); c.lineTo(w - R, y); c.stroke(); });
+    c.strokeStyle = C.grid; c.lineWidth = 1;
+    cf.beats.forEach(b => { const x = X(b); c.beginPath(); c.moveTo(x, T - 6); c.lineTo(x, T - 1); c.stroke(); });
+    // alvos
+    cf.targets.forEach((tg, i) => {
+      const mk = this.marks && this.marks[i];
+      const x0 = X(tg.t0 || 0), x1 = Math.max(x0 + 3, X(tg.t1 || 0));
+      c.lineWidth = 1.5;
+      if (tg.path) { // linha-guia (sirene, crescendo)
+        c.strokeStyle = C.t; c.lineWidth = 10; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
+        tg.path.forEach(([t, m], k) => k ? c.lineTo(X(t), Y(m)) : c.moveTo(X(t), Y(m))); c.stroke(); c.lineCap = 'butt';
+        return;
+      }
+      const y = Y(tg.m), hh = level ? 8 : Math.max(7, ph / (hi - lo) * 0.85);
+      if (tg.from != null && !level) { c.strokeStyle = C.t; c.lineWidth = 4; c.beginPath(); c.moveTo(x0, Y(tg.from)); c.lineTo(x0 + Math.min(18, (x1 - x0) * 0.4), y); c.stroke(); }
+      c.fillStyle = C.t; c.strokeStyle = mk == null ? C.tl : mk >= 0.7 ? C.tl : C.hazel;
+      if (mk != null && mk < 0.7) c.setLineDash([4, 3]);
+      c.beginPath(); c.roundRect ? c.roundRect(x0, y - hh / 2, x1 - x0, hh, 4) : c.rect(x0, y - hh / 2, x1 - x0, hh); c.fill(); c.stroke(); c.setLineDash([]);
+      if (tg.syl && x1 - x0 > 18) { c.fillStyle = C.ink3; c.font = '600 10px system-ui,sans-serif'; c.fillText(tg.syl, x0 + 2, y - hh / 2 - 7); c.font = '600 10.5px system-ui,sans-serif'; }
+    });
+    // voz
+    c.strokeStyle = C.v; c.lineWidth = 2.4; c.lineJoin = 'round'; c.beginPath();
+    let pen = false, prevT = -1;
+    for (const f of this.frames) {
+      const v = level ? (f.rms > 0 ? clamp(20 * Math.log10(f.rms), -60, 0) : null) : f.m;
+      if (v == null || f.t - prevT > 0.15) { pen = false; }
+      if (v == null) { prevT = f.t; continue; }
+      const x = X(f.t), y = Y(clamp(v, lo - 1, hi + 1));
+      if (!pen) { c.moveTo(x, y); pen = true; } else c.lineTo(x, y);
+      prevT = f.t;
+    }
+    c.stroke();
+    if (this.head != null) { const x = X(this.head); c.strokeStyle = C.hazel; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, T - 8); c.lineTo(x, h - B); c.stroke(); }
+  }
+}
+/* =========================================================
+   CONTEÚDO — edite e amplie aqui.
+   Notas são semitons a partir da tônica (0). O app escolhe a tonalidade de cada
+   exercício para caber na sua extensão (tier: low/mid/high; top = semitons de folga
+   abaixo da sua nota mais aguda, usado no belting).
+   Tipos de exercício:
+     phrase   ouvir e repetir notas: notes [[semitom, tempos, sílaba, deslize?]], call (opcional: o que o app canta antes)
+     sustain  segurar uma nota (note, secs)
+     breath   sopro em "sss" (secs) — mede só o volume
+     claps    palmas no 2 e 4 (bars) — mede o ritmo
+     vibrato  segurar com vibrato (note, secs)
+     dyn      crescer e diminuir (note, secs)
+     siren    deslizar do grave ao agudo e voltar (span em semitons; down: só descendo)
+     harmony  sua voz no coral em 3 vozes (parts S/A/T, cada uma [[semitom, tempos]])
+     improv   improviso livre sobre uma progressão (scale)
+     confirm  o que o microfone não mede: você confirma com "Fiz"
+   prog: acordes [[nome, tempos]] (nome de CH ou null para pausa). claps: palmas no 2 e 4.
+   Instruções com até 12 palavras.
+   ========================================================= */
+const CH = {
+  I: [0, 4, 7, 11], I7: [0, 4, 7, 10], I6: [0, 4, 7, 9], IV: [5, 9, 12, 16], IV7: [5, 9, 12, 15], V: [7, 11, 14], V7: [7, 11, 14, 17],
+  vi: [9, 12, 16, 19], ii7: [2, 5, 9, 12], i7: [0, 3, 7, 10], iv7: [5, 8, 12, 15], v7: [7, 10, 14, 17], bVII: [10, 14, 17]
+};
+const SYL = {
+  mm: ['mm', 'boca fechada, som vibrando no nariz'], brr: ['brrr', 'lábios soltos, vibrando'], ooh: ['ooh', '"u" com bico'],
+  ah: ['ah', '"á" de boca aberta'], oh: ['oh', '"ô" redondo'], ee: ['ee', '"i" sorrindo'], nay: ['nay', '"nêi", anasalado'],
+  yeah: ['yeah', '"iê"'], oh_yeah: ['oh yeah', '"ô iê"'], hey: ['hey', '"rêi", com r aspirado'], sss: ['sss', 'como pneu esvaziando'],
+  amen: ['amen', '"êi-mén"'], clap: ['palmas', 'no 2 e no 4'],
+  grace1: ['Amazing grace, how sweet the sound', '"ã-mêi-zin grêis, ráu suít dâ sáund"'],
+  grace2: ['That saved a wretch like me', '"dét sêivd a rétch láik mí"']
+};
+const PD = 'Amazing Grace · domínio público · arranjo do Davii';
+const EX = {
+  /* ---- aquecimento ---- */
+  w_hum: { type: 'sustain', text: 'Feche a boca e cante mm numa nota confortável.', syl: 'mm', tier: 'low', note: 0, secs: 5, warm: 1 },
+  w_brr: { type: 'siren', text: 'Vibre os lábios em brrr, subindo e descendo devagar.', syl: 'brr', tier: 'low', span: 7, secs: 6, warm: 1 },
+  w_siren: { type: 'siren', text: 'Faça uma sirene suave em uu, do grave ao agudo.', syl: 'ooh', tier: 'low', span: 12, secs: 7, warm: 1 },
+  w_scale5: { type: 'phrase', text: 'Cante cinco notas subindo e voltando, em nêi, bem leve.', syl: 'nay', tier: 'low', bpm: 96, warm: 1, notes: [[0, 1], [2, 1], [4, 1], [5, 1], [7, 1], [5, 1], [4, 1], [2, 1], [0, 2]] },
+  /* ---- desaquecimento ---- */
+  c_hum_down: { type: 'phrase', text: 'Desça cantando mm, bem leve, sem força.', syl: 'mm', tier: 'low', bpm: 72, cool: 1, notes: [[7, 1], [5, 1], [4, 1], [2, 1], [0, 3]] },
+  c_sigh: { type: 'confirm', text: 'Boceje, suspire e solte o pescoço devagar.', cool: 1 },
+  c_brr_down: { type: 'siren', text: 'Lábios em brrr, descendo devagar até o grave.', syl: 'brr', tier: 'low', span: 9, secs: 5, down: 1, cool: 1 },
+  /* ---- nível 1: base ---- */
+  posture: { type: 'confirm', text: 'Pés firmes, joelhos soltos, ombros baixos, queixo reto.' },
+  belly: { type: 'confirm', text: 'Mão na barriga: inspire e sinta ela crescer. Três vezes.' },
+  breath8: { type: 'breath', text: 'Solte o ar em sss, constante, por oito segundos.', syl: 'sss', secs: 8 },
+  breath12: { type: 'breath', text: 'Solte o ar em sss, firme e igual, doze segundos.', syl: 'sss', secs: 12 },
+  breath16: { type: 'breath', text: 'Sss contínuo por dezesseis segundos, sem apertar a garganta.', syl: 'sss', secs: 16 },
+  sus_ah5: { type: 'sustain', text: 'Segure ah numa nota firme, sem tremer.', syl: 'ah', tier: 'mid', note: 0, secs: 5 },
+  sus_oh6: { type: 'sustain', text: 'Segure oh com som cheio e sem forçar.', syl: 'oh', tier: 'mid', note: 0, secs: 6 },
+  sus_ee8: { type: 'sustain', text: 'Segure ee por oito segundos, com o ar constante.', syl: 'ee', tier: 'mid', note: 0, secs: 8 },
+  imit1: { type: 'phrase', text: 'Ouça e repita: oh, oh, yeah.', syl: 'oh_yeah', tier: 'mid', bpm: 76, notes: [[7, 1, 'oh'], [4, 1, 'oh'], [0, 2, 'yeah']] },
+  imit2: { type: 'phrase', text: 'Ouça e repita os cinco sons em ah.', syl: 'ah', tier: 'mid', bpm: 80, notes: [[0, 1], [2, 1], [4, 1], [2, 1], [0, 2]] },
+  imit3: { type: 'phrase', text: 'Repita a frase com hey, firme e alegre.', syl: 'hey', tier: 'mid', bpm: 84, notes: [[0, 1], [4, 1], [7, 2], [4, 1], [0, 3]] },
+  imit4: { type: 'phrase', text: 'Ouça a frase soul e repita igual.', syl: 'oh_yeah', tier: 'mid', bpm: 76, prog: [['I', 4], ['IV', 2]], notes: [[4, 0.5, 'oh'], [7, 0.5, 'oh'], [9, 1, 'yeah'], [7, 1, 'yeah'], [4, 3, 'yeah']] },
+  claps4: { type: 'claps', text: 'Bata palmas só no 2 e no 4.', syl: 'clap', bpm: 84, bars: 4 },
+  claps8: { type: 'claps', text: 'Palmas no 2 e no 4 por oito compassos.', syl: 'clap', bpm: 96, bars: 8 },
+  amazing1: { type: 'phrase', text: 'Cante o começo de Amazing Grace com o órgão.', syl: 'grace1', src: PD, tier: 'mid', bpm: 80, meter: 3, prog: [[null, 1], ['I', 3], ['I', 3], ['IV', 3], ['I', 3]], notes: [[-5, 1, 'A'], [0, 2, 'ma'], [4, 0.5, 'zing'], [0, 0.5, ''], [4, 2, 'grace'], [2, 1, 'how'], [0, 2, 'sweet'], [-3, 1, 'the'], [-5, 3, 'sound']] },
+  /* ---- nível 2: linguagem ---- */
+  pmaj_up: { type: 'phrase', text: 'Suba a pentatônica maior em ah, nota por nota.', syl: 'ah', tier: 'mid', bpm: 80, notes: [[0, 1], [2, 1], [4, 1], [7, 1], [9, 1], [12, 2]] },
+  pmaj_down: { type: 'phrase', text: 'Desça a pentatônica maior em ah, sem pressa.', syl: 'ah', tier: 'mid', bpm: 80, notes: [[12, 1], [9, 1], [7, 1], [4, 1], [2, 1], [0, 2]] },
+  pmaj_lick: { type: 'phrase', text: 'Repita a frase pentatônica com oh.', syl: 'oh', tier: 'mid', bpm: 80, prog: [['I', 4]], notes: [[9, 0.5], [7, 0.5], [4, 1], [7, 0.5], [4, 0.5], [0, 2]] },
+  pmin_up: { type: 'phrase', text: 'Suba a pentatônica menor em ah.', syl: 'ah', tier: 'mid', bpm: 80, notes: [[0, 1], [3, 1], [5, 1], [7, 1], [10, 1], [12, 2]] },
+  blue_b3: { type: 'phrase', text: 'Deslize da nota triste para a alegre: yeah.', syl: 'yeah', tier: 'mid', bpm: 72, prog: [['I7', 4]], notes: [[0, 1], [3, 0.5], [4, 1.5, '', 1], [0, 2]] },
+  blue_b5: { type: 'phrase', text: 'Suba até a blue note e resolva no quinto grau.', syl: 'oh', tier: 'mid', bpm: 76, notes: [[0, 1], [3, 1], [5, 1], [6, 1], [7, 2]] },
+  blue_lick: { type: 'phrase', text: 'Desça passando pela blue note: yeah.', syl: 'yeah', tier: 'mid', bpm: 76, prog: [['i7', 4]], notes: [[7, 0.5], [6, 0.5], [5, 0.5], [3, 0.5], [0, 2]] },
+  slide_up: { type: 'phrase', text: 'Deslize de baixo para cima em ooh, sem degraus.', syl: 'ooh', tier: 'mid', bpm: 70, notes: [[0, 1], [4, 2, '', 1]] },
+  slide_fall: { type: 'phrase', text: 'Segure hey e deixe a voz cair suave.', syl: 'hey', tier: 'mid', bpm: 70, notes: [[7, 2], [4, 1.5, '', 1]] },
+  scoop: { type: 'phrase', text: 'Entre na nota vindo de baixo: yeah.', syl: 'yeah', tier: 'mid', bpm: 72, notes: [[5, 0.25], [7, 1.75, '', 1], [4, 2]] },
+  call1: { type: 'phrase', text: 'O coro chama, você responde: yeah, yeah, yeah.', syl: 'yeah', tier: 'mid', bpm: 80, call: [[0, 1, 'oh'], [4, 1, 'oh'], [7, 2, 'oh']], notes: [[7, 1], [4, 1], [0, 2]] },
+  call2: { type: 'phrase', text: 'Responda a chamada devolvendo a frase.', syl: 'hey', tier: 'mid', bpm: 84, call: [[7, 0.5], [9, 0.5], [7, 1], [4, 2]], notes: [[4, 0.5], [7, 0.5], [4, 1], [0, 2]] },
+  call3: { type: 'phrase', text: 'Escute a pergunta e responda descendo.', syl: 'oh_yeah', tier: 'mid', bpm: 80, prog: [['IV', 4], ['I', 4]], call: [[12, 1], [9, 1], [7, 2]], notes: [[7, 1, 'oh'], [4, 1, 'oh'], [0, 2, 'yeah']] },
+  amazing2: { type: 'phrase', text: 'Cante a segunda frase de Amazing Grace.', syl: 'grace2', src: PD, tier: 'mid', bpm: 80, meter: 3, prog: [[null, 1], ['I', 3], ['I', 3], ['V', 3]], notes: [[-5, 1, 'that'], [0, 2, 'saved'], [4, 0.5, 'a'], [0, 0.5, ''], [4, 2, 'wretch'], [2, 1, 'like'], [7, 3, 'me']] },
+  /* ---- nível 3: expressão ---- */
+  vib_ah: { type: 'vibrato', text: 'Segure ah e deixe a nota ondular, sem forçar.', syl: 'ah', tier: 'mid', note: 0, secs: 6 },
+  vib_oh: { type: 'vibrato', text: 'Comece reto e solte o vibrato no final.', syl: 'oh', tier: 'mid', note: 0, secs: 8 },
+  vib_high: { type: 'vibrato', text: 'Vibrato numa nota mais alta, leve e relaxado.', syl: 'ah', tier: 'high', top: 4, note: 0, secs: 6 },
+  dyn_messa: { type: 'dyn', text: 'Comece baixinho, cresça e volte ao baixinho.', syl: 'ah', tier: 'mid', note: 0, secs: 8 },
+  dyn_soft: { type: 'phrase', text: 'Cante a frase bem baixinho, mas afinado.', syl: 'oh_yeah', tier: 'mid', bpm: 72, notes: [[4, 0.5, 'oh'], [7, 0.5, 'oh'], [9, 1, 'yeah'], [7, 1, 'yeah'], [4, 3, 'yeah']] },
+  dyn_messa2: { type: 'dyn', text: 'Cresça e diminua em oh, dez segundos, sem desafinar.', syl: 'oh', tier: 'mid', note: 0, secs: 10 },
+  mix_siren: { type: 'siren', text: 'Sirene em ooh, passando suave pela virada da voz.', syl: 'ooh', tier: 'mid', span: 14, secs: 7 },
+  mix_nay: { type: 'phrase', text: 'Escala de cinco notas em nay, som anasalado.', syl: 'nay', tier: 'mid', bpm: 84, notes: [[0, 0.5], [2, 0.5], [4, 0.5], [5, 0.5], [7, 0.5], [5, 0.5], [4, 0.5], [2, 0.5], [0, 2]] },
+  mix_oct: { type: 'phrase', text: 'Salte a oitava em nay, sem empurrar a voz.', syl: 'nay', tier: 'mid', bpm: 76, notes: [[0, 1], [7, 1], [12, 2], [7, 1], [0, 2]] },
+  belt_hey: { type: 'phrase', text: 'Hey falado e firme, como chamando alguém.', syl: 'hey', tier: 'high', top: 5, belt: 1, bpm: 80, notes: [[7, 2], [4, 2]] },
+  belt_yeah: { type: 'phrase', text: 'Yeah com energia, boca aberta, sem apertar.', syl: 'yeah', tier: 'high', top: 4, belt: 1, bpm: 80, notes: [[4, 1], [7, 3]] },
+  belt_phrase: { type: 'phrase', text: 'Frase com força crescente. Pare se doer.', syl: 'oh_yeah', tier: 'high', top: 3, belt: 1, bpm: 80, prog: [['IV', 2], ['I', 4]], notes: [[0, 0.5, 'oh'], [4, 0.5, 'oh'], [7, 1, 'oh'], [9, 1, 'yeah'], [7, 3, 'yeah']] },
+  run3_slow: { type: 'phrase', run: 1, text: 'Três notas descendo, bem separadas, em oh.', syl: 'oh', tier: 'mid', bpm: 60, notes: [[4, 1], [2, 1], [0, 2]] },
+  run3_fast: { type: 'phrase', run: 1, text: 'As mesmas três notas, agora mais rápido.', syl: 'oh', tier: 'mid', bpm: 84, notes: [[4, 0.5], [2, 0.5], [0, 2]] },
+  run4: { type: 'phrase', run: 1, text: 'Quatro notas descendo em oh, limpas.', syl: 'oh', tier: 'mid', bpm: 72, notes: [[7, 0.5], [4, 0.5], [2, 0.5], [0, 2]] },
+  run5: { type: 'phrase', run: 1, text: 'Cinco notas da pentatônica, descendo.', syl: 'oh', tier: 'mid', bpm: 72, notes: [[9, 0.5], [7, 0.5], [4, 0.5], [2, 0.5], [0, 2]] },
+  run5_fast: { type: 'phrase', run: 1, text: 'Cinco notas rápidas, como um melisma.', syl: 'oh', tier: 'mid', bpm: 80, notes: [[9, 0.25], [7, 0.25], [4, 0.25], [2, 0.25], [0, 2]] },
+  run6: { type: 'phrase', run: 1, text: 'Seis notas, do agudo ao grave, sem pular.', syl: 'oh', tier: 'mid', bpm: 70, notes: [[12, 0.5], [9, 0.5], [7, 0.5], [4, 0.5], [2, 0.5], [0, 2]] },
+  run7: { type: 'phrase', run: 1, text: 'Sete notas com volta no topo, em yeah.', syl: 'yeah', tier: 'mid', bpm: 66, notes: [[9, 0.25], [12, 0.25], [9, 0.25], [7, 0.25], [4, 0.25], [2, 0.25], [0, 2]] },
+  run8_slow: { type: 'phrase', run: 1, text: 'Oito notas devagar. Cada uma precisa aparecer.', syl: 'oh', tier: 'mid', bpm: 60, notes: [[12, 0.5], [9, 0.5], [7, 0.5], [9, 0.5], [7, 0.5], [4, 0.5], [2, 0.5], [0, 2]] },
+  run8_fast: { type: 'phrase', run: 1, text: 'O melisma de oito notas, agora rápido.', syl: 'oh', tier: 'mid', bpm: 76, notes: [[12, 0.25], [9, 0.25], [7, 0.25], [9, 0.25], [7, 0.25], [4, 0.25], [2, 0.25], [0, 2]] },
+  /* ---- nível 4: coral e solo ---- */
+  harm_I_IV: { type: 'harmony', text: 'Cante sua voz do coral; o app canta as outras.', syl: 'ooh', tier: 'mid', bpm: 72, prog: [['I', 4], ['IV', 4], ['I', 4]], parts: { S: [[7, 4], [9, 4], [7, 4]], A: [[4, 4], [5, 4], [4, 4]], T: [[0, 4], [0, 4], [0, 4]] } },
+  harm_amen: { type: 'harmony', text: 'Amém em três vozes: cante a sua parte.', syl: 'amen', tier: 'mid', bpm: 66, prog: [['IV', 2], ['I', 4]], parts: { S: [[9, 2, 'a'], [7, 4, 'men']], A: [[5, 2, 'a'], [4, 4, 'men']], T: [[0, 2, 'a'], [0, 4, 'men']] } },
+  harm_prog: { type: 'harmony', text: 'Siga sua linha na progressão do coral.', syl: 'ooh', tier: 'mid', bpm: 76, prog: [['I', 2], ['vi', 2], ['IV', 2], ['V', 2], ['I', 4]], parts: { S: [[7, 2], [9, 2], [9, 2], [7, 2], [7, 4]], A: [[4, 2], [4, 2], [5, 2], [2, 2], [4, 4]], T: [[0, 2], [0, 2], [0, 2], [-1, 2], [0, 4]] } },
+  adlib_fill: { type: 'phrase', text: 'Encaixe o ad-lib entre os acordes: oh, yeah.', syl: 'oh_yeah', tier: 'mid', bpm: 84, prog: [['I', 2], ['IV', 2], ['I', 4]], notes: [[null, 2], [7, 0.5, 'oh'], [9, 0.5, 'oh'], [7, 0.5, 'yeah'], [4, 2.5, 'yeah']] },
+  adlib_hey: { type: 'phrase', text: 'Ad-lib de final: hey descendo, com estilo.', syl: 'hey', tier: 'mid', bpm: 80, prog: [['IV', 2], ['I', 4]], notes: [[12, 0.5], [9, 0.5], [7, 1], [4, 0.5], [0, 3.5]] },
+  adlib_free: { type: 'improv', text: 'Improvise yeahs e ohs curtos na pentatônica maior.', syl: 'yeah', tier: 'mid', bpm: 84, scale: [0, 2, 4, 7, 9], prog: [['I', 4], ['IV', 4], ['I', 4], ['IV', 4]] },
+  impro_145: { type: 'improv', text: 'Improvise sobre I, IV e V com a pentatônica maior.', syl: 'oh_yeah', tier: 'mid', bpm: 88, scale: [0, 2, 4, 7, 9], prog: [['I', 4], ['IV', 4], ['I', 4], ['V7', 4]] },
+  impro_minor: { type: 'improv', text: 'Improvise na pentatônica menor sobre o groove.', syl: 'yeah', tier: 'mid', bpm: 84, scale: [0, 3, 5, 6, 7, 10], prog: [['i7', 4], ['iv7', 4], ['i7', 4], ['iv7', 4]] },
+  impro_gospel: { type: 'improv', text: 'Improvise sobre a progressão gospel, com frases curtas.', syl: 'oh_yeah', tier: 'mid', bpm: 80, scale: [0, 2, 4, 7, 9], prog: [['I', 4], ['vi', 4], ['ii7', 4], ['V7', 4]] },
+  amazing_choir: { type: 'phrase', text: 'Cante Amazing Grace como solista, com o coro.', syl: 'grace1', src: PD, choir: 1, tier: 'mid', bpm: 76, meter: 3, prog: [[null, 1], ['I', 3], ['I', 3], ['IV', 3], ['I', 3]], notes: [[-5, 1, 'A'], [0, 2, 'ma'], [4, 0.5, 'zing'], [0, 0.5, ''], [4, 2, 'grace'], [2, 1, 'how'], [0, 2, 'sweet'], [-3, 1, 'the'], [-5, 3, 'sound']] },
+  call_choir: { type: 'phrase', text: 'O coro chama em acordes; responda como solista.', syl: 'yeah', tier: 'mid', bpm: 80, choirCall: [[[7, 4, 0], 1], [[9, 5, 0], 1], [[7, 4, 0], 2]], notes: [[7, 1], [9, 1], [7, 0.5], [4, 1.5]] },
+  impro_final: { type: 'improv', text: 'Solo final: improvise, respire e termine na tônica.', syl: 'oh_yeah', tier: 'mid', bpm: 76, scale: [0, 2, 4, 7, 9], prog: [['I', 4], ['IV', 4], ['vi', 4], ['V7', 4], ['I', 4]] }
+};
+const COURSE = [
+  { id: 'n1', t: 'Base', d: 'Respiração, apoio, sustentação, imitar frases e palmas no 2 e 4.', lessons: [
+    { id: '1-1', t: 'Respirar e soltar a voz', warm: ['w_hum'], ex: ['posture', 'belly', 'breath8', 'sus_ah5'], cool: ['c_sigh'] },
+    { id: '1-2', t: 'Apoio e sustentação', warm: ['w_brr'], ex: ['breath12', 'sus_oh6', 'sus_ee8', 'imit2'], cool: ['c_hum_down'] },
+    { id: '1-3', t: 'Imitar frases', warm: ['w_hum'], ex: ['imit1', 'imit3', 'imit4', 'breath16'], cool: ['c_hum_down'] },
+    { id: '1-4', t: 'Palmas no 2 e 4', warm: ['w_brr'], ex: ['claps4', 'claps8', 'imit1', 'amazing1'], cool: ['c_sigh'] }
+  ] },
+  { id: 'n2', t: 'Linguagem', d: 'Pentatônica maior e menor, blue notes, slides e chamada e resposta.', lessons: [
+    { id: '2-1', t: 'Pentatônica maior', warm: ['w_scale5'], ex: ['pmaj_up', 'pmaj_down', 'pmaj_lick'], cool: ['c_hum_down'] },
+    { id: '2-2', t: 'Pentatônica menor e blue notes', warm: ['w_brr'], ex: ['pmin_up', 'blue_b3', 'blue_b5', 'blue_lick'], cool: ['c_hum_down'] },
+    { id: '2-3', t: 'Slides', warm: ['w_siren'], ex: ['slide_up', 'slide_fall', 'scoop', 'imit4'], cool: ['c_brr_down'] },
+    { id: '2-4', t: 'Chamada e resposta', warm: ['w_scale5'], ex: ['call1', 'call2', 'call3', 'amazing2'], cool: ['c_sigh'] }
+  ] },
+  { id: 'n3', t: 'Expressão', d: 'Vibrato, dinâmica, voz mista, belting seguro e runs de 3 a 8 notas.', lessons: [
+    { id: '3-1', t: 'Vibrato', warm: ['w_brr'], ex: ['vib_ah', 'vib_oh', 'vib_high'], cool: ['c_hum_down'] },
+    { id: '3-2', t: 'Dinâmica', warm: ['w_hum'], ex: ['dyn_messa', 'dyn_soft', 'dyn_messa2'], cool: ['c_hum_down'] },
+    { id: '3-3', t: 'Voz mista', warm: ['w_brr'], ex: ['mix_siren', 'mix_nay', 'mix_oct'], cool: ['c_brr_down'] },
+    { id: '3-4', t: 'Belting seguro', warm: ['w_brr', 'w_siren'], ex: ['mix_nay', 'belt_hey', 'belt_yeah', 'belt_phrase'], cool: ['c_brr_down'], belt: 1 },
+    { id: '3-5', t: 'Runs: do lento ao médio', warm: ['w_scale5'], ex: ['run3_slow', 'run3_fast', 'run4', 'run5'], cool: ['c_hum_down'] },
+    { id: '3-6', t: 'Runs e melismas', warm: ['w_brr'], ex: ['run5_fast', 'run6', 'run7', 'run8_slow', 'run8_fast'], cool: ['c_hum_down'] }
+  ] },
+  { id: 'n4', t: 'Coral e solo', d: 'Harmonia em 3 vozes, ad-libs e improviso sobre progressões gospel.', lessons: [
+    { id: '4-1', t: 'Harmonia em três vozes', warm: ['w_scale5'], ex: ['harm_I_IV', 'harm_amen', 'harm_prog'], cool: ['c_hum_down'] },
+    { id: '4-2', t: 'Ad-libs', warm: ['w_brr'], ex: ['adlib_fill', 'adlib_hey', 'adlib_free'], cool: ['c_sigh'] },
+    { id: '4-3', t: 'Improviso gospel', warm: ['w_siren'], ex: ['impro_145', 'impro_minor', 'impro_gospel'], cool: ['c_hum_down'] },
+    { id: '4-4', t: 'Solista com coro', warm: ['w_brr', 'w_siren'], ex: ['amazing_choir', 'call_choir', 'impro_final'], cool: ['c_brr_down'] }
+  ] }
+];
+/* =========================================================
+   MOTOR DOS EXERCÍCIOS
+   ========================================================= */
+Object.keys(EX).forEach(k => EX[k].id = k);
+const LESSONS = []; COURSE.forEach((lv, li) => lv.lessons.forEach((l, i) => { l.level = li; l.n = i; l.idx = LESSONS.length; LESSONS.push(l); }));
+const findLesson = id => LESSONS.find(l => l.id === id);
+const isDone = l => !!S.done[l.id];
+const unlocked = l => l.idx === 0 || isDone(LESSONS[l.idx - 1]);
+const nextLesson = () => LESSONS.find(l => !isDone(l)) || null;
+const SESSION = { tempo: {}, nomic: false, part: null, auto: false };
+const PARTS = { S: 'Soprano', A: 'Contralto', T: 'Tenor' };
+const defaultPart = () => { const c = (S.prefs.lo + S.prefs.hi) / 2; return c >= 65 ? 'S' : c >= 58 ? 'A' : 'T'; };
+const sylOf = ex => SYL[ex.syl] || null;
+const defSyl = ex => { const s = sylOf(ex); return s && s[0].length <= 8 ? s[0] : ''; };
+const SCORED = ['phrase', 'harmony', 'sustain', 'vibrato', 'dyn', 'siren', 'breath', 'claps', 'improv'];
+const hasBeat = ex => ['phrase', 'harmony', 'claps', 'improv'].includes(ex.type);
+const exBpm = ex => Math.round((ex.bpm || 80) * S.prefs.speed * (SESSION.tempo[ex.id] || 1));
+
+/* semitons que você canta no exercício */
+function exOffsets(ex, part) {
+  switch (ex.type) {
+    case 'phrase': return ex.notes.map(n => n[0]).filter(x => x != null);
+    case 'harmony': return ex.parts[part].map(n => n[0]);
+    case 'sustain': case 'vibrato': case 'dyn': return [ex.note];
+    case 'siren': return [0, ex.span];
+    case 'improv': return [0, 9];
+    default: return [];
+  }
+}
+/* escolhe a tônica para caber na sua extensão */
+function fitRoot(ex, part) {
+  const o = exOffsets(ex, part); if (!o.length) return Math.round((S.prefs.lo + S.prefs.hi) / 2);
+  const mn = Math.min(...o), mx = Math.max(...o), span = mx - mn;
+  const ulo = S.prefs.lo + 2, uhi = S.prefs.hi - 2, free = uhi - ulo - span;
+  let base;
+  if (ex.tier === 'high') base = S.prefs.hi - (ex.top || 3) - mx;
+  else if (free <= 0) base = Math.round((ulo + uhi) / 2 - (mn + mx) / 2);
+  else base = ulo + Math.round(free * (ex.tier === 'low' ? 0.15 : 0.42)) - mn;
+  base = Math.max(base, S.prefs.lo + 1 - mn);
+  base = Math.min(base, S.prefs.hi - 1 - mx);
+  return Math.round(base);
+}
+/* acorde do acompanhamento em volta do Dó central, baixo uma oitava abaixo */
+function voiceChord(name, root) {
+  const pc = ((root % 12) + 12) % 12, offs = CH[name];
+  let ms = offs.map(o => 48 + pc + o);
+  while (mean(ms) < 56) ms = ms.map(m => m + 12);
+  while (mean(ms) > 66) ms = ms.map(m => m - 12);
+  let bass = 36 + pc + offs[0]; while (bass > 47) bass -= 12;
+  return { ms, bass };
+}
+function buildTL(ex, part) {
+  const root = fitRoot(ex, part), bpm = exBpm(ex), spb = 60 / bpm, meter = ex.meter || 4, T = ex.type;
+  const tl = { ex, part, root, bpm, spb, meter, mode: 'pitch', targets: [], call: [], others: [], chords: [], accClaps: [], clicks: [], lines: [], dur: 0, scoreFrom: 0, beatBased: hasBeat(ex) };
+  if (T === 'phrase' || T === 'harmony') {
+    let b = 0;
+    (ex.call || []).forEach(([o, d, s]) => { tl.call.push({ m: root + o, t: b * spb, d: d * spb, syl: s }); b += d; });
+    (ex.choirCall || []).forEach(([ch, d]) => { tl.call.push({ ms: ch.map(o => root + o), t: b * spb, d: d * spb }); b += d; });
+    tl.scoreFrom = b * spb;
+    const seq = T === 'harmony' ? ex.parts[part] : ex.notes; let prev = null;
+    seq.forEach(([o, d, s, gl]) => {
+      if (o != null) {
+        const m = root + o, len = d * spb;
+        tl.targets.push({ m, t0: b * spb, t1: b * spb + len, syl: s != null ? s : defSyl(ex), from: gl && prev != null ? prev : null, glide: gl && prev != null ? Math.min(0.4, len * 0.45) : 0 });
+        prev = m;
+      } else prev = null;
+      b += d;
+    });
+    if (T === 'harmony') Object.keys(ex.parts).filter(p => p !== part).forEach(p => { let bb = 0; ex.parts[p].forEach(([o, d]) => { tl.others.push({ m: root + o, t: bb * spb, d: d * spb }); bb += d; }); });
+    tl.dur = b * spb;
+  } else if (T === 'sustain' || T === 'vibrato') {
+    tl.targets.push({ m: root + ex.note, t0: 0.25, t1: ex.secs, syl: defSyl(ex) }); tl.dur = ex.secs;
+  } else if (T === 'dyn') {
+    tl.mode = 'level'; tl.pitch = root + ex.note; tl.targets.push({ path: [[0, -44], [ex.secs / 2, -14], [ex.secs, -44]] }); tl.dur = ex.secs;
+  } else if (T === 'siren') {
+    const a = root, z = root + ex.span, s = ex.secs;
+    tl.targets.push({ path: ex.down ? [[0, z], [s, a]] : [[0, a], [s / 2, z], [s, a]] }); tl.dur = s;
+  } else if (T === 'breath') {
+    tl.mode = 'level'; tl.targets.push({ m: -30, t0: 0, t1: ex.secs }); tl.dur = ex.secs;
+  } else if (T === 'claps') {
+    tl.mode = 'level';
+    for (let i = 0; i < ex.bars * 4; i++) { const t = i * spb; if (i % 4 === 1 || i % 4 === 3) tl.targets.push({ m: -18, t0: t - 0.06, t1: t + 0.06, beat: t }); else tl.clicks.push({ t, acc: i % 4 === 0 }); }
+    tl.dur = ex.bars * 4 * spb;
+  } else if (T === 'improv') {
+    for (let m = root - 5; m <= root + 14; m++) if (ex.scale.includes(((m - root) % 12 + 12) % 12)) tl.lines.push(m);
+  }
+  if (ex.prog) {
+    let b = 0;
+    ex.prog.forEach(([c, d]) => { if (c) tl.chords.push({ ...voiceChord(c, root), t: b * spb, d: d * spb }); b += d; });
+    if (meter === 4) for (let i = 0; i < b; i++) if (i % 4 === 1 || i % 4 === 3) tl.accClaps.push(i * spb);
+    tl.dur = Math.max(tl.dur, b * spb);
+  }
+  if (tl.mode === 'pitch') {
+    const ms = [...tl.targets.flatMap(t => t.path ? t.path.map(p => p[1]) : [t.m]), ...tl.lines, ...tl.call.flatMap(c => c.ms || [c.m])];
+    const lo = ms.length ? Math.min(...ms) : root - 6, hi = ms.length ? Math.max(...ms) : root + 6;
+    const pad = Math.max(3, (13 - (hi - lo)) / 2);
+    tl.lo = Math.floor(lo - pad); tl.hi = Math.ceil(hi + pad);
+  }
+  tl.beats = []; if (tl.beatBased) for (let t = 0; t < tl.dur - 1e-6; t += spb) tl.beats.push(t);
+  return tl;
+}
+/* parte do exercício que toca na fase "ouvir" (exercícios longos tocam só um trecho) */
+function listenTL(tl) {
+  const ex = tl.ex, T = ex.type;
+  if (T === 'sustain' || T === 'vibrato') return { ...tl, dur: Math.min(tl.dur, 3.2), targets: tl.targets.map(t => ({ ...t, t1: Math.min(t.t1, 3.2) })) };
+  if (T === 'dyn') return { ...tl, dur: Math.min(tl.dur, 5) };
+  if (T === 'claps') return { ...tl, dur: 8 * tl.spb, targets: tl.targets.filter(t => t.t0 < 8 * tl.spb), clicks: tl.clicks.filter(c => c.t < 8 * tl.spb) };
+  if (T === 'breath') return { ...tl, dur: 2.5 };
+  if (T === 'improv') {
+    const s = ex.scale, r = tl.root, lick = [[s[3], 0.5], [s[4], 0.5], [s[3], 0.5], [s[2], 0.5], [s[0], 2]], out = []; let b = 1;
+    lick.forEach(([o, d]) => { out.push({ m: r + o, t0: b * tl.spb, t1: (b + d) * tl.spb, syl: '' }); b += d; });
+    return { ...tl, dur: 8 * tl.spb, targets: out, chords: tl.chords.filter(c => c.t < 8 * tl.spb), accClaps: tl.accClaps.filter(t => t < 8 * tl.spb) };
+  }
+  return tl;
+}
+function hiss(t, dur, dest) {
+  const c = A.ctx, src = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = A.noise; src.loop = true; hp.type = 'highpass'; hp.frequency.value = 3500;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.15); g.gain.setValueAtTime(0.12, t + dur - 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(hp); hp.connect(g); g.connect(dest); src.start(t); src.stop(t + dur + 0.05);
+}
+function playTarget(tg, t0, bus, vel, ex) {
+  if (tg.path) {
+    for (let i = 1; i < tg.path.length; i++) { const [ta, ma] = tg.path[i - 1], [tb, mb] = tg.path[i]; A.guide(mb, t0 + ta, tb - ta, { dest: bus, vel, from: ma, glide: tb - ta, vib: 0.002 }); }
+    return;
+  }
+  A.guide(tg.m, t0 + tg.t0, Math.max(0.08, (tg.t1 - tg.t0) * 0.94), { dest: bus, vel, from: tg.from, glide: tg.glide, vib: ex.type === 'vibrato' ? 0.028 : ex.run ? 0.001 : 0.006 });
+}
+/* agenda o som de uma fase. sing=true: enquanto você canta */
+function schedule(tl, t0, bus, sing) {
+  const ex = tl.ex, phones = S.prefs.phones, full = !sing || phones || SESSION.nomic;
+  tl.call.forEach(n => n.ms ? n.ms.forEach(m => A.guide(m, t0 + n.t, n.d * 0.95, { dest: bus, vel: 0.3 })) : A.guide(n.m, t0 + n.t, n.d * 0.92, { dest: bus, vel: 0.5 }));
+  if (ex.type === 'breath') { if (!sing) hiss(t0, tl.dur, bus); return; }
+  if (ex.type === 'dyn') {
+    if (!sing) { const g = A.ctx.createGain(); g.connect(bus); g.gain.setValueAtTime(0.15, t0); g.gain.linearRampToValueAtTime(1, t0 + tl.dur / 2); g.gain.linearRampToValueAtTime(0.15, t0 + tl.dur); A.guide(tl.pitch, t0, tl.dur, { dest: g, vel: 0.7 }); }
+    return;
+  }
+  if (!sing) tl.targets.forEach(tg => { if (ex.type !== 'claps') playTarget(tg, t0, bus, 0.55, ex); });
+  else if ((phones || SESSION.nomic) && S.prefs.guide && ex.type !== 'claps' && ex.type !== 'improv') tl.targets.forEach(tg => playTarget(tg, t0, bus, 0.2, ex));
+  if (ex.type === 'claps') {
+    tl.clicks.forEach(c => A.click(t0 + c.t, c.acc, { dest: bus }));
+    if (!sing) tl.targets.forEach(tg => A.clap(t0 + tg.beat, { dest: bus }));
+    return;
+  }
+  if (full) {
+    tl.chords.forEach(ch => (S.prefs.accomp === 'piano' ? A.piano : A.organ).call(A, [ch.bass, ...ch.ms], t0 + ch.t, ch.d * 0.98, { dest: bus, vel: 0.55 }));
+    tl.accClaps.forEach(t => A.clap(t0 + t, { dest: bus, vel: 0.35 }));
+    tl.others.forEach(n => A.guide(n.m, t0 + n.t, n.d * 0.95, { dest: bus, vel: 0.3 }));
+  } else if (tl.beatBased) tl.beats.forEach((t, i) => A.click(t0 + t, i % tl.meter === 0, { dest: bus }));
+}
+
+/* ---------- pontuação (funções puras, testáveis) ---------- */
+const fold = d => ((d + 6) % 12 + 12) % 12 - 6;
+function cred(m, tgt) { if (m == null) return 0; const a = Math.abs(fold(m - tgt)); return a <= 0.5 ? 1 : a <= 1 ? 1 - (a - 0.5) : a <= 2 ? 0.5 - (a - 1) * 0.5 : 0; }
+function scorePitch(tl, frames) {
+  const run = !!tl.ex.run; let best = { s: 0, d: 0, per: [], bias: 0, cover: 0 };
+  for (let d = 0; d <= 0.351; d += 0.05) {
+    let tot = 0, ws = 0, bias = [], voiced = 0, n = 0; const per = [];
+    for (const tg of tl.targets) {
+      const len = tg.t1 - tg.t0;
+      let a = tg.t0 + Math.min(0.08, len * 0.2) + (tg.from != null ? len * 0.35 : 0), b = tg.t1 - Math.min(0.05, len * 0.1);
+      if (run) { a = tg.t0 - 0.06; b = tg.t1 + 0.06; }
+      const fs = frames.filter(f => f.t - d >= a && f.t - d <= b);
+      let s = 0;
+      if (fs.length) {
+        const cs = fs.map(f => cred(f.m, tg.m));
+        if (run) { cs.sort((x, y) => y - x); s = mean(cs.slice(0, Math.max(1, Math.ceil(cs.length * 0.5)))); }
+        else s = Math.min(1, cs.reduce((x, y) => x + y, 0) / Math.max(1, fs.length * 0.85));
+        fs.forEach(f => { n++; if (f.m != null) { voiced++; const df = fold(f.m - tg.m); if (Math.abs(df) < 3.5) bias.push(df); } });
+      }
+      per.push(s); const w = run ? 1 : Math.max(0.2, len); tot += s * w; ws += w;
+    }
+    const sc = ws ? tot / ws : 0;
+    if (sc > best.s || d === 0) if (d === 0 || sc > best.s) best = { s: sc, d, per, bias: bias.length ? median(bias) : 0, cover: n ? voiced / n : 0 };
+  }
+  return best;
+}
+function scoreSiren(tl, frames) {
+  const p = tl.targets[0].path, ms = p.map(x => x[1]), lo = Math.min(...ms), hi = Math.max(...ms), v = frames.filter(f => f.m != null).map(f => f.m);
+  let hit = 0, bins = 0;
+  for (let m = lo; m <= hi; m++) { bins++; if (v.some(x => Math.abs(x - m) <= 0.6)) hit++; }
+  return { s: clamp(hit / (bins * 0.75), 0, 1), hit, bins };
+}
+function scoreVibrato(tl, frames) {
+  const tg = tl.targets[0], fs = frames.filter(f => f.t >= Math.min(1.5, tl.dur * 0.3) && f.m != null);
+  if (fs.length < 30) return { s: 0, rate: 0, ext: 0, pitch: 0 };
+  const ms = fs.map(f => f.m), pitch = mean(ms.map(m => cred(m, tg.m)));
+  const W = 8, res = [];
+  for (let i = 0; i < ms.length; i++) { const a = Math.max(0, i - W), b = Math.min(ms.length, i + W + 1); res.push(ms[i] - mean(ms.slice(a, b))); }
+  let zc = 0; for (let i = 1; i < res.length; i++) if ((res[i - 1] < 0) !== (res[i] < 0)) zc++;
+  const span = fs[fs.length - 1].t - fs[0].t || 1, rate = zc / 2 / span;
+  const sd = Math.sqrt(mean(res.map(r => r * r))), ext = 2 * Math.SQRT2 * sd;
+  const rOk = rate >= 4 && rate <= 7.5 ? 1 : rate >= 3 && rate <= 9 ? 0.5 : 0;
+  const eOk = ext >= 0.2 && ext <= 1.3 ? 1 : ext >= 0.1 && ext <= 2 ? 0.5 : 0;
+  return { s: clamp(0.4 * pitch + 0.6 * (rOk * 0.5 + eOk * 0.5) * (eOk > 0 ? 1 : 0), 0, 1), rate, ext, pitch };
+}
+const dB = r => 20 * Math.log10(Math.max(r, 1e-5));
+function scoreDyn(tl, frames, gate) {
+  const v = frames.filter(f => f.t >= 0 && f.t <= tl.dur && f.rms > gate);
+  const all = frames.filter(f => f.t >= 0 && f.t <= tl.dur).length || 1;
+  if (v.length < 20) return { s: 0, rise: 0, fall: 0 };
+  const third = tl.dur / 3, part = k => mean(v.filter(f => f.t >= k * third && f.t < (k + 1) * third).map(f => dB(f.rms)));
+  const a = part(0), b = part(1), c = part(2), rise = b - a, fall = b - c;
+  const dyn = clamp(Math.min(rise, fall) / 6, 0, 1), pitch = mean(v.map(f => f.m == null ? 0 : cred(f.m, tl.pitch)));
+  return { s: clamp((0.55 * dyn + 0.45 * pitch) * Math.min(1, (v.length / all) / 0.7), 0, 1), rise, fall };
+}
+function scoreBreath(tl, frames, gate) {
+  const fs = frames.filter(f => f.t >= 0 && f.t <= tl.dur + 0.5);
+  let best = [], cur = [], lastOn = -9;
+  for (const f of fs) {
+    if (f.rms > gate) { if (f.t - lastOn > 0.2) cur = []; cur.push(f); lastOn = f.t; if (cur.length && cur[cur.length - 1].t - cur[0].t > (best.length ? best[best.length - 1].t - best[0].t : -1)) best = cur.slice(); }
+  }
+  const dur = best.length ? best[best.length - 1].t - best[0].t : 0;
+  const ds = best.map(f => dB(f.rms)), sd = ds.length ? Math.sqrt(mean(ds.map(x => (x - mean(ds)) ** 2))) : 9;
+  const durS = clamp(dur / (tl.ex.secs * 0.9), 0, 1), steady = clamp(1 - (sd - 3) / 6, 0, 1);
+  return { s: clamp(0.75 * durS + 0.25 * steady * (durS > 0.3 ? 1 : 0), 0, 1), dur, sd };
+}
+function onsets(frames, thr) {
+  const out = []; let prev = 0, last = -9;
+  for (const f of frames) { if (f.rms > thr && prev <= thr * 0.7 && f.t - last > 0.12) { out.push(f.t); last = f.t; } prev = f.rms; }
+  return out;
+}
+function scoreClaps(ons, beats, clicks) {
+  let best = { s: 0, hits: 0, extra: 0, d: 0 };
+  for (let d = 0; d <= 0.251; d += 0.025) {
+    let hits = 0; const used = new Set();
+    beats.forEach(b => { let bi = -1, bd = 9; ons.forEach((o, i) => { const x = Math.abs(o - d - b); if (!used.has(i) && x < bd) { bd = x; bi = i; } }); if (bd <= 0.09) { hits += 1; used.add(bi); } else if (bd <= 0.16) { hits += 0.5; used.add(bi); } });
+    let extra = 0; ons.forEach((o, i) => { if (used.has(i)) return; if (clicks.some(c => Math.abs(o - d - c) <= 0.12)) return; extra++; });
+    const s = clamp(hits / beats.length - extra * 0.08, 0, 1);
+    if (s > best.s) best = { s, hits, extra, d };
+  }
+  return best;
+}
+function scoreImprov(tl, frames) {
+  const fs = frames.filter(f => f.t >= 0 && f.t <= tl.dur), v = fs.filter(f => f.m != null);
+  if (v.length < 10) return { s: 0, inScale: 0, cover: 0 };
+  const sc = tl.ex.scale, inScale = v.filter(f => sc.includes(((Math.round(f.m - tl.root) % 12) + 12) % 12)).length / v.length;
+  const cover = v.length / (fs.length || 1), covS = cover < 0.15 ? cover / 0.15 : cover > 0.95 ? 0.7 : 1;
+  return { s: clamp(0.75 * inScale + 0.25 * covS, 0, 1), inScale, cover };
+}
+function evaluate(tl, frames) {
+  const T = tl.ex.type, g = Mic.gate();
+  if (T === 'phrase' || T === 'harmony' || T === 'sustain') return scorePitch(tl, frames);
+  if (T === 'vibrato') return scoreVibrato(tl, frames);
+  if (T === 'siren') return scoreSiren(tl, frames);
+  if (T === 'dyn') return scoreDyn(tl, frames, g);
+  if (T === 'breath') return scoreBreath(tl, frames, g);
+  if (T === 'claps') return scoreClaps(onsets(frames, Math.max(g * 4, 0.03)), tl.targets.map(t => t.beat), tl.clicks.map(c => c.t));
+  if (T === 'improv') return scoreImprov(tl, frames);
+  return { s: 0 };
+}
+function feedback(tl, r) {
+  const T = tl.ex.type, pct = Math.round(r.s * 100), good = pct >= 70;
+  const head = pct >= 90 ? 'Muito bom.' : good ? 'Passou.' : pct >= 45 ? 'Quase lá.' : 'Vamos de novo.';
+  let tip = '';
+  if (T === 'phrase' || T === 'harmony' || T === 'sustain') {
+    if (r.cover < 0.4) tip = 'Quase não ouvimos sua voz: cante mais forte ou chegue perto do microfone.';
+    else if (r.bias > 0.3) tip = `Você ficou ${r.bias > 1 ? '' : 'um pouco '}acima (mais agudo) das notas.`;
+    else if (r.bias < -0.3) tip = `Você ficou ${r.bias < -1 ? '' : 'um pouco '}abaixo (mais grave) das notas.`;
+    else if (tl.ex.run && !good) tip = 'Cada nota precisa aparecer. Diminua o andamento (−) e tente de novo.';
+    else if (!good) { const w = r.per.indexOf(Math.min(...r.per)); tip = `A nota ${w + 1} (${nName(tl.targets[w].m)}) foi a mais difícil.`; }
+    else tip = 'Afinação no alvo.';
+  } else if (T === 'vibrato') tip = r.ext < 0.1 ? 'A nota ficou reta. Solte a voz e deixe ela ondular.' : `Vibrato: ${r.rate.toFixed(1).replace('.', ',')} ondas por segundo, ${Math.round(r.ext * 100)} cents.` + (r.rate > 7.5 ? ' Rápido demais: relaxe.' : r.rate < 4 && r.rate > 0 ? ' Lento: deixe mais leve.' : '');
+  else if (T === 'siren') tip = `Você passou por ${r.hit} de ${r.bins} notas do caminho.`;
+  else if (T === 'dyn') tip = r.rise < 3 ? 'Faltou crescer no meio da nota.' : r.fall < 3 ? 'Faltou voltar ao baixinho no final.' : 'Boa curva de volume.';
+  else if (T === 'breath') tip = `Ar contínuo por ${r.dur.toFixed(1).replace('.', ',')} s` + (r.sd > 6 ? ', mas oscilando. Solte o ar por igual.' : '.');
+  else if (T === 'claps') tip = `${Math.round(r.hits)} de ${tl.targets.length} palmas no tempo` + (r.extra ? `, ${r.extra} fora do 2 e 4.` : '.');
+  else if (T === 'improv') tip = r.cover < 0.15 ? 'Cante mais: frases curtas, com pausas.' : `${Math.round(r.inScale * 100)}% das notas dentro da escala.`;
+  return { pct, good, head, tip };
+}
+
+/* ---------- componente: um exercício ---------- */
+let CUR = null; // controlador ativo (para limpar ao trocar de tela)
+function sylHtml(ex) {
+  const s = sylOf(ex); if (!s) return '';
+  return `<div class="syl"><span class="chip">${esc(s[0])} <i>${esc(s[1])}</i></span></div>`;
+}
+function mountExercise(box, ex, o = {}) {
+  const st = { phase: 'ready', tries: 0, frames: [], timer: null, tl: null, part: ex.type === 'harmony' ? (SESSION.part || defaultPart()) : null, result: null };
+  const kindLbl = o.label || '';
+  const scored = SCORED.includes(ex.type);
+  if (ex.type === 'confirm') {
+    box.innerHTML = `${o.header || ''}<p class="eyebrow">${esc(kindLbl)}</p><p class="instr">${esc(ex.text)}</p>
+      <p class="muted small">O microfone não mede isso. Faça com calma e confirme.</p>
+      <div class="controls"><button class="btn primary lg" data-a="fiz">${icon('check', '')}Fiz</button></div>`;
+    $('[data-a=fiz]', box).onclick = () => o.onResult && o.onResult(null, true);
+    const ctl = { destroy() { } }; CUR = ctl; return ctl;
+  }
+  box.innerHTML = `${o.header || ''}
+    <div class="ex-head"><p class="eyebrow">${esc(kindLbl)}</p>${!S.prefs.phones ? `<span class="chip" title="Sem fone, o app só marca o tempo enquanto você canta">${icon('head', '')} sem fone</span>` : ''}</div>
+    <p class="instr">${esc(ex.text)}</p>
+    ${sylHtml(ex)}
+    ${ex.src ? `<p class="small muted">${esc(ex.src)}</p>` : ''}
+    ${ex.belt ? `<p class="health strong">${icon('alert', '')}<span>Só depois do aquecimento. Pare se doer ou a voz falhar.</span></p>` : ''}
+    ${ex.type === 'harmony' ? `<div class="seg" role="group" aria-label="Sua voz no coral" style="margin-bottom:12px">${Object.keys(PARTS).map(p => `<button data-part="${p}" aria-pressed="${p === st.part}">${PARTS[p]}</button>`).join('')}</div>` : ''}
+    <div class="stage"><canvas aria-label="Gráfico: nota alvo e nota cantada" role="img"></canvas><span class="phase" data-r="phase">Pronto</span><span class="live" data-r="live"></span></div>
+    <div class="beat" data-r="beat" aria-hidden="true"></div>
+    <div class="result" data-r="result" hidden><div class="score num" data-r="score"></div><div><b data-r="head"></b><div class="muted small" data-r="tip"></div></div></div>
+    <div class="fb" data-r="fb"></div>
+    <div class="controls" data-r="ctl"></div>
+    <div class="row" style="margin-top:12px" data-r="extra"></div>`;
+  const R = n => $(`[data-r=${n}]`, box), graph = new Graph($('canvas', box));
+  const setPhase = t => R('phase').textContent = t;
+  function prep() {
+    st.tl = buildTL(ex, st.part);
+    const tl = st.tl;
+    graph.set({ tMax: tl.dur + 0.3, lo: tl.lo, hi: tl.hi, targets: tl.targets, mode: tl.mode, beats: tl.beats, lines: tl.lines, tStart: 0 });
+    R('beat').innerHTML = tl.beatBased ? Array.from({ length: tl.meter }, () => '<i></i>').join('') : '';
+    const ex2 = R('extra');
+    ex2.innerHTML = ex.bpm ? `<div class="tempo" aria-label="Andamento"><button data-a="slower" aria-label="Mais devagar">−</button><span><b class="num">${tl.bpm}</b> BPM</span><button data-a="faster" aria-label="Mais rápido">+</button></div><span class="small muted">Tom: ${nName(tl.root)}</span>` : `<span class="small muted">Nota: ${tl.targets[0] && tl.targets[0].m != null ? nName(tl.targets[0].m) : nName(tl.root)}</span>`;
+    $$('[data-a=slower],[data-a=faster]', ex2).forEach(b => b.onclick = () => { if (st.phase !== 'ready' && st.phase !== 'result') return; const k = SESSION.tempo[ex.id] || 1; SESSION.tempo[ex.id] = clamp(k * (b.dataset.a === 'faster' ? 1.1 : 1 / 1.1), 0.6, 1.5); prep(); });
+  }
+  $$('[data-part]', box).forEach(b => b.onclick = () => { if (st.phase !== 'ready' && st.phase !== 'result') return; st.part = SESSION.part = b.dataset.part; $$('[data-part]', box).forEach(x => x.setAttribute('aria-pressed', x === b)); prep(); controls(); });
+  function beatFlash(t0, n, spb, meter) {
+    const dots = $$('i', R('beat'));
+    for (let i = 0; i < n; i++) Play.later(() => { dots.forEach(d => d.classList.remove('on')); const d = dots[i % meter]; if (d) d.classList.add('on'); }, t0 - A.now() + i * spb);
+    Play.later(() => dots.forEach(d => d.classList.remove('on')), t0 - A.now() + n * spb);
+  }
+  function controls() {
+    const c = R('ctl'), p = st.phase;
+    const B = (a, label, ic, cls = '') => `<button class="btn ${cls}" data-a="${a}">${ic ? icon(ic, '') : ''}${label}</button>`;
+    let h = '';
+    if (p === 'ready') h = B('go', 'Ouvir e cantar', 'play', 'primary lg') + B('sing', 'Só cantar', 'mic', 'lg');
+    else if (p === 'listen' || p === 'count' || p === 'sing') h = B('stop', 'Parar', 'stop', 'lg');
+    else if (p === 'micerr') h = B('sing', 'Tentar de novo', 'mic', 'primary lg') + B('nomic', 'Seguir sem microfone', '', 'lg');
+    else if (p === 'self') h = B('self85', 'Acertei', 'check', 'primary lg') + B('self60', 'Quase', '', 'lg') + B('self30', 'Não deu', '', 'lg');
+    else if (p === 'result') {
+      const ok = st.result.good || !o.require;
+      if (ok && o.onNext) h += B('next', o.nextLabel || 'Próximo', 'next', 'primary lg');
+      h += B('go', ok && o.onNext ? 'Repetir' : 'Tentar de novo', 'replay', ok && o.onNext ? 'lg' : 'primary lg');
+      if (Rec.url) h += B('hear', 'Ouvir minha voz', 'ear', 'lg');
+      if (!ok && o.onNext && st.tries >= 3) h += B('next', 'Seguir mesmo assim', '', 'ghost lg');
+    }
+    c.innerHTML = h;
+    $$('button', c).forEach(b => b.onclick = () => act(b.dataset.a));
+  }
+  async function act(a) {
+    if (a === 'go') run(true);
+    else if (a === 'sing') run(false);
+    else if (a === 'stop') { halt(); st.phase = 'ready'; setPhase('Pronto'); controls(); }
+    else if (a === 'nomic') { SESSION.nomic = true; run(false); }
+    else if (a === 'hear' && Rec.url) { const au = new Audio(Rec.url); au.play().catch(() => { }); }
+    else if (a === 'next') o.onNext && o.onNext(st.result ? st.result.pct : null);
+    else if (a.startsWith('self')) finish({ s: Number(a.slice(4)) / 100, self: true });
+  }
+  function halt() { Play.stop(); clearInterval(st.timer); st.timer = null; graph.head = null; graph.draw(); }
+  async function run(withListen) {
+    if (!A.init()) { R('fb').className = 'fb bad'; R('fb').innerHTML = icon('alert', '') + 'Este navegador não toca áudio.'; return; }
+    halt(); prep(); R('result').hidden = true; R('fb').innerHTML = ''; R('fb').className = 'fb'; Rec.clear();
+    const tl = st.tl;
+    if (withListen) {
+      st.phase = 'listen'; controls(); setPhase('Ouça'); R('live').textContent = '';
+      const lt = listenTL(tl), bus = Play.open(), t0 = A.now() + 0.25;
+      schedule(lt, t0, bus, false);
+      if (lt.beatBased) beatFlash(t0, Math.round(lt.dur / tl.spb), tl.spb, tl.meter);
+      graph.frames = [];
+      await new Promise(res => {
+        st.timer = setInterval(() => { graph.head = A.now() - t0; graph.draw(); if (A.now() - t0 > lt.dur + 0.35) { clearInterval(st.timer); st.timer = null; res(); } }, 30);
+        st.cancel = res;
+      });
+      if (st.phase !== 'listen') return;
+    }
+    // microfone
+    if (!SESSION.nomic && !Mic.on) {
+      setPhase('Microfone…');
+      const ok = await Mic.start();
+      if (!ok) {
+        st.phase = 'micerr'; setPhase('Sem microfone'); R('fb').className = 'fb bad'; R('fb').innerHTML = icon('alert', '') + `<span>${esc(MIC_MSG[Mic.status] || MIC_MSG.error)}</span>`; controls(); return;
+      }
+    }
+    if (st.phase === 'ready' && withListen) return; // parou durante a escuta
+    // contagem
+    st.phase = 'count'; controls();
+    const bus = Play.open(), cnt = tl.beatBased ? tl.meter : 3, cspb = tl.beatBased ? tl.spb : 0.7, tc = A.now() + 0.15, T0 = tc + cnt * cspb;
+    st.T0 = T0;
+    for (let i = 0; i < cnt; i++) {
+      A.click(tc + i * cspb, i === 0, { dest: bus });
+      Play.later(() => setPhase(tl.beatBased ? `Prepare-se · ${i + 1}` : `Prepare-se · ${cnt - i}`), tc - A.now() + i * cspb);
+    }
+    if (tl.beatBased) { beatFlash(tc, cnt, cspb, tl.meter); beatFlash(T0, Math.round(tl.dur / tl.spb), tl.spb, tl.meter); }
+    schedule(tl, T0, bus, true);
+    const label = { claps: 'Bata palmas', breath: 'Solte o ar', improv: 'Improvise' }[ex.type] || 'Cante';
+    Play.later(() => { if (st.phase === 'count') { st.phase = 'sing'; setPhase(label); if (!SESSION.nomic) Rec.start(); } }, T0 - A.now());
+    st.frames = []; graph.frames = st.frames; graph.marks = null;
+    st.timer = setInterval(() => {
+      const t = A.now() - T0;
+      if (!SESSION.nomic && Mic.on && t > -0.3) {
+        const r = Mic.read(); st.frames.push({ t, m: r.m, rms: r.rms });
+        R('live').textContent = tl.mode === 'level' ? (r.rms > Mic.gate() ? '●' : '') : r.m != null ? nName(r.m) : '';
+      }
+      graph.head = Math.max(0, t); graph.draw();
+      if (t > tl.dur + 0.45) { clearInterval(st.timer); st.timer = null; endSing(); }
+    }, 25);
+  }
+  async function endSing() {
+    Play.stop();
+    if (SESSION.nomic) { st.phase = 'self'; setPhase('Como foi?'); R('fb').className = 'fb'; R('fb').innerHTML = icon('info', '') + '<span>Sem microfone: avalie você mesmo.</span>'; controls(); return; }
+    await Rec.stop();
+    finish(evaluate(st.tl, st.frames));
+  }
+  function finish(r) {
+    st.tries++;
+    const f = r.self ? { pct: Math.round(r.s * 100), good: r.s >= 0.7, head: r.s >= 0.7 ? 'Boa.' : 'Repita mais uma vez.', tip: 'Autoavaliação (sem microfone).' } : feedback(st.tl, r);
+    st.result = f; st.phase = 'result';
+    if (!r.self && r.per) { graph.marks = r.per; graph.draw(); }
+    graph.head = null; graph.draw();
+    setPhase('Retorno'); R('live').textContent = '';
+    R('result').hidden = false; R('score').innerHTML = `${f.pct}<small>%</small>`; R('head').textContent = f.head; R('tip').textContent = f.tip;
+    R('fb').innerHTML = '';
+    const key = o.scoreKey || ex.id, rec = S.scores[key] || (S.scores[key] = { best: 0, last: 0, n: 0 });
+    rec.last = f.pct; rec.best = Math.max(rec.best, f.pct); rec.n++; save();
+    logAct('ex');
+    if (o.onResult) o.onResult(f.pct, false);
+    controls();
+  }
+  prep(); controls();
+  window.addEventListener('resize', onR);
+  function onR() { graph.draw(); }
+  const ctl = {
+    start(listen = true) { run(listen); },
+    destroy() { halt(); if (st.cancel) st.cancel(); window.removeEventListener('resize', onR); },
+    get state() { return st; }
+  };
+  CUR = ctl;
+  requestAnimationFrame(() => graph.draw());
+  return ctl;
+}
+
+/* =========================================================
+   TELAS
+   ========================================================= */
+const VIEWS = {};
+const main = () => $('#view');
+const lessonMin = l => {
+  const ids = [...l.warm, ...l.ex, ...l.cool];
+  const secs = ids.reduce((s, id) => { const e = EX[id]; if (e.type === 'confirm') return s + 25; const tl = buildTL(e, defaultPart()); return s + (listenTL(tl).dur + tl.dur + 4) * 2.2 + 15; }, 0);
+  return clamp(Math.round(secs / 60), 5, 10);
+};
+const levelPct = lv => Math.round(lv.lessons.filter(isDone).length / lv.lessons.length * 100);
+
+VIEWS.hoje = () => {
+  const l = nextLesson(), n = streak(), today = S.history[dayKey()] || { l: 0, e: 0, m: 0 };
+  const total = LESSONS.length, done = LESSONS.filter(isDone).length;
+  let lessonHtml;
+  if (l) {
+    const lv = COURSE[l.level];
+    lessonHtml = `<section class="panel">
+      <p class="eyebrow">Nível ${l.level + 1} · ${esc(lv.t)} · Aula ${l.n + 1}</p>
+      <h2 style="margin:4px 0 8px;font-family:var(--f-display);font-size:var(--fs-xl)">${esc(l.t)}</h2>
+      <p class="meta"><span>${icon('mic')}${l.ex.length} exercícios</span><span>${icon('flame')}com aquecimento</span><span>${icon('clock')}≈ ${lessonMin(l)} min</span></p>
+      <button class="btn primary lg block" style="margin-top:16px" data-go="${l.id}">${icon('play', '')}Começar aula</button>
+    </section>`;
+  } else lessonHtml = `<section class="panel"><p class="eyebrow">Curso completo</p><h2 style="margin:4px 0 8px;font-family:var(--f-display)">Você terminou as ${total} aulas</h2><p class="muted">Siga praticando no Treino livre: runs, harmonia e afinador.</p><a class="btn primary lg block" href="#/treino/runs">${icon('runs', '')}Treinar runs</a></section>`;
+  main().innerHTML = `
+    <p class="eyebrow">${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+    <h1>Hoje</h1>
+    ${lessonHtml}
+    <p class="health">${icon('alert')}<span>Dor ou rouquidão? Pare e descanse a voz.</span></p>
+    <div class="metrics four">
+      <div class="metric"><span class="v">${n}</span><span class="l">${streakUnit(n)}</span></div>
+      <div class="metric"><span class="v">${Math.round(today.m)}<small> min</small></span><span class="l">praticados hoje</span></div>
+      <div class="metric"><span class="v">${done}<small>/${total}</small></span><span class="l">aulas concluídas</span></div>
+      <div class="metric"><span class="v" style="font-size:24px;padding-top:6px">${nName(S.prefs.lo)}–${nName(S.prefs.hi)}</span><span class="l">sua extensão · <a href="#/extensao">medir</a></span></div>
+    </div>
+    <h2>Treino livre</h2>
+    <ul class="list">
+      <li><a class="li" href="#/treino/afinador">${icon('tuner')}<span class="t">Afinador<small>Veja sua nota em tempo real</small></span>${icon('next')}</a></li>
+      <li><a class="li" href="#/treino/runs">${icon('runs')}<span class="t">Runs e melismas<small>De 3 a 8 notas, do lento ao rápido</small></span>${icon('next')}</a></li>
+      <li><a class="li" href="#/treino/harmonia">${icon('choir')}<span class="t">Harmonia em 3 vozes<small>Cante sua parte com o coro</small></span>${icon('next')}</a></li>
+    </ul>`;
+  const b = $('[data-go]'); if (b) b.onclick = () => { A.init(); SESSION.auto = true; location.hash = '#/aula/' + b.dataset.go; };
+};
+
+VIEWS.trilha = () => {
+  const cur = nextLesson();
+  main().innerHTML = `<p class="eyebrow">Soul e gospel do zero</p><h1>Trilha</h1>
+    <p class="muted">${LESSONS.length} aulas práticas em 4 níveis. Cada aula libera a próxima com média de 70%.</p>
+    ${COURSE.map((lv, li) => `<section>
+      <div class="level-h"><span class="level-n">${li + 1}</span><div style="flex:1"><h2>${esc(lv.t)}</h2><p class="small muted" style="margin:2px 0 0">${esc(lv.d)}</p></div><span class="small num muted">${levelPct(lv)}%</span></div>
+      <ul class="list">${lv.lessons.map(l => {
+        const d = isDone(l), u = unlocked(l), c = cur && cur.id === l.id;
+        const node = d ? `<span class="node done">${icon('check', '')}</span>` : c ? `<span class="node cur">${l.n + 1}</span>` : u ? `<span class="node">${l.n + 1}</span>` : `<span class="node">${icon('lock', '')}</span>`;
+        const sub = d ? `Média ${S.done[l.id].avg}%` : u ? `${l.ex.length} exercícios · ≈ ${lessonMin(l)} min` : 'Conclua a aula anterior';
+        return `<li>${u ? `<a class="li${c ? ' cur' : ''}" href="#/aula/${l.id}">` : `<div class="li locked" aria-disabled="true">`}${node}<span class="t">${esc(l.t)}<small>${sub}</small></span>${u ? icon('next') + '</a>' : '</div>'}</li>`;
+      }).join('')}</ul></section>`).join('')}`;
+};
+
+VIEWS.aula = id => {
+  const L = findLesson(id);
+  if (!L) { main().innerHTML = `<h1>Aula não encontrada</h1><a class="btn" href="#/trilha">Ver trilha</a>`; return; }
+  if (!unlocked(L)) { main().innerHTML = `<a class="back" href="#/trilha">${icon('back', '')}Trilha</a><h1>${esc(L.t)}</h1><div class="fb bad">${icon('lock', '')}<span>Conclua a aula anterior para liberar esta.</span></div>`; return; }
+  const items = [...L.warm.map(x => ({ id: x, k: 'warm' })), ...L.ex.map(x => ({ id: x, k: 'main' })), ...L.cool.map(x => ({ id: x, k: 'cool' }))];
+  const st = { i: 0, res: {}, t0: Date.now() };
+  const auto = SESSION.auto; SESSION.auto = false;
+  main().innerHTML = `<a class="back" href="#/trilha">${icon('back', '')}Trilha</a>
+    <p class="eyebrow" style="margin-top:8px">Nível ${L.level + 1} · ${esc(COURSE[L.level].t)} · Aula ${L.n + 1}</p>
+    <h1 style="font-size:var(--fs-xl)">${esc(L.t)}</h1>
+    <div class="dots" data-r="dots">${items.map(() => '<i></i>').join('')}</div>
+    <div data-r="box"></div>`;
+  const box = $('[data-r=box]'), dots = $$('[data-r=dots] i');
+  const mainCount = L.ex.length;
+  function show(i, autoStart) {
+    st.i = i; dots.forEach((d, k) => d.className = k < i ? 'done' : k === i ? 'cur' : '');
+    if (i >= items.length) return summary();
+    const it = items[i], ex = EX[it.id], n = items.slice(0, i + 1).filter(x => x.k === 'main').length;
+    const label = it.k === 'warm' ? 'Aquecimento' : it.k === 'cool' ? 'Desaquecimento' : `Exercício ${n} de ${mainCount}`;
+    if (CUR) CUR.destroy();
+    const ctl = mountExercise(box, ex, {
+      label, require: it.k === 'main', scoreKey: ex.id,
+      nextLabel: i === items.length - 1 ? 'Concluir aula' : 'Próximo',
+      onResult(p, conf) { const old = st.res[it.id]; st.res[it.id] = conf ? 'ok' : typeof old === 'number' ? Math.max(old, p) : p; if (conf) show(i + 1, true); },
+      onNext() { show(i + 1, true); }
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (autoStart && ex.type !== 'confirm') ctl.start(true);
+  }
+  function summary() {
+    if (CUR) CUR.destroy(); CUR = null;
+    const mains = L.ex.filter(x => EX[x].type !== 'confirm'), vals = mains.map(x => typeof st.res[x] === 'number' ? st.res[x] : 0);
+    const avg = vals.length ? Math.round(mean(vals)) : 100, mins = Math.max(1, Math.round((Date.now() - st.t0) / 60000));
+    const passed = avg >= 70;
+    if (passed) { const prev = S.done[L.id]; S.done[L.id] = { date: dayKey(), avg: prev ? Math.max(prev.avg, avg) : avg }; }
+    logAct('lesson', 1, mins); save();
+    const nx = LESSONS[L.idx + 1];
+    box.innerHTML = `<p class="eyebrow">${passed ? 'Aula concluída' : 'Aula feita'}</p>
+      <div class="result"><div class="score num">${avg}<small>%</small></div><div><b>${passed ? 'Média para avançar atingida.' : 'Média abaixo de 70%.'}</b><div class="muted small">${passed ? (nx ? 'A próxima aula foi liberada.' : 'Você concluiu o curso.') : 'Repita a aula para liberar a próxima.'}</div></div></div>
+      <ul class="summary" style="margin-top:16px">${items.map(it => { const ex = EX[it.id], v = st.res[it.id]; return `<li><span>${esc(ex.text)}</span><span class="num">${v === 'ok' ? icon('check') : typeof v === 'number' ? v + '%' : '—'}</span></li>`; }).join('')}</ul>
+      <p class="health">${icon('alert')}<span>Beba água. Se a voz ficou cansada, descanse até amanhã.</span></p>
+      <div class="controls">${passed && nx ? `<button class="btn primary lg" data-a="next">${icon('play', '')}Próxima aula</button>` : ''}<button class="btn lg${passed && nx ? '' : ' primary'}" data-a="again">${icon('replay', '')}Repetir aula</button><a class="btn ghost lg" href="#/hoje">Voltar para Hoje</a></div>`;
+    const nb = $('[data-a=next]', box); if (nb) nb.onclick = () => { SESSION.auto = true; location.hash = '#/aula/' + nx.id; };
+    $('[data-a=again]', box).onclick = () => { st.res = {}; st.t0 = Date.now(); show(0, true); };
+    dots.forEach(d => d.className = 'done');
+  }
+  show(0, auto);
+};
+
+/* ---------- teste de extensão ---------- */
+function stableNotes(frames, win = 0.4) {
+  const out = []; let i = 0;
+  for (let j = 0; j < frames.length; j++) {
+    while (frames[j].t - frames[i].t > win) i++;
+    const w = frames.slice(i, j + 1);
+    if (frames[j].t - frames[i].t < win * 0.8 || w.some(f => f.m == null)) continue;
+    const ms = w.map(f => f.m); if (Math.max(...ms) - Math.min(...ms) < 0.9) out.push(median(ms));
+  }
+  return out;
+}
+VIEWS.extensao = () => {
+  const first = !S.onboard;
+  const st = { step: 'intro', lo: null, hi: null, timer: null };
+  function cleanup() { clearInterval(st.timer); st.timer = null; }
+  const ctl = { destroy() { cleanup(); } }; CUR = ctl;
+  function render() {
+    cleanup();
+    const m = main();
+    if (st.step === 'intro') {
+      m.innerHTML = `${first ? '' : `<a class="back" href="#/ajustes">${icon('back', '')}Ajustes</a>`}
+        <p class="eyebrow">${first ? 'Bem-vindo ao Davii Voice' : 'Extensão vocal'}</p>
+        <h1>Vamos medir sua voz</h1>
+        <p class="muted">Leva um minuto. Todos os exercícios se ajustam à sua extensão.</p>
+        <div class="callout"><p class="meta" style="margin:0">${icon('head')}<span>Use fone de ouvido: o microfone ouve só a sua voz.</span></p></div>
+        <p class="small muted">${icon('info')} O áudio é analisado no aparelho e nunca é enviado nem salvo.</p>
+        <button class="btn primary lg block" data-a="start">${icon('mic', '')}Testar minha voz</button>
+        <h2>Ou escolha uma voz</h2>
+        <div class="choice">${Object.entries(PRESETS).map(([k, p]) => `<button class="btn" data-p="${k}">${esc(p.t)}<small>${esc(p.d)}</small></button>`).join('')}</div>`;
+      $('[data-a=start]').onclick = () => { st.step = 'low'; render(); };
+      $$('[data-p]').forEach(b => b.onclick = () => { const p = PRESETS[b.dataset.p]; st.lo = p.lo; st.hi = p.hi; st.step = 'done'; render(); });
+      return;
+    }
+    if (st.step === 'low' || st.step === 'high') {
+      const low = st.step === 'low';
+      m.innerHTML = `<p class="eyebrow">Passo ${low ? 1 : 2} de 2</p>
+        <h1>${low ? 'Nota mais grave' : 'Nota mais aguda'}</h1>
+        <p class="instr">${low ? 'Cante ah e desça até a nota mais grave confortável.' : 'Cante ah e suba até a mais aguda, sem gritar.'}</p>
+        <p class="small muted">Segure a nota final por um segundo.</p>
+        <div class="tuner-note" data-r="note">—</div>
+        <p class="tuner-sub" data-r="sub">&nbsp;</p>
+        <div class="stage"><canvas></canvas><span class="phase" data-r="phase">Pronto</span></div>
+        <div class="fb" data-r="fb"></div>
+        <div class="controls" data-r="ctl"><button class="btn primary lg" data-a="rec">${icon('mic', '')}Começar (10 s)</button><button class="btn ghost lg" data-a="back">Voltar</button></div>`;
+      const g = new Graph($('canvas'));
+      g.set({ tMax: 10, lo: low ? 33 : 55, hi: low ? 62 : 90, targets: [], mode: 'pitch' });
+      $('[data-a=back]').onclick = () => { st.step = 'intro'; render(); };
+      $('[data-a=rec]').onclick = async () => {
+        if (!A.init()) return;
+        $('[data-r=phase]').textContent = 'Microfone…';
+        const ok = await Mic.start();
+        if (!ok) { const fb = $('[data-r=fb]'); fb.className = 'fb bad'; fb.innerHTML = icon('alert', '') + `<span>${esc(MIC_MSG[Mic.status] || MIC_MSG.error)} Você também pode escolher uma voz na tela anterior.</span>`; $('[data-r=phase]').textContent = 'Sem microfone'; return; }
+        const frames = [], t0 = A.now(); g.frames = frames;
+        $('[data-r=ctl]').innerHTML = `<button class="btn lg" data-a="stopnow">${icon('stop', '')}Terminar agora</button>`;
+        const end = () => {
+          cleanup();
+          const ns = stableNotes(frames), fb = $('[data-r=fb]');
+          if (!ns.length) { fb.className = 'fb bad'; fb.innerHTML = icon('alert', '') + '<span>Não ouvimos uma nota firme. Cante mais forte e segure a nota.</span>'; $('[data-r=ctl]').innerHTML = `<button class="btn primary lg" data-a="again">${icon('replay', '')}Tentar de novo</button>`; $('[data-a=again]').onclick = render; return; }
+          const v = Math.round(low ? Math.min(...ns) : Math.max(...ns));
+          if (low) st.lo = v; else st.hi = v;
+          fb.className = 'fb ok'; fb.innerHTML = icon('check', '') + `<span>${low ? 'Mais grave' : 'Mais aguda'}: <b>${nName(v)}</b> (${nSolf(v)}).</span>`;
+          $('[data-r=ctl]').innerHTML = `<button class="btn primary lg" data-a="ok">${icon('next', '')}Continuar</button><button class="btn lg" data-a="again">${icon('replay', '')}Refazer</button>`;
+          $('[data-a=ok]').onclick = () => { st.step = low ? 'high' : 'done'; render(); };
+          $('[data-a=again]').onclick = render;
+        };
+        $('[data-a=stopnow]').onclick = end;
+        st.timer = setInterval(() => {
+          const t = A.now() - t0, r = Mic.read(); frames.push({ t, m: r.m, rms: r.rms });
+          $('[data-r=note]').textContent = r.m != null ? nName(r.m) : '—';
+          $('[data-r=sub]').textContent = r.m != null ? nSolf(r.m) : ' ';
+          $('[data-r=phase]').textContent = `Cante · ${Math.max(0, Math.ceil(10 - t))} s`;
+          g.head = t; g.draw();
+          if (t >= 10) end();
+        }, 25);
+      };
+      return;
+    }
+    // done
+    let lo = st.lo, hi = st.hi;
+    if (lo == null || hi == null) { st.step = 'intro'; return render(); }
+    if (hi < lo) [lo, hi] = [hi, lo];
+    let note = '';
+    if (hi - lo < 12) { const c = (lo + hi) / 2; lo = Math.round(c - 6); hi = Math.round(c + 6); note = 'Ampliamos para uma oitava. Refaça o teste quando quiser.'; }
+    lo = clamp(lo, 33, 84); hi = clamp(hi, lo + 12, 96);
+    S.prefs.lo = lo; S.prefs.hi = hi; S.prefs.rangeSet = true; S.onboard = true; save();
+    Mic.stop();
+    const l = nextLesson();
+    main().innerHTML = `<p class="eyebrow">Extensão salva</p><h1>${nName(lo)} a ${nName(hi)}</h1>
+      <p class="muted">${hi - lo} semitons. No coral, sua voz é <b>${PARTS[defaultPart()]}</b>. ${esc(note)}</p>
+      <p class="health">${icon('alert')}<span>Cante sem dor. Se a voz cansar ou ficar rouca, pare.</span></p>
+      ${l ? `<button class="btn primary lg block" data-go="${l.id}">${icon('play', '')}Começar a aula ${l.level + 1}.${l.n + 1}</button>` : ''}
+      <div class="controls"><a class="btn lg" href="#/hoje">Ir para Hoje</a><button class="btn ghost lg" data-a="redo">Refazer teste</button></div>`;
+    const b = $('[data-go]'); if (b) b.onclick = () => { A.init(); SESSION.auto = true; location.hash = '#/aula/' + b.dataset.go; };
+    $('[data-a=redo]').onclick = () => { st.step = 'intro'; render(); };
+  }
+  render();
+};
+
+/* ---------- treino livre ---------- */
+const TREINO_TABS = [['afinador', 'Afinador', 'tuner'], ['runs', 'Runs', 'runs'], ['harmonia', 'Harmonia', 'choir']];
+const treinoTabs = cur => `<div class="tabs3" role="navigation" aria-label="Treino livre">${TREINO_TABS.map(([k, t, ic]) => `<a href="#/treino/${k}"${k === cur ? ' aria-current="page"' : ''}>${icon(ic, '')}${t}</a>`).join('')}</div>`;
+VIEWS.treino = sub => {
+  sub = TREINO_TABS.some(t => t[0] === sub) ? sub : 'afinador';
+  const title = { afinador: 'Afinador', runs: 'Runs e melismas', harmonia: 'Harmonia em 3 vozes' }[sub];
+  main().innerHTML = `<p class="eyebrow">Treino livre</p>${treinoTabs(sub)}<h1>${title}</h1><div data-r="body"></div>`;
+  TREINO[sub]($('[data-r=body]'));
+};
+const TREINO = {
+  afinador(el) {
+    const notes = []; for (let m = S.prefs.lo; m <= S.prefs.hi; m++) notes.push(m);
+    const ref = clamp(Math.round((S.prefs.lo + S.prefs.hi) / 2), S.prefs.lo, S.prefs.hi);
+    el.innerHTML = `<p class="muted">Cante qualquer nota e veja onde ela está.</p>
+      <div class="tuner-note" data-r="note">—</div>
+      <p class="tuner-sub" data-r="sub">Microfone desligado</p>
+      <div class="meter" aria-hidden="true"><i data-r="needle" style="left:50%"></i></div>
+      <p class="small muted center" style="margin-top:-4px">grave · afinado · agudo</p>
+      <div class="stage"><canvas aria-label="Linha da sua voz"></canvas><span class="phase" data-r="phase">Desligado</span></div>
+      <div class="fb" data-r="fb"></div>
+      <div class="controls"><button class="btn primary lg" data-a="mic">${icon('mic', '')}Ligar microfone</button></div>
+      <div class="set-row"><span class="lbl">Nota de referência<small>Ouça e cante igual</small></span>
+        <span class="row"><select data-r="ref" aria-label="Nota de referência">${notes.map(m => `<option value="${m}"${m === ref ? ' selected' : ''}>${nName(m)} · ${nSolf(m)}</option>`).join('')}</select><button class="btn" data-a="play">${icon('play', '')}Tocar</button></span></div>`;
+    const g = new Graph($('canvas', el)); g.set({ tMax: 6, lo: ref - 7, hi: ref + 7, targets: [], mode: 'pitch' });
+    let timer = null, frames = [], t0 = 0, center = ref;
+    const stopAll = () => { clearInterval(timer); timer = null; };
+    CUR = { destroy() { stopAll(); } };
+    const R = n => $(`[data-r=${n}]`, el);
+    $('[data-a=play]', el).onclick = () => { const bus = Play.open(); if (!bus) return; const m = Number(R('ref').value); A.guide(m, A.now() + 0.05, 2, { dest: bus, vel: 0.6 }); g.set({ ...g.cfg, targets: [{ m, t0: 0, t1: 1e9 }] }); g.frames = frames; };
+    $('[data-a=mic]', el).onclick = async e => {
+      const b = e.currentTarget;
+      if (timer) { stopAll(); Mic.stop(); b.innerHTML = icon('mic', '') + 'Ligar microfone'; R('phase').textContent = 'Desligado'; R('sub').textContent = 'Microfone desligado'; return; }
+      if (!A.init()) return;
+      R('phase').textContent = 'Microfone…';
+      if (!await Mic.start()) { R('fb').className = 'fb bad'; R('fb').innerHTML = icon('alert', '') + `<span>${esc(MIC_MSG[Mic.status] || MIC_MSG.error)}</span>`; R('phase').textContent = 'Sem microfone'; return; }
+      R('fb').innerHTML = ''; R('fb').className = 'fb';
+      b.innerHTML = icon('stop', '') + 'Desligar microfone'; R('phase').textContent = 'Ouvindo';
+      frames = []; g.frames = frames; t0 = A.now();
+      timer = setInterval(() => {
+        const t = A.now() - t0, r = Mic.read(); frames.push({ t, m: r.m, rms: r.rms }); while (frames.length && frames[0].t < t - 6.5) frames.shift();
+        if (r.m != null) {
+          const near = Math.round(r.m), cents = Math.round((r.m - near) * 100);
+          R('note').textContent = nName(near); R('sub').textContent = `${nSolf(near)} · ${cents > 0 ? '+' : ''}${cents} cents`;
+          R('needle').style.left = `${50 + clamp(cents, -50, 50)}%`;
+          if (Math.abs(r.m - center) > 5) center = near;
+        }
+        g.cfg.lo = center - 7; g.cfg.hi = center + 7; g.cfg.tStart = Math.max(0, t - 6); g.head = null; g.draw();
+      }, 25);
+    };
+  },
+  runs(el) {
+    const st = { n: 5, speed: 'lenta', syl: 'oh', seed: 0 };
+    const SPEEDS = { lenta: ['Lenta', 0.5, 62], media: ['Média', 0.5, 84], rapida: ['Rápida', 0.25, 80] };
+    const SY = ['oh', 'yeah', 'ah'];
+    const pent = [0, 2, 4, 7, 9, 12, 14];
+    function gen() {
+      const [, dur, bpm] = SPEEDS[st.speed], n = st.n;
+      let seq;
+      if (st.seed % 3 === 1 && n >= 5) { const top = pent.slice(0, n - 1).reverse(); seq = [top[1], top[0], ...top.slice(1)]; }
+      else if (st.seed % 3 === 2 && n >= 4) { const up = pent.slice(0, Math.ceil(n / 2)); const down = up.slice(0, -1).reverse(); seq = [...up, ...down]; while (seq.length < n) seq.unshift(0); seq = seq.slice(0, n); }
+      else seq = pent.slice(0, n).reverse();
+      seq = seq.slice(0, n);
+      return { id: `free_run_${n}_${st.speed}`, type: 'phrase', run: 1, text: `Run de ${n} notas. Cada nota precisa aparecer.`, syl: st.syl, tier: 'mid', bpm, notes: seq.map((o, i) => [o, i === seq.length - 1 ? 2 : dur]) };
+    }
+    function render() {
+      el.innerHTML = `<div class="set-row" style="padding-top:0"><span class="lbl">Notas</span><div class="seg" role="group" aria-label="Número de notas">${[3, 4, 5, 6, 7, 8].map(n => `<button data-n="${n}" aria-pressed="${n === st.n}">${n}</button>`).join('')}</div></div>
+        <div class="set-row"><span class="lbl">Velocidade</span><div class="seg" role="group" aria-label="Velocidade">${Object.entries(SPEEDS).map(([k, v]) => `<button data-s="${k}" aria-pressed="${k === st.speed}">${v[0]}</button>`).join('')}</div></div>
+        <div class="set-row"><span class="lbl">Sílaba</span><div class="seg" role="group" aria-label="Sílaba">${SY.map(k => `<button data-y="${k}" aria-pressed="${k === st.syl}">${SYL[k][0]}</button>`).join('')}</div></div>
+        <div data-r="ex" style="margin-top:16px"></div>
+        <button class="btn ghost" data-a="new" style="margin-top:8px">${icon('replay', '')}Outro desenho de run</button>`;
+      $$('[data-n]', el).forEach(b => b.onclick = () => { st.n = Number(b.dataset.n); render(); });
+      $$('[data-s]', el).forEach(b => b.onclick = () => { st.speed = b.dataset.s; render(); });
+      $$('[data-y]', el).forEach(b => b.onclick = () => { st.syl = b.dataset.y; render(); });
+      $('[data-a=new]', el).onclick = () => { st.seed++; render(); };
+      if (CUR) CUR.destroy();
+      mountExercise($('[data-r=ex]', el), gen(), { label: 'Runs', require: false });
+    }
+    render();
+  },
+  harmonia(el) {
+    const opts = [['harm_I_IV', 'I–IV–I'], ['harm_amen', 'Amém'], ['harm_prog', 'I–vi–IV–V']];
+    let cur = opts[0][0];
+    function render() {
+      el.innerHTML = `<p class="muted">Escolha sua voz. O app canta as outras duas e toca o órgão.</p>
+        <div class="set-row" style="padding-top:0"><span class="lbl">Progressão</span><div class="seg" role="group" aria-label="Progressão">${opts.map(([k, t]) => `<button data-h="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div></div>
+        ${!S.prefs.phones ? `<div class="fb">${icon('head', '')}<span>Sem fone, o coro toca só na escuta. Com fone, ele canta junto.</span></div>` : ''}
+        <div data-r="ex" style="margin-top:16px"></div>`;
+      $$('[data-h]', el).forEach(b => b.onclick = () => { cur = b.dataset.h; render(); });
+      if (CUR) CUR.destroy();
+      mountExercise($('[data-r=ex]', el), EX[cur], { label: 'Harmonia', require: false });
+    }
+    render();
+  }
+};
+
+/* ---------- progresso ---------- */
+VIEWS.progresso = () => {
+  const done = LESSONS.filter(isDone), avgs = done.map(l => S.done[l.id].avg);
+  const mins = Object.values(S.history).reduce((s, h) => s + (h.m || 0), 0), exN = Object.values(S.history).reduce((s, h) => s + (h.e || 0), 0);
+  const n = streak();
+  // calendário: 16 semanas
+  const today = new Date(), start = addDays(today, -(7 * 15 + today.getDay()));
+  let cal = ''; for (let d = new Date(start); d <= today; d = addDays(d, 1)) { const h = S.history[dayKey(d)]; const a = h ? (h.l ? 'a2' : 'a1') : ''; cal += `<i class="${a}" title="${dayKey(d)}"></i>`; }
+  const scored = Object.entries(S.scores).filter(([k]) => EX[k]);
+  main().innerHTML = `<p class="eyebrow">Seu canto</p><h1>Progresso</h1>
+    <div class="metrics four">
+      <div class="metric"><span class="v">${done.length}<small>/${LESSONS.length}</small></span><span class="l">aulas concluídas</span></div>
+      <div class="metric"><span class="v">${avgs.length ? Math.round(mean(avgs)) : 0}<small>%</small></span><span class="l">média nas aulas</span></div>
+      <div class="metric"><span class="v">${Math.round(mins)}<small> min</small></span><span class="l">de prática · ${exN} tentativas</span></div>
+      <div class="metric"><span class="v">${n}</span><span class="l">${streakUnit(n)}</span></div>
+    </div>
+    <h2>Níveis</h2>
+    <table class="tbl"><thead><tr><th>Nível</th><th class="n">Feito</th></tr></thead><tbody>
+      ${COURSE.map((lv, i) => `<tr><td><b>${i + 1}. ${esc(lv.t)}</b><div class="bar"><i style="width:${levelPct(lv)}%"></i></div></td><td class="n num">${levelPct(lv)}%</td></tr>`).join('')}
+    </tbody></table>
+    <h2>Exercícios</h2>
+    ${scored.length ? `<table class="tbl"><thead><tr><th>Exercício</th><th class="n">Última</th><th class="n">Melhor</th></tr></thead><tbody>
+      ${scored.slice(-12).reverse().map(([k, v]) => `<tr><td>${esc(EX[k].text)}</td><td class="n">${v.last}%</td><td class="n"><b>${v.best}%</b></td></tr>`).join('')}</tbody></table>`
+      : `<p class="muted">Ainda sem notas. Comece pela aula de hoje.</p>`}
+    <h2>Dias de prática</h2>
+    <div class="cal" aria-label="Calendário das últimas 16 semanas">${cal}</div>
+    <p class="small muted" style="margin-top:8px">Mais escuro: dia com aula concluída.</p>
+    <h2>Sua voz</h2>
+    <p>Extensão <b>${nName(S.prefs.lo)} a ${nName(S.prefs.hi)}</b> · ${PARTS[defaultPart()]} no coral · <a href="#/extensao">medir de novo</a></p>`;
+};
+
+/* ---------- ajustes ---------- */
+VIEWS.ajustes = () => {
+  const P = S.prefs, notes = []; for (let m = 33; m <= 96; m++) notes.push(m);
+  const sel = (k, v) => `<select data-k="${k}" aria-label="${k === 'lo' ? 'Nota mais grave' : 'Nota mais aguda'}">${notes.map(m => `<option value="${m}"${m === v ? ' selected' : ''}>${nName(m)}</option>`).join('')}</select>`;
+  const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-seg="${k}" data-v="${v}" aria-pressed="${String(P[k]) === String(v)}">${t}</button>`).join('')}</div>`;
+  main().innerHTML = `<h1>Ajustes</h1>
+    <h2>Voz</h2>
+    <div class="set-row"><span class="lbl">Extensão<small>Os exercícios se transpõem para ela</small></span><span class="row">${sel('lo', P.lo)}<span class="muted">a</span>${sel('hi', P.hi)}</span></div>
+    <div class="set-row"><span class="lbl">Teste de extensão<small>Mede com o microfone</small></span><a class="btn" href="#/extensao">${icon('mic', '')}Refazer teste</a></div>
+    <h2>Som</h2>
+    <label class="set-row toggle"><span class="lbl">Estou de fone<small>Com fone, o acompanhamento toca enquanto você canta</small></span><input type="checkbox" data-c="phones"${P.phones ? ' checked' : ''}></label>
+    <label class="set-row toggle"><span class="lbl">Voz-guia ao cantar<small>Melodia baixinha junto com você (só com fone)</small></span><input type="checkbox" data-c="guide"${P.guide ? ' checked' : ''}></label>
+    <div class="set-row"><span class="lbl">Acompanhamento</span>${seg('accomp', [['organ', 'Órgão'], ['piano', 'Piano']])}</div>
+    <div class="set-row"><span class="lbl">Andamento geral<small data-r="spd">${Math.round(P.speed * 100)}%</small></span><input type="range" min="0.7" max="1.3" step="0.05" value="${P.speed}" data-r="speed" style="max-width:220px" aria-label="Andamento geral"></div>
+    <div class="set-row"><span class="lbl">Volume</span><input type="range" min="0" max="1" step="0.05" value="${P.volume}" data-r="vol" style="max-width:220px" aria-label="Volume"></div>
+    <div class="set-row"><span class="lbl">Sensibilidade do microfone<small>Baixa ignora mais ruído do ambiente</small></span>${seg('sens', [['low', 'Baixa'], ['normal', 'Normal'], ['high', 'Alta']])}</div>
+    <h2>Dados</h2>
+    <p class="small muted">${icon('info')} O áudio é analisado no aparelho. Nada é enviado. A gravação para ouvir de volta fica só na memória e some ao sair do exercício.</p>
+    <div class="set-row"><span class="lbl">Backup<small>Progresso, notas e ajustes em JSON</small></span><span class="row"><button class="btn" data-a="exp">${icon('down', '')}Exportar</button><label class="btn">${icon('up', '')}Importar<input type="file" accept="application/json,.json" data-r="imp" hidden></label></span></div>
+    <div class="set-row"><span class="lbl">Zerar progresso<small>Apaga aulas, notas e histórico</small></span><button class="btn" data-a="reset">${icon('trash', '')}Zerar</button></div>
+    <div data-r="confirm"></div>
+    <h2>Outros apps</h2>
+    <ul class="list"><li><a class="li" href="../">${icon('keys')}<span class="t">Davii<small>Acordes de jazz no teclado</small></span>${icon('next')}</a></li></ul>
+    <p class="small muted" style="margin-top:24px">Davii Voice · repertório: frases originais e Amazing Grace (domínio público), em arranjos próprios.</p>`;
+  $$('[data-k]').forEach(s => s.onchange = () => {
+    const lo = Number($('[data-k=lo]').value), hi = Number($('[data-k=hi]').value);
+    if (hi - lo < 10) { toast('Deixe pelo menos 10 semitons entre as notas.'); $('[data-k=lo]').value = P.lo; $('[data-k=hi]').value = P.hi; return; }
+    P.lo = lo; P.hi = hi; P.rangeSet = true; save(); toast(`Extensão: ${nName(lo)} a ${nName(hi)}`);
+  });
+  $$('[data-c]').forEach(c => c.onchange = () => { P[c.dataset.c] = c.checked; save(); });
+  $$('[data-seg]').forEach(b => b.onclick = () => { P[b.dataset.seg] = b.dataset.v; save(); $$(`[data-seg=${b.dataset.seg}]`).forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('[data-r=speed]').oninput = e => { P.speed = Number(e.target.value); $('[data-r=spd]').textContent = Math.round(P.speed * 100) + '%'; save(); };
+  $('[data-r=vol]').oninput = e => { P.volume = Number(e.target.value); A.setVol(P.volume); save(); };
+  $('[data-a=exp]').onclick = () => {
+    try {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `davii-voice-backup-${dayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Backup exportado.');
+    } catch (e) { toast('Não foi possível exportar.'); }
+  };
+  $('[data-r=imp]').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try { const o = JSON.parse(rd.result); if (!o || typeof o !== 'object' || !o.prefs) throw new Error('formato'); S = mergeState(freshState(), o); save(); toast('Backup importado.'); route(); }
+      catch (err) { toast('Arquivo inválido: use um backup do Davii Voice.'); }
+    };
+    rd.readAsText(f);
+  };
+  $('[data-a=reset]').onclick = () => {
+    $('[data-r=confirm]').innerHTML = `<div class="confirm"><p><b>Zerar todo o progresso?</b> Aulas, notas e histórico serão apagados. Sua extensão e ajustes ficam.</p><div class="row"><button class="btn primary" data-a="yes">Zerar agora</button><button class="btn ghost" data-a="no">Cancelar</button></div></div>`;
+    $('[data-a=no]').onclick = () => $('[data-r=confirm]').innerHTML = '';
+    $('[data-a=yes]').onclick = () => { const p = S.prefs, ob = S.onboard; S = freshState(); S.prefs = p; S.onboard = ob; save(); toast('Progresso zerado.'); route(); };
+  };
+};
+
+/* =========================================================
+   ROTEADOR
+   ========================================================= */
+function route() {
+  if (CUR) { CUR.destroy(); CUR = null; }
+  Play.stop(); Rec.clear();
+  const h = (location.hash || '#/hoje').slice(2).split('/');
+  let [v, arg] = h;
+  if (!S.onboard && v !== 'extensao' && v !== 'ajustes') { location.replace('#/extensao'); return; }
+  if (!VIEWS[v]) v = 'hoje';
+  if (v !== 'aula' && v !== 'treino' && v !== 'extensao') Mic.stop();
+  if (v === 'treino' && arg !== 'afinador') { /* microfone segue aberto nos exercícios */ }
+  const tab = v === 'aula' ? 'trilha' : v === 'extensao' ? 'ajustes' : v;
+  $$('.nav-links a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab) || (a.dataset.tab === tab && a.setAttribute('aria-current', 'page')));
+  $$('.nav-links a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  VIEWS[v](arg);
+  updateTop();
+  const m = main(); m.focus({ preventScroll: true });
+  if (v !== 'aula') window.scrollTo(0, 0);
+  document.title = (v === 'hoje' ? 'Davii Voice' : `${({ trilha: 'Trilha', aula: 'Aula', treino: 'Treino', progresso: 'Progresso', ajustes: 'Ajustes', extensao: 'Extensão vocal' })[v]} · Davii Voice`);
+}
+$$('[data-icon]').forEach(e => e.outerHTML = icon(e.dataset.icon, ''));
+$$('.brand').forEach(b => b.innerHTML = b.innerHTML.replace('LOGO', LOGO));
+window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (document.hidden && CUR && CUR.state && ['listen', 'count', 'sing'].includes(CUR.state.phase)) route(); });
+route();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => { }));
+}
+/* ganchos para testes automatizados */
+window.DV_CUR = () => CUR; window.DV_NOW = () => A.now();
+window.DV_MOUNT = id => { route(); main().innerHTML = '<div id="tx"></div>'; return mountExercise($('#tx'), EX[id], { label: 'Teste' }); };
+window.DaviiVoice = { detectPitch, scorePitch, scoreClaps, scoreVibrato, buildTL, fitRoot, EX, COURSE, LESSONS, get S() { return S; }, Mic };
+</script>
+</body>
+</html>
