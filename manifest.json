@@ -1,7 +1,7 @@
 {
   "name": "Davii",
   "short_name": "Davii",
-  "description": "Curso de acordes de jazz no teclado, do básico ao avançado.",
+  "description": "Curso de acordes de jazz no teclado, dos shell voicings ao avançado.",
   "lang": "pt-BR",
   "start_url": "./#/hoje",
   "scope": "./",

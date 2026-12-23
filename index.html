@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Davii — Acordes de jazz no teclado</title>
-<meta name="description" content="Curso de acordes de jazz no teclado, do básico ao avançado, com teclado interativo e som.">
+<meta name="description" content="Curso de acordes de jazz no teclado, dos shell voicings ao avançado, com teclado interativo e som.">
 <meta name="theme-color" content="#FBF4E4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14222F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -216,6 +216,7 @@ a.li:hover{background:var(--paper-2)}
 .legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--ink-3);font-weight:550;margin-top:var(--s2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:5px}
 .piano{margin:var(--s3) 0 0;background:var(--sand);border-radius:var(--r-lg);padding:var(--s2)}
+.piano{overflow-x:auto;scrollbar-width:thin}
 .piano svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;max-height:240px}
 .k{cursor:pointer}
 .k rect{stroke:var(--kline);stroke-width:1;transition:fill 90ms}
@@ -250,6 +251,17 @@ a.li:hover{background:var(--paper-2)}
 .practice{margin:0;padding:0;list-style:none;counter-reset:p}
 .practice li{counter-increment:p;display:flex;gap:var(--s3);padding:var(--s2) 0}
 .practice li::before{content:counter(p);font-family:var(--f-display);font-weight:600;color:var(--ink-3);min-width:1.2em;font-variant-numeric:tabular-nums}
+
+/* ---------- guia: o app mostra, você toca no teclado físico ---------- */
+.guide-name{font-family:var(--f-display);font-size:44px;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:var(--s2) 0 2px}
+.hands{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s4) 0 var(--s1)}
+.hand{padding:var(--s3) var(--s4);background:var(--sand);border-radius:var(--r-md)}
+.hand .eyebrow{margin:0 0 2px}
+.hand b{display:block;font-size:var(--fs-lg);font-weight:650;letter-spacing:.01em}
+.hand.off{background:transparent;border:1px dashed var(--line)}
+.hand.off b{color:var(--ink-3);font-weight:500;font-size:var(--fs-sm)}
+.midi-live{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}
+.midi-live svg{width:16px;height:16px}
 
 /* ---------- rotina (lista de verificação) ---------- */
 .checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
@@ -1001,12 +1013,14 @@ class Piano {
     const [lo, hi] = this.rng = this.range();
     const W = 24, H = 124, BW = 15, BH = 78, whites = [];
     for (let m = lo; m <= hi; m++) if (!isBlack(m)) whites.push(m);
-    let s = `<svg viewBox="0 0 ${whites.length * W + 1} ${H + 2}" role="group" aria-label="Teclado de piano, ${Math.round((hi - lo) / 12)} oitavas. Use as setas para navegar e Enter para tocar.">`;
+    let s = `<svg style="min-width:${whites.length * 19}px" viewBox="0 0 ${whites.length * W + 1} ${H + 2}" role="group" aria-label="Teclado de piano, ${Math.round((hi - lo) / 12)} oitavas. Use as setas para navegar e Enter para tocar.">`;
     whites.forEach((m, i) => { s += this.keySvg(m, i * W, W, H, false); });
     whites.forEach((m, i) => { if (m + 1 <= hi && isBlack(m + 1)) s += this.keySvg(m + 1, (i + 1) * W - BW / 2, BW, BH, true); });
     s += '</svg>';
     this.host.innerHTML = s;
     this.svg = this.host.firstChild;
+    // teclado largo demais para a tela: rola até as notas do acorde
+    requestAnimationFrame(() => { const h = this.host; if (h.scrollWidth <= h.clientWidth + 2) return; const ms = (this.frame && this.frame.length ? this.frame : [lo]); const a = whites.findIndex(m => m >= Math.min(...ms)), z = whites.findIndex(m => m >= Math.max(...ms)); const mid = ((a + (z < 0 ? whites.length : z)) / 2 + .5) / whites.length * h.scrollWidth; h.scrollLeft = Math.max(0, mid - h.clientWidth / 2); });
     this.svg.addEventListener('pointerdown', e => {
       const g = e.target.closest('.k'); if (!g) return;
       e.preventDefault(); this.setFocus(+g.dataset.m, false); this.press(+g.dataset.m);
@@ -1098,117 +1112,8 @@ window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTi
    ========================================================= */
 const COURSE = [
 {
-  id: 'n2', t: 'Básico', d: 'Revisão das tétrades, inversões, campo harmônico, ii-V-I e shell voicings.',
+  id: 'n2', t: 'Básico', d: 'Shell voicings: fundamental na mão esquerda, 3ª e 7ª na direita.',
   modules: [
-  { t: 'Revisão rápida', lessons: [
-    { id: '2-0-1', t: 'As 5 tétrades do jazz', min: 8,
-      goal: 'Montar maj7, 7, m7, m7(b5) e dim7 a partir de qualquer nota.',
-      text: [
-        'Quase toda a harmonia do jazz usa **cinco acordes de quatro notas**. Todos partem da fundamental e empilham terças.',
-        '**maj7** = 1 3 5 7 · **7** = 1 3 5 b7 · **m7** = 1 b3 5 b7 · **m7(b5)** = 1 b3 b5 b7 · **dim7** = 1 b3 b5 bb7.',
-        'Atalho: comece no maj7 e abaixe uma nota por vez — a 7ª (vira **7**), a 3ª (vira **m7**), a 5ª (vira **m7(b5)**) e de novo a 7ª (vira **dim7**).',
-        'Cifras: {C:maj7}, {C:7}, {C:m7}, {C:m7b5}, {C:dim7}. Troque entre o estilo internacional e o brasileiro em Ajustes.'
-      ],
-      pr: ['Toque os cinco acordes a partir de C, abaixando uma nota por vez.', 'Repita a partir de F e de G.', 'Diga o nome de cada acorde em voz alta enquanto toca.'],
-      chords: [{ r: 'C', t: 'maj7', d: 'Ponto de partida' }, { r: 'C', t: '7', d: 'Abaixe a 7ª' }, { r: 'C', t: 'm7', d: 'Abaixe a 3ª' }, { r: 'C', t: 'm7b5', d: 'Abaixe a 5ª' }, { r: 'C', t: 'dim7', d: 'Abaixe a 7ª de novo' }],
-      ex: { prompt: 'Monte a sequência a partir de F.', items: [{ r: 'F', t: 'maj7' }, { r: 'F', t: '7' }, { r: 'F', t: 'm7' }, { r: 'F', t: 'm7b5' }] } }
-  ] },
-  { t: 'Inversões', lessons: [
-    { id: '2-1-1', t: 'Inversões de tríades', min: 8,
-      goal: 'Tocar a tríade em posição fundamental, 1ª e 2ª inversão.',
-      text: [
-        'Inverter é mudar qual nota fica no **baixo**, mantendo as mesmas notas.',
-        '**Fundamental**: C-E-G. **1ª inversão**: E-G-C (3ª no baixo). **2ª inversão**: G-C-E (5ª no baixo).',
-        'Inversões deixam as mãos perto ao trocar de acorde — a base da boa condução de vozes.',
-        'Truque visual: na fundamental as notas ficam "uma sim, uma não"; nas inversões aparece um intervalo de 4ª, e a nota de cima desse intervalo é a fundamental.'
-      ],
-      pr: ['Toque C, C/E e C/G subindo e descendo.', 'Faça o mesmo com F e G.', 'Toque C → F/C → G/B → C: a mão quase não se move.'],
-      chords: [{ r: 'C', t: 'M' }, { r: 'C', t: 'M', inv: 1 }, { r: 'C', t: 'M', inv: 2 }, { r: 'F', t: 'M', inv: 2, d: 'F/C — perto de C' }, { r: 'G', t: 'M', inv: 1, d: 'G/B — perto de C' }],
-      ex: { prompt: 'Monte com a nota certa no baixo (a mais grave).', items: [
-        { r: 'F', t: 'M', inv: 1, bass: true }, { r: 'D', t: 'm', inv: 2, bass: true }, { r: 'A', t: 'M', inv: 1, bass: true }, { r: 'Eb', t: 'M', inv: 2, bass: true } ] } },
-    { id: '2-1-2', t: 'Inversões de tétrades', min: 9,
-      goal: 'Tocar acordes de 4 notas em todas as posições.',
-      text: [
-        'Tétrades têm 4 posições: fundamental, 1ª (3ª no baixo), 2ª (5ª no baixo) e **3ª inversão** (7ª no baixo).',
-        'Na 3ª inversão a 7ª fica embaixo e a fundamental logo acima: um intervalo de 2ª, um som bem "jazz".',
-        'Cifra com baixo: {C:maj7}/E, {G:7}/F.',
-        'No ii-V-I, escolher a inversão certa faz cada acorde ficar a poucos semitons do anterior: {D:m7} → {G:7}/B? Não precisa do baixo: basta a mão direita mudar pouco.'
-      ],
-      pr: ['Toque {C:maj7} nas 4 posições, subindo pelo teclado.', 'Faça o mesmo com {D:m7} e {G:7}.', 'Toque {D:m7} (fundamental) → {G:7} (1ª inversão) → {C:maj7} (fundamental) e repare na mão parada.'],
-      chords: [{ r: 'C', t: 'maj7' }, { r: 'C', t: 'maj7', inv: 1 }, { r: 'C', t: 'maj7', inv: 2 }, { r: 'C', t: 'maj7', inv: 3 }, { r: 'G', t: '7', inv: 3 }],
-      ex: { prompt: 'Monte com a nota certa no baixo.', items: [
-        { r: 'D', t: 'm7', inv: 1, bass: true }, { r: 'G', t: '7', inv: 3, bass: true }, { r: 'F', t: 'maj7', inv: 2, bass: true }, { r: 'Bb', t: '7', inv: 1, bass: true } ] } }
-  ] },
-  { t: 'Campo harmônico maior', lessons: [
-    { id: '2-2-1', t: 'Campo harmônico em tríades', min: 8,
-      goal: 'Formar as 7 tríades da escala maior.',
-      text: [
-        'Empilhe terças sobre cada grau da escala usando **só notas da tonalidade**.',
-        'Em C: {C:M}, {D:m}, {E:m}, {F:M}, {G:M}, {A:m}, {B:dim}.',
-        'O padrão vale em qualquer tom: **I ii iii IV V vi vii°** (maiúsculo = maior, minúsculo = menor).',
-        'Decore a ordem das qualidades: **maior, menor, menor, maior, maior, menor, diminuta**.'
-      ],
-      pr: ['Toque as 7 tríades de C subindo, só com teclas brancas.', 'Toque as 7 tríades de G (lembre do F#).', 'Toque I – vi – IV – V em C e em G.'],
-      chords: [{ r: 'C', t: 'M', d: 'I' }, { r: 'D', t: 'm', d: 'ii' }, { r: 'E', t: 'm', d: 'iii' }, { r: 'F', t: 'M', d: 'IV' }, { r: 'G', t: 'M', d: 'V' }, { r: 'A', t: 'm', d: 'vi' }, { r: 'B', t: 'dim', d: 'vii°' }],
-      ex: { prompt: 'Monte acordes do campo harmônico de G maior (G A B C D E F#).', items: [
-        { r: 'A', t: 'm', label: 'O ii de G maior' }, { r: 'B', t: 'm', label: 'O iii de G maior' }, { r: 'D', t: 'M', label: 'O V de G maior' }, { r: 'F#', t: 'dim', label: 'O vii° de G maior' } ] } },
-    { id: '2-2-2', t: 'Campo harmônico em tétrades', min: 9,
-      goal: 'Formar os 7 acordes de quatro notas da escala maior.',
-      text: [
-        'Com quatro notas: **Imaj7, iim7, iiim7, IVmaj7, V7, vim7, viim7(b5)**.',
-        'Em C: {C:maj7}, {D:m7}, {E:m7}, {F:maj7}, {G:7}, {A:m7}, {B:m7b5}.',
-        'Só existe **um** dominante no campo maior: o V7. É ele que define a tonalidade.',
-        'Esse é o vocabulário básico de quase todo standard de jazz.'
-      ],
-      pr: ['Toque as 7 tétrades de C subindo e descendo.', 'Toque as de F (lembre do Bb).', 'Toque iii – vi – ii – V – I em C: {E:m7} {A:m7} {D:m7} {G:7} {C:maj7}.'],
-      chords: [{ r: 'C', t: 'maj7', d: 'Imaj7' }, { r: 'D', t: 'm7', d: 'iim7' }, { r: 'E', t: 'm7', d: 'iiim7' }, { r: 'F', t: 'maj7', d: 'IVmaj7' }, { r: 'G', t: '7', d: 'V7' }, { r: 'A', t: 'm7', d: 'vim7' }, { r: 'B', t: 'm7b5', d: 'viim7(b5)' }],
-      ex: { prompt: 'Monte acordes do campo harmônico de F maior (F G A Bb C D E).', items: [
-        { r: 'G', t: 'm7', label: 'O ii de F maior' }, { r: 'C', t: '7', label: 'O V de F maior' }, { r: 'F', t: 'maj7', label: 'O I de F maior' }, { r: 'E', t: 'm7b5', label: 'O vii de F maior' } ] } },
-    { id: '2-2-3', t: 'Funções: tônica, subdominante e dominante', min: 7,
-      goal: 'Agrupar os acordes por função: repouso, preparação e tensão.',
-      text: [
-        '**Tônica (T)**: I, iii, vi — repouso.',
-        '**Subdominante (SD)**: IV, ii — afastamento, preparação.',
-        '**Dominante (D)**: V, vii — tensão que pede a volta à tônica.',
-        'Acordes da mesma função podem se substituir: troque {C:maj7} por {A:m7}, ou {F:maj7} por {D:m7}. No jazz, SD → D → T aparece o tempo todo: é o **ii-V-I**.'
-      ],
-      pr: ['Toque {F:maj7} → {G:7} → {C:maj7}.', 'Agora troque o IV pelo ii: {D:m7} → {G:7} → {C:maj7}.', 'Termine em {A:m7} em vez de {C:maj7} e ouça a "cadência de engano".'],
-      chords: [{ r: 'C', t: 'maj7', d: 'Tônica (I)' }, { r: 'A', t: 'm7', d: 'Tônica (vi)' }, { r: 'F', t: 'maj7', d: 'Subdominante (IV)' }, { r: 'D', t: 'm7', d: 'Subdominante (ii)' }, { r: 'G', t: '7', d: 'Dominante (V)' }, { r: 'B', t: 'm7b5', d: 'Dominante (vii)' }],
-      ex: { prompt: 'Monte o acorde de cada função em C maior.', items: [
-        { r: 'D', t: 'm7', label: 'Subdominante: o ii de C' }, { r: 'G', t: '7', label: 'Dominante: o V de C' }, { r: 'C', t: 'maj7', label: 'Tônica: o I de C' }, { r: 'A', t: 'm7', label: 'Tônica: o vi de C' } ] } }
-  ] },
-  { t: 'ii-V-I', lessons: [
-    { id: '2-3-1', t: 'ii-V-I maior', min: 9,
-      goal: 'Tocar e reconhecer o ii-V-I em tom maior.',
-      text: [
-        'O ii-V-I é a cadência mais comum do jazz. Em C: {D:m7} → {G:7} → {C:maj7}.',
-        'Repare na **condução de vozes**: a 7ª de cada acorde desce meio tom e vira a 3ª do próximo (C → B, F → E).',
-        'As fundamentais andam por **quintas descendentes** (D → G → C). É o movimento mais forte da harmonia tonal.'
-      ],
-      pr: ['Ouça com "Tocar todos" e cante a nota que desce: C → B.', 'Toque os três acordes em posição fundamental, depois com {G:7} na 1ª inversão.', 'Repita em F e em Bb.'],
-      chords: [{ r: 'D', t: 'm7', d: 'ii' }, { r: 'G', t: '7', d: 'V' }, { r: 'C', t: 'maj7', d: 'I' }],
-      ex: { prompt: 'Monte o ii-V-I em F maior.', items: [{ r: 'G', t: 'm7', label: 'ii de F' }, { r: 'C', t: '7', label: 'V de F' }, { r: 'F', t: 'maj7', label: 'I de F' }] } },
-    { id: '2-3-2', t: 'ii-V-i menor', min: 9,
-      goal: 'Tocar o ii-V-i em tom menor.',
-      text: [
-        'Em menor, o ii vira **meio-diminuto** e o V costuma ganhar **b9**: {D:m7b5} → {G:7b9} → {C:m7}.',
-        'A b9 do G (Ab) vem da escala menor harmônica e dá a cor "dramática". Repare que o Ab já estava no {D:m7b5}.',
-        'O i pode ser m7, m6 ou m(maj7). Experimente {C:m6} no final.'
-      ],
-      pr: ['Ouça o ii-V-i e depois o ii-V-I maior, para comparar.', 'Toque {G:7b9} e ouça o Ab cair para G.', 'Repita em A menor e em D menor.'],
-      chords: [{ r: 'D', t: 'm7b5', d: 'iiø' }, { r: 'G', t: '7b9', d: 'V7(b9)' }, { r: 'C', t: 'm7', d: 'i' }, { r: 'C', t: 'm6', d: 'i (variação)' }],
-      ex: { prompt: 'Monte o ii-V-i em A menor.', items: [{ r: 'B', t: 'm7b5', label: 'iiø de A menor' }, { r: 'E', t: '7b9', label: 'V7(b9) de A menor' }, { r: 'A', t: 'm7', label: 'i de A menor' }] } },
-    { id: '2-3-3', t: 'ii-V-I nos 12 tons', min: 10,
-      goal: 'Encontrar o ii-V-I de qualquer tom pelo ciclo das quintas.',
-      text: [
-        'Ciclo das quintas (descendo): **C F Bb Eb Ab Db Gb B E A D G**.',
-        'Truque: o V é a 5ª do tom; o ii é a 5ª do V. Em Eb: V = {Bb:7}, ii = {F:m7}.',
-        'Encadeando: o I de um tom vira o "ii" do próximo se você abaixar a 3ª e a 7ª. É assim que os standards passeiam pelos tons.'
-      ],
-      pr: ['Escreva (ou diga) o ii-V-I dos 12 tons em voz alta.', 'Toque um tom por dia em Teclado → ii-V-I.', 'Tente fazer 4 tons seguidos sem parar, a 60 BPM.'],
-      chords: [{ r: 'F', t: 'm7', d: 'ii de Eb' }, { r: 'Bb', t: '7', d: 'V de Eb' }, { r: 'Eb', t: 'maj7', d: 'I de Eb' }, { r: 'Eb', t: 'm7', d: 'ii de Db' }, { r: 'Ab', t: '7', d: 'V de Db' }, { r: 'Db', t: 'maj7', d: 'I de Db' }],
-      ex: { prompt: 'Monte o ii-V-I em A maior.', items: [{ r: 'B', t: 'm7', label: 'ii de A' }, { r: 'E', t: '7', label: 'V de A' }, { r: 'A', t: 'maj7', label: 'I de A' }] } }
-  ] },
   { t: 'Shell voicings', lessons: [
     { id: '2-4-1', t: 'Shells 1-3-7 e 1-7-3', min: 9,
       goal: 'Tocar acordes só com fundamental, 3ª e 7ª.',
@@ -1219,7 +1124,7 @@ const COURSE = [
       ],
       pr: ['Toque {C:maj7}, {C:7} e {C:m7} em shell A: só 3ª e 7ª mudam.', 'Repita em shell B.', 'Toque shells de maj7, m7 e 7 em F e G.'],
       chords: [{ r: 'C', t: 'maj7', v: 'shell137' }, { r: 'C', t: 'maj7', v: 'shell173' }, { r: 'D', t: 'm7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }],
-      ex: { prompt: 'Monte só a fundamental, a 3ª e a 7ª.', items: [{ r: 'F', t: 'maj7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'E', t: 'm7', v: 'shell137' }] } },
+      ex: { prompt: 'Toque só a fundamental, a 3ª e a 7ª.', items: [{ r: 'F', t: 'maj7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'E', t: 'm7', v: 'shell137' }] } },
     { id: '2-4-2', t: 'ii-V-I com shells', min: 10,
       goal: 'Encadear o ii-V-I alternando shells A e B.',
       text: [
@@ -1229,7 +1134,7 @@ const COURSE = [
       ],
       pr: ['Toque só a mão direita: F-C, F-B, E-B.', 'Acrescente a fundamental na esquerda.', 'Comece pelo shell B: {D:m7} (1-7-3) → {G:7} (1-3-7) → {C:maj7} (1-7-3).'],
       chords: [{ r: 'D', t: 'm7', v: 'shell137', d: 'ii — 1-3-7' }, { r: 'G', t: '7', v: 'shell173', d: 'V — 1-7-3' }, { r: 'C', t: 'maj7', v: 'shell137', d: 'I — 1-3-7' }],
-      ex: { prompt: 'Monte o ii-V-I em F com shells.', items: [{ r: 'G', t: 'm7', v: 'shell137', label: 'ii de F (1-3-7)' }, { r: 'C', t: '7', v: 'shell173', label: 'V de F (1-7-3)' }, { r: 'F', t: 'maj7', v: 'shell137', label: 'I de F (1-3-7)' }] } },
+      ex: { prompt: 'Toque o ii-V-I em F com shells.', items: [{ r: 'G', t: 'm7', v: 'shell137', label: 'ii de F (1-3-7)' }, { r: 'C', t: '7', v: 'shell173', label: 'V de F (1-7-3)' }, { r: 'F', t: 'maj7', v: 'shell137', label: 'I de F (1-3-7)' }] } },
     { id: '2-4-3', t: 'Shells em menor e nos 12 tons', min: 10,
       goal: 'Usar shells no ii-V-i menor e em outros tons.',
       text: [
@@ -1239,7 +1144,7 @@ const COURSE = [
       ],
       pr: ['Toque o ii-V-i em C menor com shells.', 'Toque o ii-V-I em Eb e em Bb.', 'Faça 4 tons do ciclo em Teclado → ii-V-I (Shell).'],
       chords: [{ r: 'D', t: 'm7b5', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }, { r: 'C', t: 'm7', v: 'shell137' }, { r: 'F', t: 'm7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'Eb', t: 'maj7', v: 'shell137' }],
-      ex: { prompt: 'Monte o ii-V-I em Bb com shells.', items: [{ r: 'C', t: 'm7', v: 'shell137', label: 'ii de Bb (1-3-7)' }, { r: 'F', t: '7', v: 'shell173', label: 'V de Bb (1-7-3)' }, { r: 'Bb', t: 'maj7', v: 'shell137', label: 'I de Bb (1-3-7)' }] } },
+      ex: { prompt: 'Toque o ii-V-I em Bb com shells.', items: [{ r: 'C', t: 'm7', v: 'shell137', label: 'ii de Bb (1-3-7)' }, { r: 'F', t: '7', v: 'shell173', label: 'V de Bb (1-7-3)' }, { r: 'Bb', t: 'maj7', v: 'shell137', label: 'I de Bb (1-3-7)' }] } },
     { id: '2-4-4', t: 'Primeiro acompanhamento no ritmo', min: 10, groove: 'halves',
       goal: 'Acompanhar um I-vi-ii-V com shells em ritmo de mínimas.',
       text: [
@@ -1250,7 +1155,7 @@ const COURSE = [
       ],
       pr: ['Ouça o exemplo com "Tocar no ritmo" a 80 BPM.', 'Toque junto, segurando cada acorde dois tempos.', 'Aumente o andamento aos poucos até 120 BPM.'],
       chords: [{ r: 'C', t: 'maj7', v: 'shell137', d: 'I' }, { r: 'A', t: 'm7', v: 'shell137', d: 'vi' }, { r: 'D', t: 'm7', v: 'shell137', d: 'ii' }, { r: 'G', t: '7', v: 'shell173', d: 'V' }],
-      ex: { prompt: 'Monte o I-vi-ii-V em F com shells.', items: [{ r: 'F', t: 'maj7', v: 'shell137', label: 'I de F (1-3-7)' }, { r: 'D', t: 'm7', v: 'shell137', label: 'vi de F (1-3-7)' }, { r: 'G', t: 'm7', v: 'shell137', label: 'ii de F (1-3-7)' }, { r: 'C', t: '7', v: 'shell173', label: 'V de F (1-7-3)' }] } }
+      ex: { prompt: 'Toque o I-vi-ii-V em F com shells.', items: [{ r: 'F', t: 'maj7', v: 'shell137', label: 'I de F (1-3-7)' }, { r: 'D', t: 'm7', v: 'shell137', label: 'vi de F (1-3-7)' }, { r: 'G', t: 'm7', v: 'shell137', label: 'ii de F (1-3-7)' }, { r: 'C', t: '7', v: 'shell173', label: 'V de F (1-7-3)' }] } }
   ] }
   ]
 },
@@ -1266,9 +1171,9 @@ const COURSE = [
         'Em C: {D:m9} = F A C E · {G:13} = B E F A · {C:maj9} = E G B D.',
         'Toque na região do Dó central (entre C3 e C5): grave demais embola, agudo demais fica fino.'
       ],
-      pr: ['Toque a fundamental na esquerda e o voicing na direita; depois tire a fundamental.', 'Compare {D:m9} sem fundamental com {F:maj7}: são as mesmas teclas! O baixo define o nome.', 'Monte a forma A de maj7, m7 e 7 em C, F e Bb.'],
+      pr: ['Toque a fundamental na esquerda e o voicing na direita; depois tire a fundamental.', 'Compare {D:m9} sem fundamental com {F:maj7}: são as mesmas teclas! O baixo define o nome.', 'Toque a forma A de maj7, m7 e 7 em C, F e Bb.'],
       chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessA' }, { r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'D', t: 'm9', v: 'rootlessA', bass: true, d: 'Com a fundamental na mão esquerda' }],
-      ex: { prompt: 'Monte a forma A (3-5-7-9; no dominante 3-13-b7-9).', items: [{ r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '13', v: 'rootlessA' }, { r: 'F', t: 'maj9', v: 'rootlessA' }] } },
+      ex: { prompt: 'Toque a forma A (3-5-7-9; no dominante 3-13-b7-9).', items: [{ r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '13', v: 'rootlessA' }, { r: 'F', t: 'maj9', v: 'rootlessA' }] } },
     { id: '3-1-2', t: 'Rootless B (7-9-3-5)', min: 10,
       goal: 'Tocar a forma B, começando pela 7ª.',
       text: [
@@ -1277,9 +1182,9 @@ const COURSE = [
         'Em C: {D:m9} = C E F A · {G:13} = F A B E · {C:maj9} = B D E G.',
         'Ter as duas formas permite escolher sempre a mais próxima do acorde anterior.'
       ],
-      pr: ['Toque a forma A e logo depois a forma B do mesmo acorde.', 'Mantenha a nota mais grave entre C3 e C4.', 'Monte a forma B de maj7, m7 e 7 em C, F e Bb.'],
+      pr: ['Toque a forma A e logo depois a forma B do mesmo acorde.', 'Mantenha a nota mais grave entre C3 e C4.', 'Toque a forma B de maj7, m7 e 7 em C, F e Bb.'],
       chords: [{ r: 'D', t: 'm9', v: 'rootlessB' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessB' }],
-      ex: { prompt: 'Monte a forma B (7-9-3-5; no dominante b7-9-3-13).', items: [{ r: 'G', t: 'm9', v: 'rootlessB' }, { r: 'C', t: '13', v: 'rootlessB' }, { r: 'F', t: 'maj9', v: 'rootlessB' }] } },
+      ex: { prompt: 'Toque a forma B (7-9-3-5; no dominante b7-9-3-13).', items: [{ r: 'G', t: 'm9', v: 'rootlessB' }, { r: 'C', t: '13', v: 'rootlessB' }, { r: 'F', t: 'maj9', v: 'rootlessB' }] } },
     { id: '3-1-3', t: 'ii-V-I com rootless', min: 12,
       goal: 'Encadear A → B → A no ii-V-I com movimento mínimo.',
       text: [
@@ -1289,7 +1194,7 @@ const COURSE = [
       ],
       pr: ['Toque devagar, com a fundamental na mão esquerda.', 'Depois só a direita: ouça cada voz andar pouco.', 'Comece pela forma B: {D:m9} B → {G:13} A → {C:maj9} B.'],
       chords: [{ r: 'D', t: 'm9', v: 'rootlessA', d: 'ii — forma A' }, { r: 'G', t: '13', v: 'rootlessB', d: 'V — forma B' }, { r: 'C', t: 'maj9', v: 'rootlessA', d: 'I — forma A' }, { r: 'D', t: 'm9', v: 'rootlessB', d: 'ii — forma B' }, { r: 'G', t: '13', v: 'rootlessA', d: 'V — forma A' }, { r: 'C', t: 'maj9', v: 'rootlessB', d: 'I — forma B' }],
-      ex: { prompt: 'Monte o ii-V-I em F: A → B → A.', items: [{ r: 'G', t: 'm9', v: 'rootlessA', label: 'ii de F — forma A' }, { r: 'C', t: '13', v: 'rootlessB', label: 'V de F — forma B' }, { r: 'F', t: 'maj9', v: 'rootlessA', label: 'I de F — forma A' }] } }
+      ex: { prompt: 'Toque o ii-V-I em F: A → B → A.', items: [{ r: 'G', t: 'm9', v: 'rootlessA', label: 'ii de F — forma A' }, { r: 'C', t: '13', v: 'rootlessB', label: 'V de F — forma B' }, { r: 'F', t: 'maj9', v: 'rootlessA', label: 'I de F — forma A' }] } }
   ] },
   { t: 'Extensões', lessons: [
     { id: '3-2-1', t: 'A 9ª', min: 8,
@@ -1299,9 +1204,9 @@ const COURSE = [
         '{C:maj9} = C E G B D · {D:m9} = D F A C E · {G:9} = G B D F A.',
         'Com cinco notas a mão fica cheia: por isso no jazz se tira a 5ª (ou a fundamental, como nos rootless).'
       ],
-      pr: ['Toque {C:maj7} e depois {C:maj9}: ouça a 9ª "abrir" o acorde.', 'Faça o mesmo com {D:m7} → {D:m9} e {G:7} → {G:9}.', 'Monte cada um sem a 5ª: 1-3-7-9.'],
+      pr: ['Toque {C:maj7} e depois {C:maj9}: ouça a 9ª "abrir" o acorde.', 'Faça o mesmo com {D:m7} → {D:m9} e {G:7} → {G:9}.', 'Toque cada um sem a 5ª: 1-3-7-9.'],
       chords: [{ r: 'C', t: 'maj9' }, { r: 'D', t: 'm9' }, { r: 'G', t: '9' }],
-      ex: { prompt: 'Monte o acorde com 9ª (todas as notas).', items: [{ r: 'F', t: 'maj9' }, { r: 'A', t: 'm9' }, { r: 'D', t: '9' }] } },
+      ex: { prompt: 'Toque o acorde com 9ª (todas as notas).', items: [{ r: 'F', t: 'maj9' }, { r: 'A', t: 'm9' }, { r: 'D', t: '9' }] } },
     { id: '3-2-2', t: 'A 11ª e a #11', min: 9,
       goal: 'Usar 11 em acordes menores e #11 em maiores e dominantes.',
       text: [
@@ -1311,7 +1216,7 @@ const COURSE = [
       ],
       pr: ['Toque {C:maj7} com F por cima, depois com F#: compare.', 'Toque {D:m11} e ouça a 11ª (G) soar tranquila.', 'Toque {Bb:7#11} e ouça o E como uma cor brilhante.'],
       chords: [{ r: 'D', t: 'm11' }, { r: 'C', t: 'maj7#11' }, { r: 'Bb', t: '7#11' }],
-      ex: { prompt: 'Monte o acorde com todas as notas.', items: [{ r: 'A', t: 'm11' }, { r: 'F', t: 'maj7#11' }, { r: 'D', t: '7#11' }] } },
+      ex: { prompt: 'Toque o acorde com todas as notas.', items: [{ r: 'A', t: 'm11' }, { r: 'F', t: 'maj7#11' }, { r: 'D', t: '7#11' }] } },
     { id: '3-2-3', t: 'A 13ª e o 6/9', min: 9,
       goal: 'Usar a 13ª no dominante e o 6/9 como acorde de repouso.',
       text: [
@@ -1319,9 +1224,9 @@ const COURSE = [
         'O rootless A do dominante (**3 – 13 – b7 – 9**) já traz a 13ª.',
         'No acorde maior, a 6ª + 9ª formam o **6/9** ({C:69}): um acorde de repouso sem a 7ª maior, muito usado no final das músicas.'
       ],
-      pr: ['Toque {G:13} sem fundamental (B E F A) e resolva em {C:69}.', 'Compare {C:maj7} e {C:69} como acorde final.', 'Monte {F:13} nas formas A e B.'],
+      pr: ['Toque {G:13} sem fundamental (B E F A) e resolva em {C:69}.', 'Compare {C:maj7} e {C:69} como acorde final.', 'Toque {F:13} nas formas A e B.'],
       chords: [{ r: 'G', t: '13', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'C', t: '69' }],
-      ex: { prompt: 'Monte o acorde.', items: [{ r: 'D', t: '13', v: 'rootlessA' }, { r: 'Bb', t: '13', v: 'rootlessB' }, { r: 'F', t: '69' }] } }
+      ex: { prompt: 'Toque o acorde.', items: [{ r: 'D', t: '13', v: 'rootlessA' }, { r: 'Bb', t: '13', v: 'rootlessB' }, { r: 'F', t: '69' }] } }
   ] },
   { t: 'Dominantes alterados', lessons: [
     { id: '3-3-1', t: 'b9 e #9', min: 9,
@@ -1332,9 +1237,9 @@ const COURSE = [
         '**#9**: um tom e meio acima ({G:7#9}: A#). Soa "blues", porque é a mesma tecla da 3ª menor (Bb).',
         'As notas essenciais continuam: 3ª e b7.'
       ],
-      pr: ['Toque {G:7} → {C:maj7}, depois {G:7b9} → {C:m7}: ouça a diferença.', 'Toque {E:7#9} e repare na 3ª maior (G#) e na #9 (F##, a tecla G) juntas.', 'Monte b9 e #9 em três dominantes diferentes.'],
+      pr: ['Toque {G:7} → {C:maj7}, depois {G:7b9} → {C:m7}: ouça a diferença.', 'Toque {E:7#9} e repare na 3ª maior (G#) e na #9 (F##, a tecla G) juntas.', 'Toque b9 e #9 em três dominantes diferentes.'],
       chords: [{ r: 'G', t: '7b9' }, { r: 'G', t: '7#9' }, { r: 'C', t: '7#9' }],
-      ex: { prompt: 'Monte o dominante alterado.', items: [{ r: 'D', t: '7b9' }, { r: 'F', t: '7#9' }, { r: 'C', t: '7b9' }] } },
+      ex: { prompt: 'Toque o dominante alterado.', items: [{ r: 'D', t: '7b9' }, { r: 'F', t: '7#9' }, { r: 'C', t: '7b9' }] } },
     { id: '3-3-2', t: '#11 e b13', min: 9,
       goal: 'Usar #11 e b13 no acorde dominante.',
       text: [
@@ -1342,9 +1247,9 @@ const COURSE = [
         '**b13** (mesma tecla da #5): som escuro, que puxa para baixo: {G:7b13}. Em C menor, a b13 do G (Eb) é a própria 3ª do acorde de chegada.',
         'Combinações: **#11 vai bem com 9 e 13 naturais**; **b13 vai bem com b9 e #9**.'
       ],
-      pr: ['Toque {G:7#11} e resolva em {C:maj7}.', 'Toque {G:7b13} e resolva em {C:m7}: o Eb fica parado.', 'Monte #11 e b13 em D e em A.'],
+      pr: ['Toque {G:7#11} e resolva em {C:maj7}.', 'Toque {G:7b13} e resolva em {C:m7}: o Eb fica parado.', 'Toque #11 e b13 em D e em A.'],
       chords: [{ r: 'G', t: '7#11' }, { r: 'G', t: '7b13' }, { r: 'D', t: '7b13' }],
-      ex: { prompt: 'Monte o dominante alterado.', items: [{ r: 'D', t: '7#11' }, { r: 'A', t: '7b13' }, { r: 'F', t: '7#11' }] } },
+      ex: { prompt: 'Toque o dominante alterado.', items: [{ r: 'D', t: '7#11' }, { r: 'A', t: '7b13' }, { r: 'F', t: '7#11' }] } },
     { id: '3-3-3', t: 'O acorde alterado', min: 10,
       goal: 'Montar o 7alt (b9, #9, b13) e resolvê-lo.',
       text: [
@@ -1352,9 +1257,9 @@ const COURSE = [
         'Em rootless: forma A **3 – b13 – b7 – #9**; forma B **b7 – b9 – 3 – b13**.',
         'Use no V de um ii-V-i menor ou sempre que quiser tensão máxima antes do I. Cifras: {G:7alt}.'
       ],
-      pr: ['Toque {D:m7b5} → {G:7alt} → {C:m7}.', 'Compare {G:13} e {G:7alt} resolvendo em {C:maj7}.', 'Monte as duas formas de {G:7alt}.'],
+      pr: ['Toque {D:m7b5} → {G:7alt} → {C:m7}.', 'Compare {G:13} e {G:7alt} resolvendo em {C:maj7}.', 'Toque as duas formas de {G:7alt}.'],
       chords: [{ r: 'G', t: '7alt', v: 'rootlessA' }, { r: 'G', t: '7alt', v: 'rootlessB' }, { r: 'C', t: '7alt', v: 'rootlessA' }],
-      ex: { prompt: 'Monte o 7alt sem fundamental.', items: [{ r: 'C', t: '7alt', v: 'rootlessA' }, { r: 'F', t: '7alt', v: 'rootlessB' }, { r: 'Bb', t: '7alt', v: 'rootlessA' }] } }
+      ex: { prompt: 'Toque o 7alt sem fundamental.', items: [{ r: 'C', t: '7alt', v: 'rootlessA' }, { r: 'F', t: '7alt', v: 'rootlessB' }, { r: 'Bb', t: '7alt', v: 'rootlessA' }] } }
   ] },
   { t: 'Condução de vozes', lessons: [
     { id: '3-4-1', t: 'Notas comuns e movimento mínimo', min: 9,
@@ -1403,7 +1308,7 @@ const COURSE = [
       ],
       pr: ['Toque D-G-C com a esquerda e F-A com a direita.', 'Mova o desenho meio tom acima e volte.', 'Toque o desenho a partir de E, A e G.'],
       chords: [{ r: 'D', t: 'm11', v: 'quartal' }, { r: 'Eb', t: 'm11', v: 'quartal' }, { r: 'E', t: 'm11', v: 'quartal' }],
-      ex: { prompt: 'Monte o voicing So What.', items: [{ r: 'A', t: 'm11', v: 'quartal' }, { r: 'G', t: 'm11', v: 'quartal' }, { r: 'C', t: 'm11', v: 'quartal' }] } },
+      ex: { prompt: 'Toque o voicing So What.', items: [{ r: 'A', t: 'm11', v: 'quartal' }, { r: 'G', t: 'm11', v: 'quartal' }, { r: 'C', t: 'm11', v: 'quartal' }] } },
     { id: '4-1-2', t: 'Quartas no ii-V-I', min: 10,
       goal: 'Aplicar voicings em quartas a m7, 7 e maj7.',
       text: [
@@ -1413,7 +1318,7 @@ const COURSE = [
       ],
       pr: ['Ouça os três acordes com "Tocar todos".', 'Repare que {G:13} e {C:69} são pilhas de 4ªs iguais, em lugares diferentes.', 'Faça o ii-V-I em F.'],
       chords: [{ r: 'D', t: 'm7', v: 'quartal' }, { r: 'G', t: '13', v: 'quartal' }, { r: 'C', t: '69', v: 'quartal' }],
-      ex: { prompt: 'Monte o ii-V-I em F em quartas.', items: [{ r: 'G', t: 'm7', v: 'quartal', label: '{G:m7} em quartas (1-11-b7-b3-5)' }, { r: 'C', t: '13', v: 'quartal', label: '{C:13} em quartas (3-13-9-5)' }, { r: 'F', t: '69', v: 'quartal', label: '{F:69} em quartas (3-6-9-5)' }] } },
+      ex: { prompt: 'Toque o ii-V-I em F em quartas.', items: [{ r: 'G', t: 'm7', v: 'quartal', label: '{G:m7} em quartas (1-11-b7-b3-5)' }, { r: 'C', t: '13', v: 'quartal', label: '{C:13} em quartas (3-13-9-5)' }, { r: 'F', t: '69', v: 'quartal', label: '{F:69} em quartas (3-6-9-5)' }] } },
     { id: '4-1-3', t: 'Upper structure triads', min: 12,
       goal: 'Tocar uma tríade maior sobre o trítono do dominante.',
       text: [
@@ -1424,7 +1329,7 @@ const COURSE = [
       ],
       pr: ['Esquerda: E-Bb. Direita: alterne as tríades de D, Ab e A.', 'Resolva cada uma em {F:maj7}.', 'Transponha para {G:7}: tríades de A, Eb e E.'],
       chords: [{ r: 'C', t: '13', v: 'ust', tri: '2', d: 'Tríade de D sobre C7: 9, #11, 13' }, { r: 'C', t: '7alt', v: 'ust', tri: 'b6', d: 'Tríade de Ab sobre C7: b13, 1, #9' }, { r: 'C', t: '13b9', v: 'ust', tri: '6', d: 'Tríade de A sobre C7: 13, b9, 3' }],
-      ex: { prompt: 'Monte trítono + tríade.', items: [{ r: 'G', t: '13', v: 'ust', tri: '2', label: 'B e F + tríade de A (sobre {G:7})' }, { r: 'G', t: '7alt', v: 'ust', tri: 'b6', label: 'B e F + tríade de Eb (sobre {G:7})' }, { r: 'F', t: '13', v: 'ust', tri: '2', label: 'A e Eb + tríade de G (sobre {F:7})' }] } }
+      ex: { prompt: 'Toque trítono + tríade.', items: [{ r: 'G', t: '13', v: 'ust', tri: '2', label: 'B e F + tríade de A (sobre {G:7})' }, { r: 'G', t: '7alt', v: 'ust', tri: 'b6', label: 'B e F + tríade de Eb (sobre {G:7})' }, { r: 'F', t: '13', v: 'ust', tri: '2', label: 'A e Eb + tríade de G (sobre {F:7})' }] } }
   ] },
   { t: 'Drop 2 e block chords', lessons: [
     { id: '4-2-1', t: 'Drop 2', min: 10,
@@ -1436,7 +1341,7 @@ const COURSE = [
       ],
       pr: ['Toque {C:maj7} fechado e depois o drop 2: G na esquerda, C E B na direita.', 'Faça o drop 2 nas 4 inversões de {C:maj7}.', 'Aplique em {D:m7} e {G:7}.'],
       chords: [{ r: 'C', t: 'maj7', d: 'Fechado: C E G B' }, { r: 'C', t: 'maj7', v: 'drop2' }, { r: 'D', t: 'm7', v: 'drop2', inv: 1 }, { r: 'G', t: '7', v: 'drop2', inv: 2 }],
-      ex: { prompt: 'Monte em drop 2 (as notas valem em qualquer posição).', items: [{ r: 'F', t: 'maj7', v: 'drop2' }, { r: 'A', t: 'm7', v: 'drop2' }, { r: 'D', t: '7', v: 'drop2' }] } },
+      ex: { prompt: 'Toque em drop 2 (as notas valem em qualquer posição).', items: [{ r: 'F', t: 'maj7', v: 'drop2' }, { r: 'A', t: 'm7', v: 'drop2' }, { r: 'D', t: '7', v: 'drop2' }] } },
     { id: '4-2-2', t: 'Drop 2+4', min: 10,
       goal: 'Descer a 2ª e a 4ª vozes para um som mais aberto.',
       text: [
@@ -1446,7 +1351,7 @@ const COURSE = [
       ],
       pr: ['Toque {C:maj7} fechado, em drop 2 e em drop 2+4, um depois do outro.', 'Faça o ii-V-I em drop 2+4.', 'Toque em andamento lento, deixando soar.'],
       chords: [{ r: 'C', t: 'maj7', v: 'drop24' }, { r: 'D', t: 'm7', v: 'drop24' }, { r: 'G', t: '7', v: 'drop24' }],
-      ex: { prompt: 'Monte em drop 2+4.', items: [{ r: 'F', t: 'maj7', v: 'drop24' }, { r: 'A', t: 'm7', v: 'drop24' }, { r: 'D', t: '7', v: 'drop24' }] } },
+      ex: { prompt: 'Toque em drop 2+4.', items: [{ r: 'F', t: 'maj7', v: 'drop24' }, { r: 'A', t: 'm7', v: 'drop24' }, { r: 'D', t: '7', v: 'drop24' }] } },
     { id: '4-2-3', t: 'Block chords', min: 12,
       goal: 'Harmonizar uma nota de melodia com acorde em bloco e melodia dobrada.',
       text: [
@@ -1456,7 +1361,7 @@ const COURSE = [
       ],
       pr: ['Toque a melodia C – B – C com block chords: {C:6}, {B:dim7}, {C:6}.', 'Toque devagar, mãos juntas, como se fosse uma só.', 'Tente a melodia D (sobre {G:7}) – C (sobre {C:6}).'],
       chords: [{ r: 'C', t: '6', n: ['C4', 'E4', 'G4', 'A4', 'C5'], d: 'C6 com a melodia C dobrada' }, { r: 'B', t: 'dim7', n: ['B3', 'D4', 'F4', 'Ab4', 'B4'], d: 'Diminuto de passagem, melodia B' }, { r: 'G', t: '7', n: ['D4', 'F4', 'G4', 'B4', 'D5'], d: 'G7 com a melodia D dobrada' }],
-      ex: { prompt: 'Monte o acorde do bloco (qualquer posição).', items: [{ r: 'C', t: '6', label: '{C:6} em bloco' }, { r: 'B', t: 'dim7', label: 'O diminuto de passagem para melodia B' }, { r: 'F', t: '6', label: '{F:6} em bloco' }] } }
+      ex: { prompt: 'Toque o acorde do bloco (qualquer posição).', items: [{ r: 'C', t: '6', label: '{C:6} em bloco' }, { r: 'B', t: 'dim7', label: 'O diminuto de passagem para melodia B' }, { r: 'F', t: '6', label: '{F:6} em bloco' }] } }
   ] },
   { t: 'Substituições', lessons: [
     { id: '4-3-1', t: 'Substituição trítono', min: 10,
@@ -1468,7 +1373,7 @@ const COURSE = [
       ],
       pr: ['Toque {D:m7} → {G:7} → {C:maj7} e depois {D:m7} → {Db:7} → {C:maj7}.', 'Com shells, compare as notas-guia de {G:7} e {Db:7}.', 'Encontre o subV de {A:7} (resposta: {Eb:7}).'],
       chords: [{ r: 'D', t: 'm7' }, { r: 'G', t: '7', v: 'shell173', d: 'V7: trítono B-F' }, { r: 'Db', t: '7', v: 'shell137', d: 'SubV: trítono F-Cb (mesmas teclas)' }, { r: 'C', t: 'maj7' }],
-      ex: { prompt: 'Monte o subV.', items: [{ r: 'Ab', t: '7', label: 'O subV de {D:7}' }, { r: 'Gb', t: '7', label: 'O subV de {C:7}' }, { r: 'Db', t: '7', label: 'O subV de {G:7}' }] } },
+      ex: { prompt: 'Toque o subV.', items: [{ r: 'Ab', t: '7', label: 'O subV de {D:7}' }, { r: 'Gb', t: '7', label: 'O subV de {C:7}' }, { r: 'Db', t: '7', label: 'O subV de {G:7}' }] } },
     { id: '4-3-2', t: 'Dominantes secundários', min: 10,
       goal: 'Preparar qualquer acorde do campo com o seu próprio V7.',
       text: [
@@ -1478,7 +1383,7 @@ const COURSE = [
       ],
       pr: ['Toque {C:maj7} – {A:7} – {D:m7} – {G:7} – {C:maj7}.', 'Toque {E:7} → {A:m7} e ouça o G# subir para A.', 'Crie o V7/IV: {C:7} → {F:maj7}.'],
       chords: [{ r: 'C', t: 'maj7', d: 'I' }, { r: 'A', t: '7', d: 'V7/ii' }, { r: 'D', t: 'm7', d: 'ii' }, { r: 'G', t: '7', d: 'V' }, { r: 'E', t: '7', d: 'V7/vi' }, { r: 'A', t: 'm7', d: 'vi' }],
-      ex: { prompt: 'Monte o dominante secundário em C maior.', items: [{ r: 'B', t: '7', label: 'V7/iii (prepara {E:m7})' }, { r: 'C', t: '7', label: 'V7/IV (prepara {F:maj7})' }, { r: 'D', t: '7', label: 'V7/V (prepara {G:7})' }] } },
+      ex: { prompt: 'Toque o dominante secundário em C maior.', items: [{ r: 'B', t: '7', label: 'V7/iii (prepara {E:m7})' }, { r: 'C', t: '7', label: 'V7/IV (prepara {F:maj7})' }, { r: 'D', t: '7', label: 'V7/V (prepara {G:7})' }] } },
     { id: '4-3-3', t: 'Diminutos de passagem', min: 10,
       goal: 'Ligar acordes vizinhos com diminutos cromáticos.',
       text: [
@@ -1488,7 +1393,7 @@ const COURSE = [
       ],
       pr: ['Toque a escada {C:maj7} → {C#:dim7} → {D:m7} → {D#:dim7} → {E:m7}.', 'Mantenha as notas comuns entre os acordes.', 'Tente descendo: {E:m7} → {Eb:dim7} → {D:m7}.'],
       chords: [{ r: 'C', t: 'maj7' }, { r: 'C#', t: 'dim7' }, { r: 'D', t: 'm7' }, { r: 'D#', t: 'dim7' }, { r: 'E', t: 'm7' }],
-      ex: { prompt: 'Monte o diminuto de passagem.', items: [{ r: 'F#', t: 'dim7', label: 'O diminuto entre {F:maj7} e {G:m7}' }, { r: 'G#', t: 'dim7', label: 'O diminuto entre {G:m7} e {A:m7}' }, { r: 'C#', t: 'dim7', label: '{A:7b9} sem a fundamental' }] } }
+      ex: { prompt: 'Toque o diminuto de passagem.', items: [{ r: 'F#', t: 'dim7', label: 'O diminuto entre {F:maj7} e {G:m7}' }, { r: 'G#', t: 'dim7', label: 'O diminuto entre {G:m7} e {A:m7}' }, { r: 'C#', t: 'dim7', label: '{A:7b9} sem a fundamental' }] } }
   ] }
   ]
 },
@@ -1506,7 +1411,7 @@ const COURSE = [
       ],
       pr: ['Ouça o exemplo com "Tocar no ritmo".', 'Bata o ritmo na mesa contando em voz alta.', 'Toque junto com o metrônomo, um acorde por compasso.'],
       chords: [{ r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '13', v: 'rootlessB' }, { r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'A', t: '7alt', v: 'rootlessB' }],
-      ex: { prompt: 'Monte os voicings do ii-V-I em F para tocar no ritmo.', items: [{ r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '13', v: 'rootlessB' }, { r: 'F', t: 'maj9', v: 'rootlessA' }] } },
+      ex: { prompt: 'Toque os voicings do ii-V-I em F para tocar no ritmo.', items: [{ r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '13', v: 'rootlessB' }, { r: 'F', t: 'maj9', v: 'rootlessA' }] } },
     { id: '5-1-2', t: 'Antecipações e figuras', min: 10, groove: 'antecipa',
       goal: 'Antecipar acordes em colcheia e variar as figuras rítmicas.',
       text: [
@@ -1516,7 +1421,7 @@ const COURSE = [
       ],
       pr: ['Ouça com "Tocar no ritmo".', 'Conte "4 e" e ataque no "e".', 'Alterne um compasso de Charleston e um de antecipação.'],
       chords: [{ r: 'C', t: 'maj9', v: 'rootlessA' }, { r: 'A', t: '7alt', v: 'rootlessB' }, { r: 'D', t: 'm9', v: 'rootlessA' }, { r: 'G', t: '7alt', v: 'rootlessB' }],
-      ex: { prompt: 'Monte o turnaround em F.', items: [{ r: 'F', t: 'maj9', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }, { r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '7alt', v: 'rootlessB' }] } }
+      ex: { prompt: 'Toque o turnaround em F.', items: [{ r: 'F', t: 'maj9', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }, { r: 'G', t: 'm9', v: 'rootlessA' }, { r: 'C', t: '7alt', v: 'rootlessB' }] } }
   ] },
   { t: 'Reharmonização', lessons: [
     { id: '5-2-1', t: 'Reharmonizar com ii-V', min: 12,
@@ -1528,7 +1433,7 @@ const COURSE = [
       ],
       pr: ['Toque {C:maj7} – {D:m7} – {G:7} – {C:maj7}, depois a versão reharmonizada.', 'Escolha outro alvo: prepare {F:maj7} com {G:m7} – {C:7}.', 'Tente a versão menor do ii-V: {E:m7b5} – {A:7b9}.'],
       chords: [{ r: 'C', t: 'maj7' }, { r: 'E', t: 'm7', d: 'ii de Dm' }, { r: 'A', t: '7', d: 'V de Dm' }, { r: 'D', t: 'm7' }, { r: 'G', t: '7' }],
-      ex: { prompt: 'Monte os ii-V que preparam os alvos.', items: [{ r: 'G', t: 'm7', label: 'ii que prepara {F:maj7}' }, { r: 'C', t: '7', label: 'V que prepara {F:maj7}' }, { r: 'E', t: 'm7b5', label: 'ii menor que prepara {D:m7}' }, { r: 'A', t: '7b9', label: 'V7(b9) que prepara {D:m7}' }] } },
+      ex: { prompt: 'Toque os ii-V que preparam os alvos.', items: [{ r: 'G', t: 'm7', label: 'ii que prepara {F:maj7}' }, { r: 'C', t: '7', label: 'V que prepara {F:maj7}' }, { r: 'E', t: 'm7b5', label: 'ii menor que prepara {D:m7}' }, { r: 'A', t: '7b9', label: 'V7(b9) que prepara {D:m7}' }] } },
     { id: '5-2-2', t: 'Empréstimo modal', min: 10,
       goal: 'Usar acordes do tom menor paralelo dentro do maior.',
       text: [
@@ -1538,7 +1443,7 @@ const COURSE = [
       ],
       pr: ['Toque {F:maj7} → {F:m6} → {C:maj7} e ouça o A cair para Ab e depois para G.', 'Troque o V7 por {Bb:7} antes do I.', 'Experimente {Ab:maj7} → {G:7} → {C:maj7}.'],
       chords: [{ r: 'F', t: 'maj7', d: 'IV' }, { r: 'F', t: 'm6', d: 'iv menor (emprestado)' }, { r: 'Bb', t: '7', d: 'bVII7 (emprestado)' }, { r: 'Ab', t: 'maj7', d: 'bVImaj7 (emprestado)' }, { r: 'C', t: 'maj7', d: 'I' }],
-      ex: { prompt: 'Monte os acordes emprestados em G maior.', items: [{ r: 'C', t: 'm6', label: 'iv menor em G' }, { r: 'F', t: '7', label: 'bVII7 em G' }, { r: 'Eb', t: 'maj7', label: 'bVImaj7 em G' }] } },
+      ex: { prompt: 'Toque os acordes emprestados em G maior.', items: [{ r: 'C', t: 'm6', label: 'iv menor em G' }, { r: 'F', t: '7', label: 'bVII7 em G' }, { r: 'Eb', t: 'maj7', label: 'bVImaj7 em G' }] } },
     { id: '5-2-3', t: 'Coltrane changes', min: 12,
       goal: 'Tocar o ciclo de terças maiores com os dominantes que o ligam.',
       text: [
@@ -1548,7 +1453,7 @@ const COURSE = [
       ],
       pr: ['Toque só os tons-alvo: C, Ab, E.', 'Acrescente os dominantes com shells, para a mão não pular.', 'Use "Tocar todos" a 60 BPM e toque junto.'],
       chords: [{ r: 'C', t: 'maj7' }, { r: 'Eb', t: '7' }, { r: 'Ab', t: 'maj7' }, { r: 'B', t: '7' }, { r: 'E', t: 'maj7' }, { r: 'G', t: '7' }, { r: 'C', t: 'maj7' }],
-      ex: { prompt: 'Monte os dominantes que ligam os tons.', items: [{ r: 'Eb', t: '7', label: 'O V7 que leva a Ab' }, { r: 'B', t: '7', label: 'O V7 que leva a E' }, { r: 'G', t: '7', label: 'O V7 que leva a C' }] } }
+      ex: { prompt: 'Toque os dominantes que ligam os tons.', items: [{ r: 'Eb', t: '7', label: 'O V7 que leva a Ab' }, { r: 'B', t: '7', label: 'O V7 que leva a E' }, { r: 'G', t: '7', label: 'O V7 que leva a C' }] } }
   ] },
   { t: 'Standards (progressões)', lessons: [
     { id: '5-3-1', t: 'Progressão de Autumn Leaves', min: 12, groove: 'charleston',
@@ -1560,7 +1465,7 @@ const COURSE = [
       ],
       pr: ['Ouça com "Tocar no ritmo".', 'Toque um acorde por compasso, com Charleston.', 'Depois toque shells na esquerda e notas da escala de G menor na direita.'],
       chords: [{ r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'Bb', t: 'maj9', v: 'rootlessA' }, { r: 'Eb', t: 'maj9', v: 'rootlessB' }, { r: 'A', t: 'm7b5', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }, { r: 'G', t: 'm6' }],
-      ex: { prompt: 'Monte os voicings da progressão.', items: [{ r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'A', t: 'm7b5', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }] } },
+      ex: { prompt: 'Toque os voicings da progressão.', items: [{ r: 'C', t: 'm9', v: 'rootlessA' }, { r: 'F', t: '13', v: 'rootlessB' }, { r: 'A', t: 'm7b5', v: 'rootlessA' }, { r: 'D', t: '7alt', v: 'rootlessB' }] } },
     { id: '5-3-2', t: 'Progressão de All The Things You Are', min: 12,
       goal: 'Tocar o início da progressão, que anda pelo ciclo das quintas.',
       text: [
@@ -1570,7 +1475,7 @@ const COURSE = [
       ],
       pr: ['Ouça com "Tocar todos".', 'Toque com shells: 1-3-7 e 1-7-3 alternados.', 'Depois toque com rootless A e B.'],
       chords: [{ r: 'F', t: 'm7', v: 'shell137' }, { r: 'Bb', t: 'm7', v: 'shell173' }, { r: 'Eb', t: '7', v: 'shell137' }, { r: 'Ab', t: 'maj7', v: 'shell173' }, { r: 'Db', t: 'maj7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }, { r: 'C', t: 'maj7', v: 'shell137' }],
-      ex: { prompt: 'Monte com shells.', items: [{ r: 'Bb', t: 'm7', v: 'shell137' }, { r: 'Eb', t: '7', v: 'shell173' }, { r: 'Ab', t: 'maj7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }] } },
+      ex: { prompt: 'Toque com shells.', items: [{ r: 'Bb', t: 'm7', v: 'shell137' }, { r: 'Eb', t: '7', v: 'shell173' }, { r: 'Ab', t: 'maj7', v: 'shell137' }, { r: 'G', t: '7', v: 'shell173' }] } },
     { id: '5-3-3', t: 'Progressão de Blue Bossa', min: 12, groove: 'bossa',
       goal: 'Tocar a progressão em C menor com a modulação para Db.',
       text: [
@@ -1580,7 +1485,7 @@ const COURSE = [
       ],
       pr: ['Ouça com "Tocar no ritmo".', 'Toque com shells, contando 1-2-3-4.', 'Depois use rootless e o ritmo de bossa.'],
       chords: [{ r: 'C', t: 'm7' }, { r: 'F', t: 'm7' }, { r: 'D', t: 'm7b5' }, { r: 'G', t: '7b9' }, { r: 'Eb', t: 'm7' }, { r: 'Ab', t: '7' }, { r: 'Db', t: 'maj7' }],
-      ex: { prompt: 'Monte os acordes da progressão.', items: [{ r: 'F', t: 'm7' }, { r: 'D', t: 'm7b5' }, { r: 'Eb', t: 'm7' }, { r: 'Ab', t: '7' }] } },
+      ex: { prompt: 'Toque os acordes da progressão.', items: [{ r: 'F', t: 'm7' }, { r: 'D', t: 'm7b5' }, { r: 'Eb', t: 'm7' }, { r: 'Ab', t: '7' }] } },
     { id: '5-3-4', t: 'Jazz blues em F', min: 12, groove: 'charleston',
       goal: 'Tocar os 12 compassos do jazz blues com ii-Vs.',
       text: [
@@ -1590,7 +1495,7 @@ const COURSE = [
       ],
       pr: ['Ouça com "Tocar no ritmo" (um acorde por compasso, versão simplificada).', 'Toque com shells, alternando 1-3-7 e 1-7-3.', 'Toque a forma completa três vezes seguidas sem parar.'],
       chords: [{ r: 'F', t: '7', v: 'shell137' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'F', t: '7', v: 'shell137' }, { r: 'C', t: 'm7', v: 'shell173' }, { r: 'Bb', t: '7', v: 'shell173' }, { r: 'B', t: 'dim7' }, { r: 'F', t: '7', v: 'shell137' }, { r: 'D', t: '7', v: 'shell173' }, { r: 'G', t: 'm7', v: 'shell137' }, { r: 'C', t: '7', v: 'shell173' }, { r: 'F', t: '7', v: 'shell137' }, { r: 'C', t: '7', v: 'shell173' }],
-      ex: { prompt: 'Monte os acordes-chave do blues.', items: [{ r: 'Bb', t: '7', v: 'shell173' }, { r: 'B', t: 'dim7' }, { r: 'D', t: '7', v: 'shell173' }, { r: 'G', t: 'm7', v: 'shell137' }] } }
+      ex: { prompt: 'Toque os acordes-chave do blues.', items: [{ r: 'Bb', t: '7', v: 'shell173' }, { r: 'B', t: 'dim7' }, { r: 'D', t: '7', v: 'shell173' }, { r: 'G', t: 'm7', v: 'shell137' }] } }
   ] }
   ]
 }
@@ -1802,6 +1707,73 @@ function mountBuilder(host, o) {
   return { load, onMidi, piano: pv, get solved() { return solved; } };
 }
 
+/* Mãos: separa no maior intervalo (5+ semitons): grave = esquerda, agudo = direita */
+function splitHands(V) {
+  const ns = [...V.notes].sort((x, y) => x.midi - y.midi);
+  let cut = -1, gap = 4;
+  for (let k = 0; k < ns.length - 1; k++) { const g = ns[k + 1].midi - ns[k].midi; if (g > gap) { gap = g; cut = k; } }
+  return cut < 0 ? { lh: [], rh: ns } : { lh: ns.slice(0, cut + 1), rh: ns.slice(cut + 1) };
+}
+const noteOct = n => `${n.name}${Math.floor(n.midi / 12) - 1}`;
+/* Guia de prática: mostra o acorde, as teclas e as mãos; você toca no teclado físico e avança.
+   Com teclado MIDI conectado, o app confere e avança sozinho. */
+function mountGuide(host, items, o = {}) {
+  host.innerHTML = `<div class="steps" data-steps></div>
+    <div class="row" style="justify-content:space-between"><span class="muted small" data-count></span><span class="midi-live" data-midi></span></div>
+    <div class="guide-name" data-name aria-live="polite"></div><div class="muted" data-desc></div>
+    <div class="hands" data-hands></div>
+    <div data-piano></div>
+    <div class="player">
+      <button class="btn primary lg" data-act="next">${icon('check')} Toquei</button>
+      <button class="btn" data-act="hear">${icon('play')} Ouvir</button>
+      <button class="btn" data-act="arp" aria-label="Ouvir arpejado">${icon('arp')}</button>
+    </div>
+    <div class="fb" data-fb aria-live="polite"></div>
+    <div class="ctrl" data-end></div>`;
+  const pv = new Piano($('[data-piano]', host));
+  const ok = items.map(() => !!o.done);
+  let i = 0;
+  const fb = $('[data-fb]', host);
+  const paint = () => { $('[data-steps]', host).innerHTML = items.map((_, k) => `<i class="${ok[k] ? 'done' : k === i ? 'cur' : ''}"></i>`).join(''); };
+  const midiTag = () => { $('[data-midi]', host).innerHTML = Midi.status === 'on' ? `${icon('midi')} MIDI conferindo` : ''; };
+  function show(k, sound) {
+    i = k; const { it, V } = items[k];
+    pv.setNotes(V.notes);
+    $('[data-count]', host).textContent = `Acorde ${k + 1} de ${items.length}`;
+    $('[data-name]', host).textContent = V.name;
+    $('[data-desc]', host).innerHTML = it.label ? fmt(it.label) : (V.desc || (V.t && TYPES[V.t] ? esc(TYPES[V.t].n) : ''));
+    const H = splitHands(V), hand = (t, ns) => `<div class="hand ${ns.length ? '' : 'off'}"><p class="eyebrow">${t}</p><b>${ns.length ? ns.map(noteOct).join('  ') : 'livre'}</b></div>`;
+    $('[data-hands]', host).innerHTML = hand('Mão esquerda', H.lh) + hand('Mão direita', H.rh);
+    fb.className = 'fb'; fb.innerHTML = '';
+    $('[data-act=next]', host).innerHTML = `${icon('check')} ${k === items.length - 1 ? 'Toquei, terminar' : 'Toquei'}`;
+    paint(); midiTag();
+    if (sound) Player.block(V.midis);
+  }
+  function advance() {
+    ok[i] = true; logAct('practice');
+    const { V } = items[i]; if (V.r && V.t) markChord(V.r, V.t, true);
+    const n = items.findIndex((_, k) => k > i && !ok[k]), nx = n >= 0 ? n : ok.findIndex(x => !x);
+    if (nx >= 0) show(nx, true);
+    else { paint(); $('[data-end]', host).innerHTML = o.doneHtml || ''; if (o.onDone) o.onDone(); }
+    if (o.onChange) o.onChange();
+  }
+  host.addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const V = items[i].V;
+    if (b.dataset.act === 'next') advance();
+    else if (b.dataset.act === 'hear') Player.block(V.midis);
+    else if (b.dataset.act === 'arp') Player.arp(V.midis);
+  });
+  const onMidi = held => {
+    midiTag();
+    if (!held.length) return;
+    const res = checkNotes(held, items[i].V, {});
+    if (res.ok) { fb.className = 'fb ok'; fb.innerHTML = `${icon('check')}<span>Isso! ${esc(items[i].V.name)}</span>`; setTimeout(() => { if (host.isConnected) advance(); }, 500); }
+  };
+  show(0, false);
+  return { onMidi, get done() { return ok.every(Boolean); }, skip() { ok.fill(true); paint(); if (o.onChange) o.onChange(); } };
+}
+
 /* Sequência de acordes para montar no teclado (exercícios, encadear e teste) */
 function mountDrill(host, items, o = {}) {
   host.innerHTML = `<div class="steps" data-steps></div><div data-b></div><div class="ctrl" data-next></div>`;
@@ -1883,7 +1855,7 @@ VIEWS.hoje = el => {
 /* ---------- TRILHA ---------- */
 VIEWS.trilha = el => {
   const nx = nextLesson();
-  let html = `<h1>Trilha</h1><p class="muted">${COURSE.length} níveis, do campo harmônico aos standards. Cada aula libera a próxima.</p>`;
+  let html = `<h1>Trilha</h1><p class="muted">${COURSE.length} níveis, dos shell voicings aos standards. Cada aula libera a próxima.</p>`;
   COURSE.forEach((L, li) => {
     const ls = levelStats(li), reach = levelReachable(li);
     const open = nx ? nx.li === li : li === 0;
@@ -1913,34 +1885,33 @@ VIEWS.aula = (el, id) => {
   const L = les.level, M = les.module;
   const levelLessons = ALL.filter(l => l.li === les.li), pos = levelLessons.indexOf(les) + 1;
   const chords = les.chords.map(resolve);
-  const text = les.text || ['Explore os acordes no teclado, toque em bloco e arpejado e depois monte cada um.'];
-  const ex = les.ex || { prompt: 'Monte cada acorde no teclado (qualquer oitava).', items: les.chords };
-  const mItems = ex.items.map(it => ({ it, V: resolve(it) }));
-  const cItems = les.chords.map((it, k) => ({ it: { ...it, label: null }, V: chords[k] }));
+  const text = les.text || ['Ouça os acordes e toque cada um no seu teclado.'];
+  const ex = les.ex || { prompt: 'Toque cada acorde no seu teclado.', items: les.chords };
+  const gItems = ex.items.map(it => ({ it, V: resolve(it) }));
   const prev = isDone(les.id);
   el.innerHTML = `
     ${backLink('#/trilha', 'Trilha')}
     <p class="eyebrow">Nível ${les.li + 1} · ${esc(L.t)} — ${esc(M.t)}</p>
     <h1>${esc(les.t)}</h1>
     <div class="meta"><span>${icon('clock')}${les.min} min</span><span>Aula ${pos} de ${levelLessons.length}</span>${prev ? `<span class="ok">${icon('check')}Concluída</span>` : ''}</div>
-    <div class="stepper" role="tablist" aria-label="Etapas da aula">${['Ouvir', 'Montar', 'Encadear'].map((t, i) => `<button role="tab" id="st${i}" aria-controls="pn${i}" data-step="${i}"><b>${i + 1}</b>${t}</button>`).join('')}</div>
+    <div class="stepper" role="tablist" aria-label="Etapas da aula">${['Ver e ouvir', 'Tocar', 'Tocar junto'].map((t, i) => `<button role="tab" id="st${i}" aria-controls="pn${i}" data-step="${i}"><b>${i + 1}</b>${t}</button>`).join('')}</div>
     <div class="pane" id="pn0" role="tabpanel" aria-labelledby="st0">
       <div class="callout"><p>${fmt(les.goal)}</p></div>
       ${text.map(p => `<p>${fmt(p)}</p>`).join('')}
-      <h2>No teclado</h2><p class="muted small">Toque cada acorde, ouça em bloco e arpejado${les.groove ? ' e no ritmo' : ''}.</p><div id="viewer"></div>
+      <h2>Os acordes da aula</h2><p class="muted small">Toque em cada nome para ver as teclas e ouvir.</p><div id="viewer"></div>
     </div>
     <div class="pane" id="pn1" role="tabpanel" aria-labelledby="st1" hidden>
-      <h2>Monte os acordes</h2><p class="muted">${fmt(ex.prompt)}</p><div id="d1"></div>
+      <h2>Toque no seu teclado</h2><p class="muted">${fmt(ex.prompt)} O app mostra as teclas e qual mão usa cada nota; toque no seu teclado e avance.</p><div id="guide"></div>
     </div>
     <div class="pane" id="pn2" role="tabpanel" aria-labelledby="st2" hidden>
-      <h2>Encadeie a progressão</h2><p class="muted">Monte os acordes da aula na ordem, como numa música. Procure mover a mão o mínimo possível.</p><div id="d2"></div>
-      ${les.pr ? `<h2>Agora toque sozinho</h2><p class="muted small">Marque cada passo ao terminar.</p><ul class="checks">${les.pr.map(x => `<li><label><input type="checkbox"><span>${fmt(x)}</span></label></li>`).join('')}</ul>` : ''}
+      <h2>Toque junto</h2><p class="muted">Aperte ${les.groove ? '"No ritmo"' : '"Tocar todos"'} e acompanhe: cada acorde acende no teclado na hora de tocar. Comece devagar.</p><div id="viewer2"></div>
+      ${les.pr ? `<h2>Rotina</h2><ul class="checks">${les.pr.map(x => `<li><label><input type="checkbox"><span>${fmt(x)}</span></label></li>`).join('')}</ul>` : ''}
       <div id="finish" style="margin-top:var(--s6)"></div>
     </div>
     <div class="stepbar" id="stepbar"><button class="btn" id="stPrev">${icon('back')} Voltar</button><button class="btn primary" id="stNext"></button></div>`;
-  mountViewer($('#viewer', el), chords, { groove: les.groove });
-  const D1 = mountDrill($('#d1', el), mItems, { done: prev, doneHtml: `<div class="fb ok">${icon('star')}<span>Acordes montados! Siga para encadear.</span></div>`, onChange: () => { paintSteps(); updateFinish(); } });
-  const D2 = mountDrill($('#d2', el), cItems, { done: prev, auto: true, doneHtml: `<div class="fb ok">${icon('star')}<span>Progressão completa!</span></div>`, onChange: () => { paintSteps(); updateFinish(); } });
+  mountViewer($('#viewer', el), chords);
+  const G = mountGuide($('#guide', el), gItems, { done: prev, doneHtml: `<div class="fb ok">${icon('star')}<span>Pronto! Agora toque junto com o app.</span></div><button class="btn primary" id="toJunto">Tocar junto ${icon('next')}</button>`, onDone: () => { const b = $('#toJunto', el); if (b) b.onclick = () => setStep(2); }, onChange: () => { paintSteps(); updateFinish(); } });
+  mountViewer($('#viewer2', el), chords, { groove: les.groove, stableFrame: true });
   let step = 0; const seen = [true, false, false];
   const setStep = (i, scroll = true) => {
     step = i; seen[i] = true;
@@ -1948,14 +1919,14 @@ VIEWS.aula = (el, id) => {
     $$('.stepper button', el).forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
     $('#stPrev', el).hidden = i === 0;
     const nx = $('#stNext', el); nx.hidden = i === 2;
-    nx.innerHTML = i === 0 ? `Montar os acordes ${icon('next')}` : `Encadear ${icon('next')}`;
-    CUR.onMidi = i === 1 ? D1.B.onMidi : i === 2 ? D2.B.onMidi : null;
+    nx.innerHTML = i === 0 ? `Tocar no teclado ${icon('next')}` : `Tocar junto ${icon('next')}`;
+    CUR.onMidi = i === 1 ? G.onMidi : null;
     PIANOS.forEach(p => { if (p.defOct() !== p._def) p.render(); });
-    paintSteps();
+    paintSteps(); updateFinish();
     if (scroll) $('.stepper', el).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   function paintSteps() {
-    const done = [seen[1] || prev, D1.done, D2.done];
+    const done = [seen[1] || prev, G.done, seen[2] && G.done || prev];
     $$('.stepper button', el).forEach((b, k) => { b.classList.toggle('done', !!done[k]); $('b', b).innerHTML = done[k] && k !== step ? icon('check') : String(k + 1); });
   }
   $('.stepper', el).addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) setStep(+b.dataset.step); });
@@ -1964,21 +1935,21 @@ VIEWS.aula = (el, id) => {
   function updateFinish() {
     const f = $('#finish', el);
     if (f.dataset.final) return;
-    const ready = D1.done && D2.done;
-    const miss = !D1.done ? 'Falta montar os acordes (etapa 2).' : 'Falta encadear a progressão.';
+    const ready = G.done;
     f.innerHTML = `<button class="btn primary block lg" id="finishBtn" ${ready ? '' : 'disabled'}>Concluir aula</button>
-      <p class="muted small center" style="margin-top:8px">${ready ? 'Tudo pronto!' : miss} ${!ready ? `<button class="btn ghost sm" id="skipEx">Pular etapas</button>` : ''}</p>`;
+      <p class="muted small center" style="margin-top:8px">${ready ? 'Quando terminar de tocar junto, conclua a aula.' : 'Falta tocar os acordes da etapa 2.'} ${!ready ? `<button class="btn ghost sm" id="skipEx">Pular</button>` : ''}</p>`;
     const fb = $('#finishBtn', el); if (fb) fb.onclick = finish;
-    const sk = $('#skipEx', el); if (sk) sk.onclick = () => { D1.skip(); D2.skip(); };
+    const sk = $('#skipEx', el); if (sk) sk.onclick = () => G.skip();
   }
   function finish() {
-    const first = !S.completed[les.id], hit = D1.first + D2.first, tot = mItems.length + cItems.length;
-    S.completed[les.id] = { d: dayKey(), s: hit, t: tot };
-    if (first) { S.ex.c += hit; S.ex.t += tot; }
+    Player.stop();
+    const first = !S.completed[les.id];
+    S.completed[les.id] = { d: dayKey(), t: gItems.length };
+    if (first) { S.ex.t += gItems.length; S.ex.c += gItems.length; }
     logAct('lesson', 1, les.min);
     const nx = nextLesson();
     const f = $('#finish', el); f.dataset.final = '1';
-    f.innerHTML = `<section class="panel done-card"><div class="score"><span class="big">${hit}</span><span class="muted">de ${tot} acordes de primeira</span></div><h2 style="margin-top:var(--s3)">Aula concluída!</h2><p>${hit === tot ? 'Tudo certo de primeira.' : 'Repita os acordes que pediram mais de uma tentativa.'} Sequência: ${streak()} ${streakUnit(streak())}.</p>
+    f.innerHTML = `<section class="panel done-card"><span class="big">${icon('check').replace('<svg', '<svg style="width:40px;height:40px"')}</span><h2>Aula concluída!</h2><p>Sequência: ${streak()} ${streakUnit(streak())}. Repita o "Tocar junto" amanhã antes da próxima aula.</p>
       ${nx ? `<p class="muted">Próxima: <b>${esc(nx.t)}</b></p><div class="row" style="justify-content:center"><a class="btn primary" href="#/aula/${nx.id}">Próxima aula</a><a class="btn" href="#/hoje">Voltar para Hoje</a></div>` : `<a class="btn primary" href="#/progresso">Ver progresso</a>`}</section>`;
     updateTop(); paintSteps();
     f.scrollIntoView({ block: 'center' });
@@ -2255,7 +2226,7 @@ VIEWS.progresso = el => {
       </tbody></table></section>
     <section class="sec">${secH(2, 'Acertos')}
       <table class="tbl"><tbody>
-        <tr><td>Acordes de primeira nas aulas</td><td class="n">${qp}</td><td class="n muted">${S.ex.c}/${S.ex.t}</td></tr>
+        <tr><td>Acordes tocados nas aulas</td><td class="n">${S.ex.t}</td><td class="n muted"></td></tr>
         <tr><td>Treino de ouvido</td><td class="n">${ep}</td><td class="n muted">${S.ear.c}/${S.ear.t}</td></tr>
         ${Object.entries(S.ear.by).map(([t, v]) => `<tr><td class="muted" style="padding-left:var(--s4)">${esc(QUAL_PT[t] || t)}</td><td class="n">${v.t ? Math.round(100 * v.c / v.t) + '%' : '—'}</td><td class="n muted">${v.c}/${v.t}</td></tr>`).join('')}
       </tbody></table></section>

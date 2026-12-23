@@ -1,6 +1,6 @@
 /* Service worker do Davii: funciona offline depois da primeira visita.
    Ao publicar mudanças, aumente a versão abaixo para renovar o cache. */
-const CACHE = 'davii-v5';
+const CACHE = 'davii-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
