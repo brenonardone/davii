@@ -1529,12 +1529,8 @@ COURSE.forEach((L, li) => L.modules.forEach((M, mi) => M.lessons.forEach((les, k
 })));
 const BY_ID = Object.fromEntries(ALL.map(l => [l.id, l]));
 const isDone = id => !!S.completed[id];
-function isUnlocked(i) {
-  const L = ALL[i]; if (!L) return false;
-  if (isDone(L.id) || i === 0 || L.li < S.skipTo) return true;
-  if (L.li === S.skipTo && L.first) return true;
-  return isDone(ALL[i - 1].id);
-}
+/* todas as aulas ficam abertas: dá para ir a qualquer aula, de qualquer nível, a qualquer hora */
+const isUnlocked = i => !!ALL[i];
 function nextLesson() {
   return ALL.find((l, i) => l.li >= S.skipTo && isUnlocked(i) && !isDone(l.id)) || ALL.find((l, i) => isUnlocked(i) && !isDone(l.id)) || null;
 }
@@ -1868,13 +1864,12 @@ VIEWS.hoje = el => {
 /* ---------- TRILHA ---------- */
 VIEWS.trilha = el => {
   const nx = nextLesson();
-  let html = `<h1>Trilha</h1><p class="muted">${COURSE.length} níveis, dos shell voicings aos standards. Cada aula libera a próxima.</p>`;
+  let html = `<h1>Trilha</h1><p class="muted">${COURSE.length} níveis, dos shell voicings aos standards. Abra qualquer aula, na ordem que quiser.</p>`;
   COURSE.forEach((L, li) => {
     const ls = levelStats(li), reach = levelReachable(li);
     const open = nx ? nx.li === li : li === 0;
     html += `<details class="level" ${open ? 'open' : ''}><summary><div class="level-h"><span class="level-n ${reach ? '' : 'lock'}">${li + 1}</span><div style="flex:1"><h2>${esc(L.t)}</h2><div class="muted small">${esc(L.d)}</div></div>${icon('next', 'chev')}</div>
       <div class="level-p"><div class="bar" role="progressbar" aria-valuenow="${ls.p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do nível ${li + 1}"><i style="width:${ls.p}%"></i></div><span>${ls.d}/${ls.n} aulas</span></div></summary>`;
-    if (!reach && li > 0) html += `<div class="row" style="margin:var(--s2) 0"><a class="btn sm" href="#/teste/${li}">${icon('star')} Fazer o teste e pular para este nível</a></div>`;
     L.modules.forEach(M => {
       html += `<div class="mod">${esc(M.t)}</div><ul class="lessons">`;
       M.lessons.forEach(les => {

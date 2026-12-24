@@ -742,7 +742,8 @@ Object.keys(EX).forEach(k => EX[k].id = k);
 const LESSONS = []; COURSE.forEach((lv, li) => lv.lessons.forEach((l, i) => { l.level = li; l.n = i; l.idx = LESSONS.length; LESSONS.push(l); }));
 const findLesson = id => LESSONS.find(l => l.id === id);
 const isDone = l => !!S.done[l.id];
-const unlocked = l => l.idx === 0 || isDone(LESSONS[l.idx - 1]);
+/* todas as aulas ficam abertas: dá para ir a qualquer aula, de qualquer nível, a qualquer hora */
+const unlocked = l => !!l;
 const nextLesson = () => LESSONS.find(l => !isDone(l)) || null;
 const SESSION = { tempo: {}, nomic: false, part: null, auto: false };
 const PARTS = { S: 'Soprano', A: 'Contralto', T: 'Tenor' };
@@ -1211,7 +1212,7 @@ VIEWS.hoje = () => {
 VIEWS.trilha = () => {
   const cur = nextLesson();
   main().innerHTML = `<p class="eyebrow">Soul e gospel do zero</p><h1>Trilha</h1>
-    <p class="muted">${LESSONS.length} aulas práticas em 4 níveis. Cada aula libera a próxima com média de 70%.</p>
+    <p class="muted">${LESSONS.length} aulas práticas em 4 níveis. Abra qualquer aula, na ordem que quiser.</p>
     ${COURSE.map((lv, li) => `<section>
       <div class="level-h"><span class="level-n">${li + 1}</span><div style="flex:1"><h2>${esc(lv.t)}</h2><p class="small muted" style="margin:2px 0 0">${esc(lv.d)}</p></div><span class="small num muted">${levelPct(lv)}%</span></div>
       <ul class="list">${lv.lessons.map(l => {
@@ -1260,10 +1261,10 @@ VIEWS.aula = id => {
     logAct('lesson', 1, mins); save();
     const nx = LESSONS[L.idx + 1];
     box.innerHTML = `<p class="eyebrow">${passed ? 'Aula concluída' : 'Aula feita'}</p>
-      <div class="result"><div class="score num">${avg}<small>%</small></div><div><b>${passed ? 'Média para avançar atingida.' : 'Média abaixo de 70%.'}</b><div class="muted small">${passed ? (nx ? 'A próxima aula foi liberada.' : 'Você concluiu o curso.') : 'Repita a aula para liberar a próxima.'}</div></div></div>
+      <div class="result"><div class="score num">${avg}<small>%</small></div><div><b>${passed ? 'Média de 70% atingida.' : 'Média abaixo de 70%.'}</b><div class="muted small">${passed ? 'Aula marcada como concluída.' : 'Com média de 70% a aula fica marcada como concluída.'}</div></div></div>
       <ul class="summary" style="margin-top:16px">${items.map(it => { const ex = EX[it.id], v = st.res[it.id]; return `<li><span>${esc(ex.text)}</span><span class="num">${v === 'ok' ? icon('check') : typeof v === 'number' ? v + '%' : '—'}</span></li>`; }).join('')}</ul>
       <p class="health">${icon('alert')}<span>Beba água. Se a voz ficou cansada, descanse até amanhã.</span></p>
-      <div class="controls">${passed && nx ? `<button class="btn primary lg" data-a="next">${icon('play', '')}Próxima aula</button>` : ''}<button class="btn lg${passed && nx ? '' : ' primary'}" data-a="again">${icon('replay', '')}Repetir aula</button><a class="btn ghost lg" href="#/hoje">Voltar para Hoje</a></div>`;
+      <div class="controls">${nx ? `<button class="btn primary lg" data-a="next">${icon('play', '')}Próxima aula</button>` : ''}<button class="btn lg${nx ? '' : ' primary'}" data-a="again">${icon('replay', '')}Repetir aula</button><a class="btn ghost lg" href="#/hoje">Voltar para Hoje</a></div>`;
     const nb = $('[data-a=next]', box); if (nb) nb.onclick = () => { SESSION.auto = true; location.hash = '#/aula/' + nx.id; };
     $('[data-a=again]', box).onclick = () => { st.res = {}; st.t0 = Date.now(); show(0, true); };
     dots.forEach(d => d.className = 'done');
